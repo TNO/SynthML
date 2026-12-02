@@ -178,6 +178,9 @@ public class FullSynthesisApp {
             CIFDataSynthesisHelper.convertSynthesisResultToCif(cifSpec, cifSynthesisResult, cifSynthesisPath,
                     outputFolderPath.toString());
 
+            // Validate the output UML model.
+            ValidationHelper.validateModel(activity.getModel());
+
             // Check the activity for non-deterministic choices.
             CheckNonDeterministicChoices.check(activity, umlToCifTranslator, warnings, cifBddSpec);
 
