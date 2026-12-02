@@ -1932,6 +1932,12 @@ public class SynthesisChainTracking {
     // Section dealing with interface activities.
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+    /**
+     * Returns {@code true} if the underlying activity associated with this instance of the synthesis tracker is an
+     * interface activity, {@code false} otherwise.
+     *
+     * @return {@code true} if the activity is an interface activity, {@code false} otherwise.
+     */
     public boolean isInterfaceActivity() {
         return PokaYokeUmlProfileUtil.isInterface(activity);
     }
