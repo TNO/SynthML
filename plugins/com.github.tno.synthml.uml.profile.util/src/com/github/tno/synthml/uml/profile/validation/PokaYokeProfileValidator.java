@@ -744,8 +744,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                 // Call behavior actions are allowed to have no outgoing edges in cyclic interface activities.
                 Activity activity = (Activity)node.eContainer();
                 if (PokaYokeUmlProfileUtil.isInterface(activity)) {
-                    boolean isCyclicActivity = activity.getNodes().stream()
-                            .noneMatch(n -> n instanceof ActivityFinalNode);
+                    boolean isCyclicActivity = PokaYokeUmlProfileUtil.isCyclicInterface(activity);
                     int outgoingCount = node.getOutgoings().size();
 
                     if (outgoingCount > 1) {

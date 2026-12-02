@@ -342,8 +342,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         cifPlant.getInitials().add(getTranslatedPrecondition());
 
         // If the concrete activity does not have a final node, it must be a cyclic interface.
-        boolean isCyclicActivity = !activity.isAbstract()
-                && activity.getNodes().stream().noneMatch(n -> n instanceof ActivityFinalNode);
+        boolean isCyclicActivity = PokaYokeUmlProfileUtil.isCyclicInterface(activity);
         Verify.verify(!isCyclicActivity || translationPurpose == UmlToCifTranslationPurpose.INTERFACE,
                 "Only interface activities can be cyclic.");
 
