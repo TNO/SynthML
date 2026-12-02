@@ -363,8 +363,11 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                     // Translate usual postconditions with single kind if the activity is not cyclic.
                     translateSingleKindPostconditions(cifNonAtomicVars, cifAtomicityVar, cifPlant);
                 } else {
-                    throw new RuntimeException(String.format(
-                            "Activity '%s' is a cyclic interface but contains postconditions.", activity.getName()));
+                    if (!activity.getPostconditions().isEmpty()) {
+                        throw new RuntimeException(
+                                String.format("Activity '%s' is a cyclic interface but contains postconditions.",
+                                        activity.getName()));
+                    }
                 }
                 break;
             }
