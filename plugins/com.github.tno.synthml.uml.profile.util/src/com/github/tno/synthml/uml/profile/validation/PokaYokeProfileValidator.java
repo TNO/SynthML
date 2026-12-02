@@ -746,11 +746,16 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                 if (PokaYokeUmlProfileUtil.isInterface(activity)) {
                     boolean isCyclicActivity = activity.getNodes().stream()
                             .noneMatch(n -> n instanceof ActivityFinalNode);
-                    if (node.getOutgoings().size() >1 || !isCyclicActivity) {
-                        error(String.format(
-                                "Node of type '%s' within a cyclic interface activity can have zero or one outgoing edges, but got %s.",
-                                node.getClass().getSimpleName(), node.getOutgoings().size()), node,
+                    int outgoingCount = node.getOutgoings().size();
+
+                    if (outgoingCount > 1) {
+                        error(String.format("Node of type '%s' can have at most one outgoing edge, but got %d.",
+                                node.getClass().getSimpleName(), outgoingCount), node,
                                 UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                    } else if (!isCyclicActivity && outgoingCount == 0) {
+                        error(String.format(
+                                "Node of type '%s' within a non-cyclic activity must have exactly one outgoing edge.",
+                                node.getClass().getSimpleName()), node, UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
                     }
                 } else {
                     error(String.format("Node of type '%s' should have exactly one outgoing edge, but got %s.",
