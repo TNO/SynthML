@@ -1384,7 +1384,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 .filter(p -> PokaYokeUmlProfileUtil.isSynthesisPrecondition(p)).toList();
         List<AlgVariable> preconditionVars = translateUserSpecifiedPrePostconditions(synthesisPreconditions);
 
-        // Add the synthesized activity's initial node configuration.
+        // Add the synthesized/interface activity's initial node configuration.
         if (translationPurpose != UmlToCifTranslationPurpose.SYNTHESIS) {
             for (ActivityNode node: activity.getNodes()) {
                 if (node instanceof InitialNode initialNode) {

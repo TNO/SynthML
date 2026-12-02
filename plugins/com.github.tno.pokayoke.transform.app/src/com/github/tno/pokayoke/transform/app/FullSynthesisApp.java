@@ -96,7 +96,7 @@ public class FullSynthesisApp {
         CompositeDataTypeFlattener.flattenCompositeDataTypes(umlSpec, ctxManager);
         ctxManager.refresh();
 
-        // Synthesize all abstract activities in the loaded UML specification in the proper order.
+        // Synthesize all abstract and interface activities in the loaded UML specification in the proper order.
         CifContext context = ctxManager.getGlobalContext();
         ActivitySynthesisDependencyOrderer orderer = new ActivitySynthesisDependencyOrderer(context.getAllActivities());
         List<Activity> activities = orderer.computeOrder();
@@ -159,6 +159,7 @@ public class FullSynthesisApp {
         CifBddSpec cifBddSpec = CIFDataSynthesisHelper.getCifBddSpec(cifSpec,
                 cifRestrictedSpecPath.toAbsolutePath().toString(), settings);
 
+        // Handle interface activity.
         if (PokaYokeUmlProfileUtil.isInterface(activity)) {
             // Post-process the activity to remove the names of edges and nodes.
             Path umlLabelsRemovedOutputPath = outputFolderPath.resolve(filePrefix + ".03.labelsremoved.uml");
@@ -183,7 +184,7 @@ public class FullSynthesisApp {
             return;
         }
 
-        // Perform synthesis.
+        // Activity is not an interface activity, but rather an abstract activity. Perform synthesis.
         CifDataSynthesisResult cifSynthesisResult = CIFDataSynthesisHelper.synthesize(cifBddSpec, settings);
 
         // Convert synthesis result back to CIF.

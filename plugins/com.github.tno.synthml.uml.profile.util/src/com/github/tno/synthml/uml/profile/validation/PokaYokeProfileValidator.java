@@ -617,7 +617,10 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             error("Interface activity cannot be parameterized.", null);
         }
 
-        // Check that every call behavior action is non-shadowed and calls an activity.
+        // Check that every call behavior action is non-shadowed.
+        //
+        // Ideally, we'd only allow calling activities of lower layers. We temporarily allow also calls to opaque
+        // behaviors, to support inlined lower-level activities, since we don't fold them back yet.
         Set<CallBehaviorAction> callBehaviors = activity.getNodes().stream()
                 .filter(n -> n instanceof CallBehaviorAction).map(CallBehaviorAction.class::cast)
                 .collect(Collectors.toSet());
@@ -743,7 +746,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                 if (PokaYokeUmlProfileUtil.isInterface(activity)) {
                     boolean isCyclicActivity = activity.getNodes().stream()
                             .noneMatch(n -> n instanceof ActivityFinalNode);
-                    if (node.getOutgoings().size() != 0 || !isCyclicActivity) {
+                    if (node.getOutgoings().size() >1 || !isCyclicActivity) {
                         error(String.format(
                                 "Node of type '%s' within a cyclic interface activity can have zero or one outgoing edges, but got %s.",
                                 node.getClass().getSimpleName(), node.getOutgoings().size()), node,
