@@ -170,13 +170,15 @@ public class FullSynthesisApp {
             GuardComputation guardComputer = new GuardComputation(umlToCifTranslator, tracker);
             CifDataSynthesisResult cifSynthesisResult = guardComputer.computeGuards(cifSpec,
                     umlLabelsRemovedOutputPath);
-            Path umlGuardsOutputPath = outputFolderPath.resolve(filePrefix + ".04.guardsadded.uml");
-            FileHelper.storeModel(umlToCifTranslator.getActivity().getModel(), umlGuardsOutputPath.toString());
 
             // Store the CIF model with the computed guards.
-            Path cifSynthesisPath = outputFolderPath.resolve(filePrefix + ".05.ctrlsys.cif");
+            Path cifSynthesisPath = outputFolderPath.resolve(filePrefix + ".04.ctrlsys.cif");
             CIFDataSynthesisHelper.convertSynthesisResultToCif(cifSpec, cifSynthesisResult, cifSynthesisPath,
                     outputFolderPath.toString());
+
+            // Store the UML model with the computed guards.
+            Path umlGuardsOutputPath = outputFolderPath.resolve(filePrefix + ".05.guardsadded.uml");
+            FileHelper.storeModel(umlToCifTranslator.getActivity().getModel(), umlGuardsOutputPath.toString());
 
             // Validate the output UML model.
             ValidationHelper.validateModel(activity.getModel());
