@@ -41,6 +41,8 @@ import org.eclipse.escet.common.app.framework.io.MemAppStream;
 import org.eclipse.escet.common.java.Pair;
 import org.eclipse.escet.common.java.PathPair;
 import org.eclipse.uml2.uml.Activity;
+import org.eclipse.uml2.uml.CallBehaviorAction;
+import org.eclipse.uml2.uml.ControlNode;
 import org.eclipse.uml2.uml.Model;
 
 import com.github.tno.pokayoke.transform.activitysynthesis.ActivitySynthesisDependencyOrderer;
@@ -126,6 +128,11 @@ public class FullSynthesisApp {
     public static void performFullSynthesis(Activity activity, String filePrefix, Path outputFolderPath,
             CifContextManager ctxManager, List<String> warnings) throws IOException, CoreException
     {
+        // Perform extra validation steps for interface activities.
+        if (PokaYokeUmlProfileUtil.isInterface(activity)) {
+            performExtraValidationForInterfaces(activity);
+        }
+
         // Instantiate the tracker that indicates how results from intermediate steps of the activity synthesis chain
         // relate to the input UML.
         SynthesisChainTracking tracker = new SynthesisChainTracking(activity);
@@ -466,6 +473,16 @@ public class FullSynthesisApp {
         StateAwareWeakLanguageEquivalenceChecker checker = new StateAwareWeakLanguageEquivalenceChecker();
         checker.check(stateSpace1, result.stateAnnotations1(), synthesisInternalEvents, stateSpace2,
                 result.stateAnnotations2(), languageEqInternalEvents, tracker.getLanguageEqEventsPaired());
+    }
+
+    private static void performExtraValidationForInterfaces(Activity activity) {
+        // Check that the interface activity contains only control nodes and call behaviors.
+        if (activity.getNodes().stream()
+                .anyMatch(n -> !(n instanceof ControlNode || n instanceof CallBehaviorAction)))
+        {
+            throw new RuntimeException("Interface activity " + activity.getName()
+                    + " can only contain control nodes and call behavior action nodes.", null);
+        }
     }
 
     private static PathPair makePathPair(Path path) {
