@@ -1632,12 +1632,19 @@ public class SynthesisChainTracking {
     /**
      * Returns, for the given CIF event, the corresponding UML element of an existing concrete activity. If the CIF
      * event does not correspond to a UML element of an existing concrete activity, {@code null} is returned instead.
+     * This method does not support 'interface' translation purpose, and thus throws an error.
      *
      * @param cifEvent The CIF event.
      * @param purpose The translation purpose.
      * @return The UML element, or {@code null}.
      */
     public RedefinableElement getExistingConcreteActivityElement(Event cifEvent, UmlToCifTranslationPurpose purpose) {
+        // Interface activities are currently not supported, since the concept of 'existing concrete activity' does not
+        // apply in this case.
+        if (purpose == UmlToCifTranslationPurpose.INTERFACE) {
+            throw new IllegalArgumentException("Unexepcted 'interface' translation purpose.");
+        }
+
         // Get the event trace information for the CIF event. If there is none, the CIF event does not trace back to
         // a UML element of an existing concrete activity.
         EventTraceInfo eventInfo = cifEventTraceInfo.get(cifEvent);
@@ -1649,7 +1656,7 @@ public class SynthesisChainTracking {
         // definition an original UML element. For the other purposes, we get the original UML element from the current
         // UML element.
         RedefinableElement umlElement = switch (purpose) {
-            case SYNTHESIS, INTERFACE -> eventInfo.getUmlElement();
+            case SYNTHESIS -> eventInfo.getUmlElement();
             case GUARD_COMPUTATION, LANGUAGE_EQUIVALENCE -> getOriginalUmlElementForFinalizedElement(
                     eventInfo.getUmlElement());
             default -> throw new IllegalArgumentException("Unexpected translation purpose: " + purpose);
