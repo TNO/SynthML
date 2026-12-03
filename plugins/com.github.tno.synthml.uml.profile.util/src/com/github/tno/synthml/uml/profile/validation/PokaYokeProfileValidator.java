@@ -742,20 +742,14 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                         UMLPackage.Literals.ACTIVITY_NODE__INCOMING);
             }
             if (node.getOutgoings().size() != 1) {
-                // Call behavior actions are allowed to have no outgoing edges in cyclic interface activities.
+                // Call behavior actions are allowed to have no outgoing edges in interface activities.
                 Activity activity = (Activity)node.eContainer();
                 if (PokaYokeUmlProfileUtil.isInterface(activity)) {
-                    boolean isCyclicActivity = PokaYokeUmlProfileUtil.isCyclicInterface(activity);
                     int outgoingCount = node.getOutgoings().size();
-
                     if (outgoingCount > 1) {
                         error(String.format("Node of type '%s' can have at most one outgoing edge, but got %d.",
                                 node.getClass().getSimpleName(), outgoingCount), node,
                                 UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
-                    } else if (!isCyclicActivity && outgoingCount == 0) {
-                        error(String.format(
-                                "Node of type '%s' within a non-cyclic activity must have exactly one outgoing edge.",
-                                node.getClass().getSimpleName()), node, UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
                     }
                 } else {
                     error(String.format("Node of type '%s' should have exactly one outgoing edge, but got %s.",
@@ -779,9 +773,19 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                         node.getClass().getSimpleName()), node, UMLPackage.Literals.ACTIVITY_NODE__INCOMING);
             }
             if (node.getOutgoings().size() != 1) {
-                error(String.format("Node of type '%s' should have exactly one outgoing edge, but got %s.",
-                        node.getClass().getSimpleName(), node.getOutgoings().size()), node,
-                        UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                // Merge nodes are allowed to have no outgoing edges in interface activities.
+                Activity activity = (Activity)node.eContainer();
+                if (node instanceof MergeNode && PokaYokeUmlProfileUtil.isInterface(activity)) {
+                    int outgoingCount = node.getOutgoings().size();
+                    if (outgoingCount > 1) {
+                        error(String.format("Merge nodes can have at most one outgoing edge, but got %d.",
+                                outgoingCount), node, UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                    }
+                } else {
+                    error(String.format("Node of type '%s' should have exactly one outgoing edge, but got %s.",
+                            node.getClass().getSimpleName(), node.getOutgoings().size()), node,
+                            UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                }
             }
         } else if (node instanceof InitialNode) {
             if (node.getIncomings().size() != 0) {
