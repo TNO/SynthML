@@ -341,11 +341,6 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         cifPlant.getDeclarations().add(preconditionVariable);
         cifPlant.getInitials().add(getTranslatedPrecondition());
 
-        // If the concrete activity does not have a final node, it must be a cyclic interface.
-        boolean isCyclicActivity = PokaYokeUmlProfileUtil.isCyclicInterface(activity);
-        Verify.verify(!isCyclicActivity || translationPurpose == UmlToCifTranslationPurpose.INTERFACE,
-                "Only interface activities can be cyclic.");
-
         // Translate all postconditions of the input UML activity.
         switch (translationPurpose) {
             case SYNTHESIS:
@@ -358,16 +353,6 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 break;
             }
             case INTERFACE: {
-                if (!isCyclicActivity) {
-                    // Translate usual postconditions with single kind if the activity is not cyclic.
-                    translateSingleKindPostconditions(cifNonAtomicVars, cifAtomicityVar, cifPlant);
-                } else {
-                    if (!activity.getPostconditions().isEmpty()) {
-                        throw new RuntimeException(
-                                String.format("Activity '%s' is a cyclic interface but contains postconditions.",
-                                        activity.getName()));
-                    }
-                }
                 break;
             }
 
@@ -379,8 +364,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         // Interface activities might have empty postconditions, e.g., if the activity loops forever; if so, do not
         // translate any disable requirements.
         if (translationPurpose == UmlToCifTranslationPurpose.SYNTHESIS
-                || translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION
-                || (translationPurpose == UmlToCifTranslationPurpose.INTERFACE && !isCyclicActivity))
+                || translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION)
         {
             List<Invariant> cifDisableConstraints = createDisableEventsWhenDoneRequirements();
             cifSpec.getInvariants().addAll(cifDisableConstraints);
@@ -1703,7 +1687,10 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 }
 
                 // If there is only one postcondition, there is nothing to choose.
-                case LANGUAGE_EQUIVALENCE, INTERFACE -> PostConditionKind.SINGLE;
+                case LANGUAGE_EQUIVALENCE -> PostConditionKind.SINGLE;
+
+                case INTERFACE -> throw new RuntimeException(
+                        "Disable events are not supported for interface activities.");
             };
 
             // Get the associated postcondition algebraic variable.
