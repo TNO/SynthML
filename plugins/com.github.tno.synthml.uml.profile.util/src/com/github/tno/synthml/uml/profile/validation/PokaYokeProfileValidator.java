@@ -324,6 +324,14 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         if (clazz.getOwnedRules().stream().anyMatch(IntervalConstraint.class::isInstance)) {
             error("Class contains interval constraints.", UMLPackage.Literals.NAMESPACE__MEMBER);
         }
+
+        // Classes must have at most one interface activity.
+        long numberOfInterfaceActivities = clazz.getOwnedBehaviors().stream()
+                .filter(b -> b instanceof Activity activity && PokaYokeUmlProfileUtil.isInterface(activity)).count();
+        if (numberOfInterfaceActivities > 1) {
+            error("Class can contain at most one interface activity.",
+                    UMLPackage.Literals.BEHAVIORED_CLASSIFIER__OWNED_BEHAVIOR);
+        }
     }
 
     @Check
