@@ -598,19 +598,12 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             error("Interface activity " + activity.getName() + " must be concrete.", null);
         }
 
-        // Check that the interface activity contains only control nodes and call behaviors.
-        if (activity.getNodes().stream()
-                .anyMatch(n -> !(n instanceof ControlNode || n instanceof CallBehaviorAction)))
-        {
-            error("Interface activity " + activity.getName()
-                    + " can only contain control nodes and call behavior action nodes.", null);
+        // An interface activity cannot have postconditions nor an activity final node.
+        if (!activity.getPostconditions().isEmpty()) {
+            error("Interface activity cannot contain postconditions.", null);
         }
-
-        // An interface activity can have postconditions if it contains an activity final node.
-        if (!activity.getPostconditions().isEmpty()
-                && !activity.getNodes().stream().anyMatch(n -> n instanceof ActivityFinalNode))
-        {
-            error("Interface activity can contain postconditions if it has an activity final node.", null);
+        if (activity.getNodes().stream().anyMatch(n -> n instanceof ActivityFinalNode)) {
+            error("Interface activity cannot contain activity final nodes.", null);
         }
 
         // Check that an interface activity does not contain interval constraints.
