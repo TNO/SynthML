@@ -23,7 +23,6 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.uml2.uml.Action;
 import org.eclipse.uml2.uml.Activity;
 import org.eclipse.uml2.uml.ActivityEdge;
-import org.eclipse.uml2.uml.ActivityFinalNode;
 import org.eclipse.uml2.uml.CallBehaviorAction;
 import org.eclipse.uml2.uml.Classifier;
 import org.eclipse.uml2.uml.Constraint;
@@ -848,10 +847,6 @@ public class PokaYokeUmlProfileUtil {
     public static boolean isInterface(Activity activity) {
         return getAppliedStereotype(activity, FORMAL_ACTIVITY_STEREOTYPE)
                 .map(st -> (Boolean)activity.getValue(st, PROP_FORMAL_ACTIVITY_INTERFACE)).orElse(false);
-    }
-
-    public static boolean isCyclicInterface(Activity activity) {
-        return isInterface(activity) && activity.getNodes().stream().noneMatch(n -> n instanceof ActivityFinalNode);
     }
 
     /**
