@@ -361,8 +361,8 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         }
 
         // Create extra requirements to ensure that, whenever the postcondition holds, no further steps can be taken.
-        // Interface activities might have empty postconditions, e.g., if the activity loops forever; if so, do not
-        // translate any disable requirements.
+        // Interface activities have no activity final nodes, nor user-specified requirements, and therefore we don't
+        // add any event disablement requirments.
         if (translationPurpose == UmlToCifTranslationPurpose.SYNTHESIS
                 || translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION)
         {
