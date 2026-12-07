@@ -1642,7 +1642,7 @@ public class SynthesisChainTracking {
         // Interface activities are currently not supported, since the concept of 'existing concrete activity' does not
         // apply in this case.
         if (purpose == UmlToCifTranslationPurpose.INTERFACE) {
-            throw new IllegalArgumentException("Unexepcted 'interface' translation purpose.");
+            throw new IllegalArgumentException("Unexpected 'interface' translation purpose.");
         }
 
         // Get the event trace information for the CIF event. If there is none, the CIF event does not trace back to
@@ -1652,9 +1652,8 @@ public class SynthesisChainTracking {
             return null;
         }
 
-        // Get the original UML element belonging to the CIF event. For the synthesis and interface purposes, it is by
-        // definition an original UML element. For the other purposes, we get the original UML element from the current
-        // UML element.
+        // Get the original UML element belonging to the CIF event. For the synthesis purpose, it is by definition an
+        // original UML element. For the later purposes, we get the original UML element from the current UML element.
         RedefinableElement umlElement = switch (purpose) {
             case SYNTHESIS -> eventInfo.getUmlElement();
             case GUARD_COMPUTATION, LANGUAGE_EQUIVALENCE -> getOriginalUmlElementForFinalizedElement(

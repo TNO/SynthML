@@ -352,9 +352,9 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 translateSingleKindPostconditions(cifNonAtomicVars, cifAtomicityVar, cifPlant);
                 break;
             }
-            case INTERFACE: {
+            case INTERFACE:
+                // Interface activities have no preconditions.
                 break;
-            }
 
             default:
                 throw new AssertionError("Unknown translation purpose: " + translationPurpose);
@@ -1689,8 +1689,9 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 // If there is only one postcondition, there is nothing to choose.
                 case LANGUAGE_EQUIVALENCE -> PostConditionKind.SINGLE;
 
+                // Unsupported purposes.
                 case INTERFACE -> throw new RuntimeException(
-                        "Disable events are not supported for interface activities.");
+                        "Disabling events is not supported for interface activities.");
             };
 
             // Get the associated postcondition algebraic variable.

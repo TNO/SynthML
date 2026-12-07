@@ -598,10 +598,12 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             error("Interface activity " + activity.getName() + " must be concrete.", null);
         }
 
-        // An interface activity cannot have postconditions nor an activity final node.
+        // An interface activity cannot have postconditions.
         if (!activity.getPostconditions().isEmpty()) {
             error("Interface activity cannot contain postconditions.", null);
         }
+
+        // An interface activity must have no activity final nodes.
         if (activity.getNodes().stream().anyMatch(n -> n instanceof ActivityFinalNode)) {
             error("Interface activity cannot contain activity final nodes.", null);
         }
@@ -747,12 +749,12 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                 if (PokaYokeUmlProfileUtil.isInterface(activity)) {
                     int outgoingCount = node.getOutgoings().size();
                     if (outgoingCount > 1) {
-                        error(String.format("Node of type '%s' can have at most one outgoing edge, but got %d.",
+                        error(String.format("Node of type '%s' can have at most one outgoing edge in an interface activity, but got %d.",
                                 node.getClass().getSimpleName(), outgoingCount), node,
                                 UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
                     }
                 } else {
-                    error(String.format("Node of type '%s' should have exactly one outgoing edge, but got %s.",
+                    error(String.format("Node of type '%s' should have exactly one outgoing edge in a concrete non-interface activity, but got %s.",
                             node.getClass().getSimpleName(), node.getOutgoings().size()), node,
                             UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
                 }
@@ -774,15 +776,16 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             }
             if (node.getOutgoings().size() != 1) {
                 // Merge nodes are allowed to have no outgoing edges in interface activities.
+                // We temporarily allow this, to support inlined lower-level activities, since we don't fold them back yet.
                 Activity activity = (Activity)node.eContainer();
                 if (node instanceof MergeNode && PokaYokeUmlProfileUtil.isInterface(activity)) {
                     int outgoingCount = node.getOutgoings().size();
                     if (outgoingCount > 1) {
-                        error(String.format("Merge nodes can have at most one outgoing edge, but got %d.",
+                        error(String.format("Merge nodes can have at most one outgoing edge in an interface activity, but got %d.",
                                 outgoingCount), node, UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
                     }
                 } else {
-                    error(String.format("Node of type '%s' should have exactly one outgoing edge, but got %s.",
+                    error(String.format("Node of type '%s' should have exactly one outgoing edge in a concrete non-interface activity, but got %s.",
                             node.getClass().getSimpleName(), node.getOutgoings().size()), node,
                             UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
                 }
