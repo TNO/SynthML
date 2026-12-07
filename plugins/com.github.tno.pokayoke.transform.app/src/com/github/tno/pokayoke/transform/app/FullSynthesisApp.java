@@ -382,6 +382,16 @@ public class FullSynthesisApp {
                 warnings);
     }
 
+    private static void performExtraValidationForInterfaces(Activity activity) {
+        // Check that the interface activity contains only control nodes and call behaviors.
+        if (activity.getNodes().stream()
+                .anyMatch(n -> !(n instanceof ControlNode || n instanceof CallBehaviorAction)))
+        {
+            throw new RuntimeException("Interface activity " + activity.getName()
+                    + " can only contain control nodes and call behavior action nodes.", null);
+        }
+    }
+
     private static Pair<String, Set<String>> getPreservedAndRemovedEventNames(Specification spec,
             SynthesisChainTracking tracker)
     {
@@ -473,16 +483,6 @@ public class FullSynthesisApp {
         StateAwareWeakLanguageEquivalenceChecker checker = new StateAwareWeakLanguageEquivalenceChecker();
         checker.check(stateSpace1, result.stateAnnotations1(), synthesisInternalEvents, stateSpace2,
                 result.stateAnnotations2(), languageEqInternalEvents, tracker.getLanguageEqEventsPaired());
-    }
-
-    private static void performExtraValidationForInterfaces(Activity activity) {
-        // Check that the interface activity contains only control nodes and call behaviors.
-        if (activity.getNodes().stream()
-                .anyMatch(n -> !(n instanceof ControlNode || n instanceof CallBehaviorAction)))
-        {
-            throw new RuntimeException("Interface activity " + activity.getName()
-                    + " can only contain control nodes and call behavior action nodes.", null);
-        }
     }
 
     private static PathPair makePathPair(Path path) {
