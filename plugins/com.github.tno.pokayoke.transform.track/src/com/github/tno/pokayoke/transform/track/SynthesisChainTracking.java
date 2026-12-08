@@ -265,7 +265,7 @@ public class SynthesisChainTracking {
      */
     public Map<List<Event>, List<Event>> getNonAtomicStartEndOnlyEventMap(UmlToCifTranslationPurpose purpose) {
         switch (purpose) {
-            case SYNTHESIS:
+            case SYNTHESIS, INTERFACE:
                 // Get the map from start events to the corresponding end-only events.
                 Map<Event, List<Event>> startEndOnlyEventMap = getStartEndOnlyEventMap(purpose);
                 return startEndOnlyEventMap.entrySet().stream()
@@ -348,7 +348,7 @@ public class SynthesisChainTracking {
      */
     public Map<List<Event>, List<Event>> getNonDeterministicStartEndOnlyEventMap(UmlToCifTranslationPurpose purpose) {
         switch (purpose) {
-            case SYNTHESIS:
+            case SYNTHESIS, INTERFACE:
                 // Get the map from start events to the corresponding end-only events.
                 Map<Event, List<Event>> startEndOnlyEventMap = getStartEndOnlyEventMap(purpose);
                 return startEndOnlyEventMap.entrySet().stream()
