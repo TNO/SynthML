@@ -1457,8 +1457,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
 
         // Translate the user-specified activity postconditions. For the language equivalence check, these conditions
         // have already been included in the structure and guards, and we want to check that it was done correctly, so
-        // we don't translate them again. For guard computation, these are not part of the structure postconditions. For
-        // interface activities, we also need to translate the postconditions when present.
+        // we don't translate them again. For guard computation, these are not part of the structure postconditions.
         if (translationPurpose != UmlToCifTranslationPurpose.LANGUAGE_EQUIVALENCE
                 && kind != PostConditionKind.WITH_STRUCTURE)
         {
@@ -1468,8 +1467,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         // For every translated non-atomic action, define an extra postcondition that expresses that the non-atomic
         // action must not be active. For the language equivalence check, these conditions have already been included in
         // the structure and guards, and we want to check that it was done correctly, so we don't translate them again.
-        // For guard computation, these are not part of the structure postconditions. For interface activities, we also
-        // need to translate the non-atomic variables when present.
+        // For guard computation, these are not part of the structure postconditions.
         if (translationPurpose != UmlToCifTranslationPurpose.LANGUAGE_EQUIVALENCE
                 && kind != PostConditionKind.WITH_STRUCTURE)
         {
@@ -1491,8 +1489,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         // If the atomicity variable has been added, then define an extra postcondition that expresses that no
         // atomic non-deterministic action must be active. For the language equivalence check, these conditions have
         // already been included in the structure and guards, and we want to check that it was done correctly, so we
-        // don't translate them again. For guard computation, these are not part of the structure postconditions. For
-        // interface activities, we also need to translate the extra postcondition when needed.
+        // don't translate them again. For guard computation, these are not part of the structure postconditions.
         if (translationPurpose != UmlToCifTranslationPurpose.LANGUAGE_EQUIVALENCE
                 && kind != PostConditionKind.WITH_STRUCTURE && cifAtomicityVar != null)
         {
@@ -1541,14 +1538,11 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 && kind != PostConditionKind.WITHOUT_STRUCTURE)
         {
             for (var entry: controlFlowMap.entrySet()) {
-                // For synthesis, we don't want any tokens on control flows of called activities. For guard computation
-                // and interfaces, we also want no tokens on control flows, except for the incoming control flow into
-                // the final node. That last case is handled later in this method, so that particular control flow is
-                // excluded here.
+                // For synthesis, we don't want any tokens on control flows of called activities. For guard computation,
+                // we also want no tokens on control flows, except for the incoming control flow into the final node.
+                // That last case is handled later in this method, so that particular control flow is excluded here.
                 boolean isIncomingToFinalNode = entry.getKey().getTarget() instanceof ActivityFinalNode;
-                if ((translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION
-                        || translationPurpose == UmlToCifTranslationPurpose.INTERFACE) && isIncomingToFinalNode)
-                {
+                if (translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION && isIncomingToFinalNode) {
                     continue;
                 }
 
