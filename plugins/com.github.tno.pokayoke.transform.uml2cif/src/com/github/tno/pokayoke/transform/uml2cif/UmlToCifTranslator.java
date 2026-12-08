@@ -457,13 +457,16 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
             boolean controllableStartEvent, String entryGuard, String exitGuard)
     {
         // For guard computation and interface activities, force all start events to be controllable, as the structure
-        // of the synthesized UML
-        // activity is already fixed, and we just want to re-compute the guards as locally as possible. An exception is
-        // that the end event of a non-merged pattern must be uncontrollable. The corresponding UML element is an opaque
-        // action and is related to an end-only event created during the synthesis phase.
-        if (translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION
-                || translationPurpose == UmlToCifTranslationPurpose.INTERFACE)
-        {
+        // of the synthesized UML activity is already fixed, and we just want to re-compute the guards as locally as
+        // possible. For guard computation there is a exception, namely that the end event of a non-merged pattern must
+        // be uncontrollable. The corresponding UML element is an opaque action and is related to an end-only event
+        // created during the synthesis phase.
+        //
+        // The same exception should be present for interface activities, but we need an improved synthesis tracker to
+        // keep track of that information. In future we should fix this.
+        if (translationPurpose == UmlToCifTranslationPurpose.INTERFACE) {
+            controllableStartEvent = true;
+        } else if (translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION) {
             controllableStartEvent = !(umlElement instanceof OpaqueAction
                     && synthesisTracker.isRelatedToOriginalEndOnlyEvent(umlElement));
         }
