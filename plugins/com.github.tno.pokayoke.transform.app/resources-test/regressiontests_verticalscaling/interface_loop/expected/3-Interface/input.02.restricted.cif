@@ -1,0 +1,34 @@
+controllable __node__MergeNode__79__0;
+controllable __node__MergeNode__79__1;
+controllable __node__DecisionNode__81__0;
+controllable __node__MergeNode__83__0;
+controllable __node__CallBehaviorAction__85;
+controllable __node__DecisionNode__87__0;
+controllable __node__MergeNode__88__0;
+controllable __node__CallBehaviorAction__89;
+plant automaton Class1:
+  disc bool p1 = false;
+  disc bool __controlflow__53 = true;
+  disc bool __controlflow__60;
+  disc bool __controlflow__62;
+  disc bool __controlflow__64;
+  disc bool __controlflow__66;
+  disc bool __controlflow__70;
+  disc bool __controlflow__72;
+  disc bool __controlflow__75;
+  alg bool __token_on_first_controlflow = __controlflow__53;
+  alg bool __initial_node_condition = not p1;
+  alg bool __precondition = __token_on_first_controlflow and __initial_node_condition;
+  initial __precondition;
+  location:
+    initial;
+    marked;
+    edge __node__MergeNode__79__0 when true, __controlflow__53, not __controlflow__60 do __controlflow__53 := false, __controlflow__60 := true;
+    edge __node__MergeNode__79__1 when true, __controlflow__62, not __controlflow__60 do __controlflow__62 := false, __controlflow__60 := true;
+    edge __node__DecisionNode__81__0 when true, __controlflow__60, not __controlflow__66 do __controlflow__60 := false, __controlflow__66 := true;
+    edge __node__MergeNode__83__0 when true, __controlflow__70, true, not __controlflow__64 do __controlflow__70 := false, __controlflow__64 := true;
+    edge __node__CallBehaviorAction__85 when true, __controlflow__66, true, not __controlflow__70 do p1 := not p1, __controlflow__66 := false, __controlflow__70 := true;
+    edge __node__DecisionNode__87__0 when true, __controlflow__64, not __controlflow__72 do __controlflow__64 := false, __controlflow__72 := true;
+    edge __node__MergeNode__88__0 when true, __controlflow__75, true, not __controlflow__62 do __controlflow__75 := false, __controlflow__62 := true;
+    edge __node__CallBehaviorAction__89 when true, __controlflow__72, true, not __controlflow__75 do p1 := not p1, __controlflow__72 := false, __controlflow__75 := true;
+end
