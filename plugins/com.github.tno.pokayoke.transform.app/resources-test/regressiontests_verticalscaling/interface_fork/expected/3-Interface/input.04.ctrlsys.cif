@@ -1,0 +1,51 @@
+controllable __node__MergeNode__81__0;
+controllable __node__MergeNode__81__1;
+controllable __node__ForkNode__83;
+controllable __node__DecisionNode__85__0;
+controllable __node__MergeNode__87__0;
+controllable __node__CallBehaviorAction__89;
+controllable __node__DecisionNode__91__0;
+controllable __node__MergeNode__92__0;
+controllable __node__CallBehaviorAction__93;
+plant automaton Class1:
+  disc bool p1 in any;
+  disc bool __controlflow__53 = true;
+  disc bool __controlflow__60;
+  disc bool __controlflow__62;
+  disc bool __controlflow__64;
+  disc bool __controlflow__66;
+  disc bool __controlflow__68;
+  disc bool __controlflow__72;
+  disc bool __controlflow__74;
+  disc bool __controlflow__77;
+  alg bool __token_on_first_controlflow = __controlflow__53;
+  alg bool __precondition = __token_on_first_controlflow;
+  initial __precondition;
+  location:
+    initial;
+    marked;
+    edge __node__MergeNode__81__0 when true, __controlflow__53, not __controlflow__60 do __controlflow__53 := false, __controlflow__60 := true;
+    edge __node__MergeNode__81__1 when true, __controlflow__66, not __controlflow__60 do __controlflow__66 := false, __controlflow__60 := true;
+    edge __node__ForkNode__83 when true, __controlflow__64, not __controlflow__62, not __controlflow__66 do __controlflow__64 := false, __controlflow__62 := true, __controlflow__66 := true;
+    edge __node__DecisionNode__85__0 when true, __controlflow__60, not __controlflow__68 do __controlflow__60 := false, __controlflow__68 := true;
+    edge __node__MergeNode__87__0 when true, __controlflow__72, true, not __controlflow__64 do __controlflow__72 := false, __controlflow__64 := true;
+    edge __node__CallBehaviorAction__89 when true, __controlflow__68, true, not __controlflow__72 do p1 := not p1, __controlflow__68 := false, __controlflow__72 := true;
+    edge __node__DecisionNode__91__0 when true, __controlflow__62, not __controlflow__74 do __controlflow__62 := false, __controlflow__74 := true;
+    edge __node__MergeNode__92__0 when true, __controlflow__77, true do __controlflow__77 := false;
+    edge __node__CallBehaviorAction__93 when true, __controlflow__74, true, not __controlflow__77 do p1 := not p1, __controlflow__74 := false, __controlflow__77 := true;
+end
+supervisor automaton sup:
+  alphabet __node__MergeNode__81__0, __node__MergeNode__81__1, __node__ForkNode__83, __node__DecisionNode__85__0, __node__MergeNode__87__0, __node__CallBehaviorAction__89, __node__DecisionNode__91__0, __node__MergeNode__92__0, __node__CallBehaviorAction__93;
+  location:
+    initial;
+    marked;
+    edge __node__CallBehaviorAction__89 when true;
+    edge __node__CallBehaviorAction__93 when true;
+    edge __node__DecisionNode__85__0 when true;
+    edge __node__DecisionNode__91__0 when true;
+    edge __node__ForkNode__83 when true;
+    edge __node__MergeNode__81__0 when true;
+    edge __node__MergeNode__81__1 when true;
+    edge __node__MergeNode__87__0 when true;
+    edge __node__MergeNode__92__0 when true;
+end

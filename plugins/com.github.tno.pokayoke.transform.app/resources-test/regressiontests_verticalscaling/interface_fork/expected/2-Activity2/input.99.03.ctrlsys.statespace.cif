@@ -1,0 +1,11 @@
+uncontrollable __node__CallBehaviorAction__98;
+automaton post_synthesis_chain_state_space:
+  alphabet __node__CallBehaviorAction__98;
+  @state(Class1: "*", Class1.__controlflow__93: false, Class1.__controlflow__94: true, Class1.p1: true)
+  location loc1:
+    initial;
+    edge __node__CallBehaviorAction__98 goto loc2;
+  @state(Class1: "*", Class1.__controlflow__93: true, Class1.__controlflow__94: false, Class1.p1: false)
+  location loc2:
+    marked;
+end

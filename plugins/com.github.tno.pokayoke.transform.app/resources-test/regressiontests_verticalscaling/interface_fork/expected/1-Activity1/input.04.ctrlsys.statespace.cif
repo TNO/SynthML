@@ -1,0 +1,11 @@
+controllable flip;
+automaton synthesis_state_space:
+  alphabet flip;
+  @state(Class1: "*", Class1.p1: false, sup: "*")
+  location loc1:
+    initial;
+    edge flip goto loc2;
+  @state(Class1: "*", Class1.p1: true, sup: "*")
+  location loc2:
+    marked;
+end
