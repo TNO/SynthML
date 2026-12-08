@@ -390,6 +390,15 @@ public class FullSynthesisApp {
             throw new RuntimeException("Interface activity " + activity.getName()
                     + " can only contain control nodes and call behavior action nodes.", null);
         }
+
+        // Check that every call behavior action is non-shadowed.
+        Set<CallBehaviorAction> callBehaviors = activity.getNodes().stream()
+                .filter(n -> n instanceof CallBehaviorAction).map(CallBehaviorAction.class::cast)
+                .collect(Collectors.toSet());
+        if (callBehaviors.stream().anyMatch(cb -> PokaYokeUmlProfileUtil.isFormalElement(cb))) {
+            throw new RuntimeException("Only non-shadowed call behaviors are allowed within an interface activity.",
+                    null);
+        }
     }
 
     private static Pair<String, Set<String>> getPreservedAndRemovedEventNames(Specification spec,

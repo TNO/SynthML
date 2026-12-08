@@ -619,17 +619,6 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         if (templateParameters.size() > 0) {
             error("Interface activity cannot be parameterized.", null);
         }
-
-        // Check that every call behavior action is non-shadowed.
-        //
-        // Ideally, we'd only allow calling activities of lower layers. We temporarily allow also calls to opaque
-        // behaviors, to support inlined lower-level activities, since we don't fold them back yet.
-        Set<CallBehaviorAction> callBehaviors = activity.getNodes().stream()
-                .filter(n -> n instanceof CallBehaviorAction).map(CallBehaviorAction.class::cast)
-                .collect(Collectors.toSet());
-        if (callBehaviors.stream().anyMatch(cb -> PokaYokeUmlProfileUtil.isFormalElement(cb))) {
-            error("Only non-shadowed call behaviors are allowed within an interface activity.", null);
-        }
     }
 
     private void checkValidTemplateSignature(Activity activity) {
