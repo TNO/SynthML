@@ -196,7 +196,10 @@ public class FlattenUMLActivity {
                     // outgoing edge.
                     MergeNode finalNodeSub = FileHelper.FACTORY.createMergeNode();
                     finalNode.getIncomings().get(0).setTarget(finalNodeSub);
-                    callBehaviorActionToReplace.getOutgoings().get(0).setSource(finalNodeSub);
+                    if (!callBehaviorActionToReplace.getOutgoings().isEmpty()) {
+                        // Interface activities may call some activities without an outgoing control flow.
+                        callBehaviorActionToReplace.getOutgoings().get(0).setSource(finalNodeSub);
+                    }
                     finalNodeSub.setActivity(parentActivity);
                     finalNodeSub.setName(finalNode.getName());
 
