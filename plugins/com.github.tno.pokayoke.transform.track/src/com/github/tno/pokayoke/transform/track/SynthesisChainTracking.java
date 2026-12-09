@@ -265,7 +265,7 @@ public class SynthesisChainTracking {
      */
     public Map<List<Event>, List<Event>> getNonAtomicStartEndOnlyEventMap(UmlToCifTranslationPurpose purpose) {
         switch (purpose) {
-            case SYNTHESIS:
+            case SYNTHESIS, INTERFACE:
                 // Get the map from start events to the corresponding end-only events.
                 Map<Event, List<Event>> startEndOnlyEventMap = getStartEndOnlyEventMap(purpose);
                 return startEndOnlyEventMap.entrySet().stream()
@@ -348,7 +348,7 @@ public class SynthesisChainTracking {
      */
     public Map<List<Event>, List<Event>> getNonDeterministicStartEndOnlyEventMap(UmlToCifTranslationPurpose purpose) {
         switch (purpose) {
-            case SYNTHESIS:
+            case SYNTHESIS, INTERFACE:
                 // Get the map from start events to the corresponding end-only events.
                 Map<Event, List<Event>> startEndOnlyEventMap = getStartEndOnlyEventMap(purpose);
                 return startEndOnlyEventMap.entrySet().stream()
@@ -1790,12 +1790,19 @@ public class SynthesisChainTracking {
     /**
      * Returns, for the given CIF event, the corresponding UML element of an existing concrete activity. If the CIF
      * event does not correspond to a UML element of an existing concrete activity, {@code null} is returned instead.
+     * This method does not support 'interface' translation purpose, and thus throws an error.
      *
      * @param cifEvent The CIF event.
      * @param purpose The translation purpose.
      * @return The UML element, or {@code null}.
      */
     public RedefinableElement getExistingConcreteActivityElement(Event cifEvent, UmlToCifTranslationPurpose purpose) {
+        // Interface activities are currently not supported, since the concept of 'existing concrete activity' does not
+        // apply in this case.
+        if (purpose == UmlToCifTranslationPurpose.INTERFACE) {
+            throw new IllegalArgumentException("Unexpected 'interface' translation purpose.");
+        }
+
         // Get the event trace information for the CIF event. If there is none, the CIF event does not trace back to
         // a UML element of an existing concrete activity.
         EventTraceInfo eventInfo = cifEventTraceInfo.get(cifEvent);
@@ -2083,5 +2090,19 @@ public class SynthesisChainTracking {
                                 .map(e -> e.getName()).toList()));
 
         return pairedEvents;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // Section dealing with interface activities.
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    /**
+     * Returns {@code true} if the underlying activity associated with this instance of the synthesis tracker is an
+     * interface activity, {@code false} otherwise.
+     *
+     * @return {@code true} if the activity is an interface activity, {@code false} otherwise.
+     */
+    public boolean isInterfaceActivity() {
+        return PokaYokeUmlProfileUtil.isInterface(activity);
     }
 }

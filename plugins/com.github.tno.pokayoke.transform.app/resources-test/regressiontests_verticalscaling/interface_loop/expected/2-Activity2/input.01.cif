@@ -1,0 +1,17 @@
+controllable flip;
+plant automaton Class1:
+  disc bool p1 in any;
+  alg bool pre2 = p1 = true;
+  alg bool __precondition = pre2;
+  alg bool post2 = not p1;
+  alg bool __postcondition_without_structure = post2;
+  alg bool __postcondition_with_structure__without_structure = __postcondition_without_structure;
+  alg bool __postcondition_with_structure = __postcondition_with_structure__without_structure;
+  initial __precondition;
+  marked __postcondition_with_structure;
+  location:
+    initial;
+    marked;
+    edge flip when true do p1 := not p1;
+end
+requirement invariant Class1.__postcondition_without_structure disables flip;

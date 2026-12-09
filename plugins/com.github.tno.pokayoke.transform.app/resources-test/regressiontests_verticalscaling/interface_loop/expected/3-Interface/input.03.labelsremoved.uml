@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:SynthML="https://github.com/TNO/SynthML/" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">
+  <uml:Model xmi:id="1" name="NewModel">
+    <packagedElement xmi:type="uml:Class" xmi:id="2" name="Class1" classifierBehavior="12" isActive="true">
+      <ownedComment xmi:id="3">
+        <body>Original-ID-Path:2</body>
+      </ownedComment>
+      <ownedAttribute xmi:id="4" name="p1">
+        <ownedComment xmi:id="5">
+          <body>Original-ID-Path:3</body>
+        </ownedComment>
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="6" value="1">
+          <ownedComment xmi:id="7">
+            <body>Original-ID-Path:4</body>
+          </ownedComment>
+        </lowerValue>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="8" value="1">
+          <ownedComment xmi:id="9">
+            <body>Original-ID-Path:5</body>
+          </ownedComment>
+        </upperValue>
+        <defaultValue xmi:type="uml:LiteralNull" xmi:id="10">
+          <ownedComment xmi:id="11">
+            <body>Original-ID-Path:6</body>
+          </ownedComment>
+        </defaultValue>
+      </ownedAttribute>
+      <ownedBehavior xmi:type="uml:Activity" xmi:id="12" name="Activity1" postcondition="14" precondition="22 26" node="40 42 44">
+        <ownedComment xmi:id="13">
+          <body>Original-ID-Path:7</body>
+        </ownedComment>
+        <ownedRule xmi:id="14" name="post1">
+          <ownedComment xmi:id="15">
+            <body>Original-ID-Path:8</body>
+          </ownedComment>
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="16">
+            <ownedComment xmi:id="17">
+              <body>Original-ID-Path:9</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>p1</body>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:IntervalConstraint" xmi:id="18" name="ZeroCalls" constrainedElement="48 88">
+          <ownedComment xmi:id="19">
+            <body>Original-ID-Path:10</body>
+          </ownedComment>
+          <specification xmi:type="uml:Interval" xmi:id="20" name="" max="116" min="116">
+            <ownedComment xmi:id="21">
+              <body>Original-ID-Path:11</body>
+            </ownedComment>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:id="22" name="pre1">
+          <ownedComment xmi:id="23">
+            <body>Original-ID-Path:12</body>
+          </ownedComment>
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="24">
+            <ownedComment xmi:id="25">
+              <body>Original-ID-Path:13</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>p1 = false</body>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:id="26" name="usage1">
+          <ownedComment xmi:id="27">
+            <body>Original-ID-Path:14</body>
+          </ownedComment>
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="28">
+            <ownedComment xmi:id="29">
+              <body>Original-ID-Path:15</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>true</body>
+          </specification>
+        </ownedRule>
+        <edge xmi:type="uml:ControlFlow" xmi:id="30" name="ControlFlow_1" target="42" source="44">
+          <ownedComment xmi:id="31">
+            <body>Original-ID-Path:30</body>
+          </ownedComment>
+          <ownedComment xmi:id="32">
+            <body>Original-Structure:2 End</body>
+          </ownedComment>
+          <ownedComment xmi:id="33">
+            <body>Original-Structure:2 End</body>
+          </ownedComment>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="34" name="ControlFlow_2" target="44" source="40">
+          <ownedComment xmi:id="35">
+            <body>Original-ID-Path:31</body>
+          </ownedComment>
+          <ownedComment xmi:id="36">
+            <body>Original-Structure:2 Start</body>
+          </ownedComment>
+          <ownedComment xmi:id="37">
+            <body>Original-Structure:2 Start</body>
+          </ownedComment>
+          <guard xmi:type="uml:OpaqueExpression" xmi:id="38">
+            <ownedComment xmi:id="39">
+              <body>Original-ID-Path:32</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>true</body>
+          </guard>
+        </edge>
+        <node xmi:type="uml:InitialNode" xmi:id="40" name="InitialNode" outgoing="34">
+          <ownedComment xmi:id="41">
+            <body>Original-ID-Path:33</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="42" name="ActivityFinalNode" incoming="30">
+          <ownedComment xmi:id="43">
+            <body>Original-ID-Path:34</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:CallBehaviorAction" xmi:id="44" name="flip" incoming="34" outgoing="30" behavior="46">
+          <ownedComment xmi:id="45">
+            <body>Original-ID-Path:35</body>
+          </ownedComment>
+        </node>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="46" name="flip">
+        <ownedComment xmi:id="47">
+          <body>Original-ID-Path:16</body>
+        </ownedComment>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:Activity" xmi:id="48" name="Interface" node="74 76 78 80 82 84 85 86">
+        <ownedComment xmi:id="49">
+          <body>Original-ID-Path:17</body>
+        </ownedComment>
+        <edge xmi:type="uml:ControlFlow" xmi:id="50" target="76" source="74">
+          <ownedComment xmi:id="51">
+            <body>Original-ID-Path:18</body>
+          </ownedComment>
+          <ownedComment xmi:id="52">
+            <body>Original-Structure:2 Start</body>
+          </ownedComment>
+          <ownedComment xmi:id="53">
+            <body>Original-Structure:3 Start</body>
+          </ownedComment>
+          <ownedComment xmi:id="54">
+            <body>Original-Structure:3 Start</body>
+          </ownedComment>
+          <guard xmi:type="uml:OpaqueExpression" xmi:id="55">
+            <ownedComment xmi:id="56">
+              <body>Original-ID-Path:19</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>not p1</body>
+          </guard>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="57" target="78" source="76">
+          <ownedComment xmi:id="58">
+            <body>Original-ID-Path:21</body>
+          </ownedComment>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="59" target="76" source="85">
+          <ownedComment xmi:id="60">
+            <body>Original-ID-Path:24</body>
+          </ownedComment>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="61" target="84" source="80">
+          <ownedComment xmi:id="62">
+            <body>Original-ID-Path:27</body>
+          </ownedComment>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="63" target="82" source="78">
+          <ownedComment xmi:id="64">
+            <body>Original-ID-Path:32 7 31</body>
+          </ownedComment>
+          <guard xmi:type="uml:OpaqueExpression" xmi:id="65">
+            <ownedComment xmi:id="66">
+              <body>Original-ID-Path:62</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>true</body>
+          </guard>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="67" target="80" source="82">
+          <ownedComment xmi:id="68">
+            <body>Original-ID-Path:32 7 30</body>
+          </ownedComment>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="69" target="86" source="84">
+          <ownedComment xmi:id="70">
+            <body>Original-ID-Path:33 34 90</body>
+          </ownedComment>
+          <guard xmi:type="uml:OpaqueExpression" xmi:id="71">
+            <language>CIF</language>
+            <body>true</body>
+          </guard>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="72" target="85" source="86">
+          <ownedComment xmi:id="73">
+            <body>Original-ID-Path:33 34 89</body>
+          </ownedComment>
+        </edge>
+        <node xmi:type="uml:InitialNode" xmi:id="74" outgoing="50">
+          <ownedComment xmi:id="75">
+            <body>Original-ID-Path:30</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:MergeNode" xmi:id="76" incoming="50 59" outgoing="57">
+          <ownedComment xmi:id="77">
+            <body>Original-ID-Path:31</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:DecisionNode" xmi:id="78" incoming="57" outgoing="63">
+          <ownedComment xmi:id="79">
+            <body>Original-ID-Path:71</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:MergeNode" xmi:id="80" incoming="67" outgoing="61">
+          <ownedComment xmi:id="81">
+            <body>Original-ID-Path:72</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:CallBehaviorAction" xmi:id="82" name="CallBehaviorAction_1_Activity1_flip" incoming="63" outgoing="67" behavior="46">
+          <ownedComment xmi:id="83">
+            <body>Original-ID-Path:32 7 35</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:DecisionNode" xmi:id="84" incoming="61" outgoing="69"/>
+        <node xmi:type="uml:MergeNode" xmi:id="85" incoming="72" outgoing="59"/>
+        <node xmi:type="uml:CallBehaviorAction" xmi:id="86" name="CallBehaviorAction_2_Activity2_flip" incoming="69" outgoing="72" behavior="46">
+          <ownedComment xmi:id="87">
+            <body>Original-ID-Path:33 34 94</body>
+          </ownedComment>
+        </node>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:Activity" xmi:id="88" name="Activity2" postcondition="90" precondition="98" node="110 112 114">
+        <ownedComment xmi:id="89">
+          <body>Original-ID-Path:34</body>
+        </ownedComment>
+        <ownedRule xmi:id="90" name="post2">
+          <ownedComment xmi:id="91">
+            <body>Original-ID-Path:35</body>
+          </ownedComment>
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="92">
+            <ownedComment xmi:id="93">
+              <body>Original-ID-Path:36</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>not p1</body>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:IntervalConstraint" xmi:id="94" name="ZeroCalls" constrainedElement="48 12">
+          <ownedComment xmi:id="95">
+            <body>Original-ID-Path:37</body>
+          </ownedComment>
+          <specification xmi:type="uml:Interval" xmi:id="96" name="" max="116" min="116">
+            <ownedComment xmi:id="97">
+              <body>Original-ID-Path:38</body>
+            </ownedComment>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:id="98" name="pre2">
+          <ownedComment xmi:id="99">
+            <body>Original-ID-Path:39</body>
+          </ownedComment>
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="100">
+            <ownedComment xmi:id="101">
+              <body>Original-ID-Path:40</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>p1 = true</body>
+          </specification>
+        </ownedRule>
+        <edge xmi:type="uml:ControlFlow" xmi:id="102" name="ControlFlow_1" target="112" source="114">
+          <ownedComment xmi:id="103">
+            <body>Original-ID-Path:89</body>
+          </ownedComment>
+          <ownedComment xmi:id="104">
+            <body>Original-Structure:4 End</body>
+          </ownedComment>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="105" name="ControlFlow_2" target="114" source="110">
+          <ownedComment xmi:id="106">
+            <body>Original-ID-Path:90</body>
+          </ownedComment>
+          <ownedComment xmi:id="107">
+            <body>Original-Structure:4 Start</body>
+          </ownedComment>
+          <guard xmi:type="uml:OpaqueExpression" xmi:id="108">
+            <ownedComment xmi:id="109">
+              <body>Original-ID-Path:91</body>
+            </ownedComment>
+            <language>CIF</language>
+            <body>true</body>
+          </guard>
+        </edge>
+        <node xmi:type="uml:InitialNode" xmi:id="110" name="InitialNode" outgoing="105">
+          <ownedComment xmi:id="111">
+            <body>Original-ID-Path:92</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="112" name="ActivityFinalNode" incoming="102">
+          <ownedComment xmi:id="113">
+            <body>Original-ID-Path:93</body>
+          </ownedComment>
+        </node>
+        <node xmi:type="uml:CallBehaviorAction" xmi:id="114" name="flip" incoming="105" outgoing="102" behavior="46">
+          <ownedComment xmi:id="115">
+            <body>Original-ID-Path:94</body>
+          </ownedComment>
+        </node>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:LiteralInteger" xmi:id="116" name="LiteralZero">
+      <ownedComment xmi:id="117">
+        <body>Original-ID-Path:41</body>
+      </ownedComment>
+    </packagedElement>
+    <profileApplication xmi:id="118">
+      <eAnnotations xmi:id="119" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="https://github.com/TNO/SynthML/#/"/>
+      </eAnnotations>
+      <appliedProfile href="platform:/plugin/com.github.tno.synthml.uml.profile.plugin/model/synthml.uml#_SOCIsMDxEe6C9dKnjVMyDQ"/>
+    </profileApplication>
+  </uml:Model>
+  <SynthML:Postcondition xmi:id="120" base_Constraint="14"/>
+  <SynthML:SynthesisPrecondition xmi:id="121" base_Constraint="22"/>
+  <SynthML:UsagePrecondition xmi:id="122" base_Constraint="26"/>
+  <SynthML:FormalControlFlow xmi:id="123" outgoingGuard="true" base_ControlFlow="30"/>
+  <SynthML:FormalControlFlow xmi:id="124" outgoingGuard="true" base_ControlFlow="34"/>
+  <SynthML:FormalElement xmi:id="125" guard="true" base_RedefinableElement="46" atomic="true">
+    <effects>p1 := not p1</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalActivity xmi:id="126" base_Activity="48" interface="true"/>
+  <SynthML:FormalControlFlow xmi:id="127" outgoingGuard="true" base_ControlFlow="63"/>
+  <SynthML:FormalControlFlow xmi:id="128" outgoingGuard="true" base_ControlFlow="67"/>
+  <SynthML:FormalControlFlow xmi:id="129" outgoingGuard="true" base_ControlFlow="69"/>
+  <SynthML:FormalControlFlow xmi:id="130" outgoingGuard="true" base_ControlFlow="72"/>
+  <SynthML:Postcondition xmi:id="131" base_Constraint="90"/>
+  <SynthML:SynthesisPrecondition xmi:id="132" base_Constraint="98"/>
+  <SynthML:FormalControlFlow xmi:id="133" outgoingGuard="true" base_ControlFlow="102"/>
+  <SynthML:FormalControlFlow xmi:id="134" outgoingGuard="true" base_ControlFlow="105"/>
+</xmi:XMI>

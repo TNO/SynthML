@@ -282,7 +282,9 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         computeNonCallableElements();
 
         // Flatten UML activities and normalize IDs.
-        if (translationPurpose == UmlToCifTranslationPurpose.SYNTHESIS) {
+        if (translationPurpose == UmlToCifTranslationPurpose.SYNTHESIS
+                || translationPurpose == UmlToCifTranslationPurpose.INTERFACE)
+        {
             FlattenUMLActivity flattener = new FlattenUMLActivity(activity.getModel());
             flattener.transform();
             FileHelper.normalizeIds(activity.getModel());
@@ -342,8 +344,10 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
 
         // Translate all occurrence constraints of the input UML activity. For the language equivalence check, the
         // constraints have already been included in the structure and guards, and we want to check that it was done
-        // correctly, so we don't translate them.
-        if (translationPurpose != UmlToCifTranslationPurpose.LANGUAGE_EQUIVALENCE) {
+        // correctly, so we don't translate them. Interfaces cannot contain occurrence constraints.
+        if (translationPurpose == UmlToCifTranslationPurpose.SYNTHESIS
+                || translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION)
+        {
             List<Automaton> cifRequirementAutomata = translateOccurrenceConstraints();
             cifSpec.getComponents().addAll(cifRequirementAutomata);
         }
@@ -360,43 +364,27 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         switch (translationPurpose) {
             case SYNTHESIS:
             case GUARD_COMPUTATION: {
-                // Translate postconditions twice, once to determine the postcondition without structure, and once to
-                // determine the postcondition with structure. Both are later used to disable different events when
-                // different postconditions hold. The postcondition with structure is used as marking predicate.
-                Pair<List<AlgVariable>, AlgVariable> postconditionsWithoutStructure = translatePostconditions(
-                        cifNonAtomicVars, cifAtomicityVar, PostConditionKind.WITHOUT_STRUCTURE);
-                cifPlant.getDeclarations().addAll(postconditionsWithoutStructure.left);
-                postconditionVariables.put(PostConditionKind.WITHOUT_STRUCTURE, postconditionsWithoutStructure.right);
-                cifPlant.getDeclarations().add(postconditionsWithoutStructure.right);
-
-                Pair<List<AlgVariable>, AlgVariable> postconditionsWithStructure = translatePostconditions(
-                        cifNonAtomicVars, cifAtomicityVar, PostConditionKind.WITH_STRUCTURE);
-                cifPlant.getDeclarations().addAll(postconditionsWithStructure.left);
-                postconditionVariables.put(PostConditionKind.WITH_STRUCTURE, postconditionsWithStructure.right);
-                cifPlant.getDeclarations().add(postconditionsWithStructure.right);
-
-                cifPlant.getMarkeds().add(getTranslatedPostcondition(PostConditionKind.WITH_STRUCTURE));
+                translateTwoKindPostconditions(cifNonAtomicVars, cifAtomicityVar, cifPlant);
                 break;
             }
             case LANGUAGE_EQUIVALENCE: {
-                // Translate postconditions once, to get a single algebraic variable that represents the postcondition.
-                // It is used as marking predicate, and later also to disable events when the postcondition holds.
-                Pair<List<AlgVariable>, AlgVariable> postconditions = translatePostconditions(cifNonAtomicVars,
-                        cifAtomicityVar, PostConditionKind.SINGLE);
-                cifPlant.getDeclarations().addAll(postconditions.left);
-                postconditionVariables.put(PostConditionKind.SINGLE, postconditions.right);
-                cifPlant.getDeclarations().add(postconditions.right);
-
-                cifPlant.getMarkeds().add(getTranslatedPostcondition(PostConditionKind.SINGLE));
+                translateSingleKindPostconditions(cifNonAtomicVars, cifAtomicityVar, cifPlant);
                 break;
             }
+            case INTERFACE:
+                // Interface activities have no preconditions.
+                break;
 
             default:
                 throw new AssertionError("Unknown translation purpose: " + translationPurpose);
         }
 
         // Create extra requirements to ensure that, whenever the postcondition holds, no further steps can be taken.
-        if (translationPurpose != UmlToCifTranslationPurpose.LANGUAGE_EQUIVALENCE) {
+        // Interface activities have no activity final nodes, nor user-specified requirements, and therefore we don't
+        // add any event disablement requirments.
+        if (translationPurpose == UmlToCifTranslationPurpose.SYNTHESIS
+                || translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION)
+        {
             List<Invariant> cifDisableConstraints = createDisableEventsWhenDoneRequirements();
             cifSpec.getInvariants().addAll(cifDisableConstraints);
         }
@@ -468,11 +456,17 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
     private ActionTranslationResult translateAsAction(RedefinableElement umlElement, String name, boolean isAtomic,
             boolean controllableStartEvent, String entryGuard, String exitGuard)
     {
-        // For guard computation, force all start events to be controllable, as the structure of the synthesized UML
-        // activity is already fixed, and we just want to re-compute the guards as locally as possible. An exception is
-        // that the end event of a non-merged pattern must be uncontrollable. The corresponding UML element is an opaque
-        // action and is related to an end-only event created during the synthesis phase.
-        if (translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION) {
+        // For guard computation and interface activities, force all start events to be controllable, as the structure
+        // of the synthesized UML activity is already fixed, and we just want to re-compute the guards as locally as
+        // possible. For guard computation there is a exception, namely that the end event of a non-merged pattern must
+        // be uncontrollable. The corresponding UML element is an opaque action and is related to an end-only event
+        // created during the synthesis phase.
+        //
+        // The same exception should be present for interface activities, but we need an improved synthesis tracker to
+        // keep track of that information. In future we should fix this.
+        if (translationPurpose == UmlToCifTranslationPurpose.INTERFACE) {
+            controllableStartEvent = true;
+        } else if (translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION) {
             controllableStartEvent = !(umlElement instanceof OpaqueAction
                     && synthesisTracker.isRelatedToOriginalEndOnlyEvent(umlElement));
         }
@@ -640,13 +634,14 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         Verify.verify(!nonCallableElements.contains(activity), String.format(
                 "Activity '%s' should not be translated to CIF since it cannot be called.", activity.getName()));
 
-        // For the guard computation and language equivalence check, we are only concerned with the single activity
-        // currently being synthesized. Therefore, we do not translate other activities than the one that is currently
-        // being synthesized. The translation of other concrete activities would imply the translation of all its nodes,
-        // e.g., call behavior actions to some opaque behavior, as well as opaque actions. These nodes would interleave
-        // and interfere with the current activity nodes. For vertical scaling, this is still valid: once the
-        // activity has been synthesized, it contains the flattened called activities. Only the synthesized activity
-        // should be translated for guard computation and language equivalence check.
+        // For the guard computation, language equivalence check and interface activities, we are only concerned with
+        // the single activity currently being synthesized. Therefore, we do not translate other activities than the one
+        // that is currently being synthesized. The translation of other concrete activities would imply the translation
+        // of all its nodes, e.g., call behavior actions to some opaque behavior, as well as opaque actions. These nodes
+        // would interleave and interfere with the current activity nodes. For vertical scaling, this is still valid:
+        // once the activity has been synthesized, it contains the flattened called activities. Only the synthesized
+        // activity should be translated for guard computation and language equivalence check. For interface activities,
+        // the called activities are inlined by the flattener, so there is no need to translate other activities.
         if (translationPurpose != UmlToCifTranslationPurpose.SYNTHESIS && activity != this.activity) {
             return Pair.pair(new LinkedHashSet<>(), HashBiMap.create());
         }
@@ -1535,7 +1530,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 .filter(p -> PokaYokeUmlProfileUtil.isSynthesisPrecondition(p)).toList();
         List<AlgVariable> preconditionVars = translateUserSpecifiedPrePostconditions(synthesisPreconditions);
 
-        // Add the synthesized activity's initial node configuration.
+        // Add the synthesized/interface activity's initial node configuration.
         if (translationPurpose != UmlToCifTranslationPurpose.SYNTHESIS) {
             for (ActivityNode node: activity.getNodes()) {
                 if (node instanceof InitialNode initialNode) {
@@ -1743,6 +1738,53 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
     }
 
     /**
+     * Translate postconditions once, to get a single algebraic variable that represents the postcondition. It is used
+     * as marking predicate, and later also to disable events when the postcondition holds.
+     *
+     * @param cifNonAtomicVars The list of non-atomic CIF variables.
+     * @param cifAtomicityVar The CIF atomicity variable used for atomic non-deterministic actions.
+     * @param cifPlant The CIF plant automaton.
+     */
+    private void translateSingleKindPostconditions(List<DiscVariable> cifNonAtomicVars, DiscVariable cifAtomicityVar,
+            Automaton cifPlant)
+    {
+        Pair<List<AlgVariable>, AlgVariable> postconditions = translatePostconditions(cifNonAtomicVars, cifAtomicityVar,
+                PostConditionKind.SINGLE);
+        cifPlant.getDeclarations().addAll(postconditions.left);
+        postconditionVariables.put(PostConditionKind.SINGLE, postconditions.right);
+        cifPlant.getDeclarations().add(postconditions.right);
+
+        cifPlant.getMarkeds().add(getTranslatedPostcondition(PostConditionKind.SINGLE));
+    }
+
+    /**
+     * Translate postconditions twice, once to determine the postcondition without structure, and once to determine the
+     * postcondition with structure. Both are later used to disable different events when different postconditions hold.
+     * The postcondition with structure is used as marking predicate.
+     *
+     * @param cifNonAtomicVars The list of non-atomic CIF variables.
+     * @param cifAtomicityVar The CIF atomicity variable used for atomic non-deterministic actions.
+     * @param cifPlant The CIF plant automaton.
+     */
+    private void translateTwoKindPostconditions(List<DiscVariable> cifNonAtomicVars, DiscVariable cifAtomicityVar,
+            Automaton cifPlant)
+    {
+        Pair<List<AlgVariable>, AlgVariable> postconditionsWithoutStructure = translatePostconditions(cifNonAtomicVars,
+                cifAtomicityVar, PostConditionKind.WITHOUT_STRUCTURE);
+        cifPlant.getDeclarations().addAll(postconditionsWithoutStructure.left);
+        postconditionVariables.put(PostConditionKind.WITHOUT_STRUCTURE, postconditionsWithoutStructure.right);
+        cifPlant.getDeclarations().add(postconditionsWithoutStructure.right);
+
+        Pair<List<AlgVariable>, AlgVariable> postconditionsWithStructure = translatePostconditions(cifNonAtomicVars,
+                cifAtomicityVar, PostConditionKind.WITH_STRUCTURE);
+        cifPlant.getDeclarations().addAll(postconditionsWithStructure.left);
+        postconditionVariables.put(PostConditionKind.WITH_STRUCTURE, postconditionsWithStructure.right);
+        cifPlant.getDeclarations().add(postconditionsWithStructure.right);
+
+        cifPlant.getMarkeds().add(getTranslatedPostcondition(PostConditionKind.WITH_STRUCTURE));
+    }
+
+    /**
      * Creates CIF state/event exclusion invariant requirements to disable all events whenever the relevant activity
      * postcondition holds.
      *
@@ -1799,6 +1841,10 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
 
                 // If there is only one postcondition, there is nothing to choose.
                 case LANGUAGE_EQUIVALENCE -> PostConditionKind.SINGLE;
+
+                // Unsupported purposes.
+                case INTERFACE -> throw new RuntimeException(
+                        "Disabling events is not supported for interface activities.");
             };
 
             // Get the associated postcondition algebraic variable.

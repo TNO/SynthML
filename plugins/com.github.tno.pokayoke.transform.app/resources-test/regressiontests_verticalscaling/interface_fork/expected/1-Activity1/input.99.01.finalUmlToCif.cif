@@ -1,0 +1,17 @@
+uncontrollable __node__CallBehaviorAction__35;
+plant automaton Class1:
+  disc bool p1 in any;
+  disc bool __controlflow__30;
+  disc bool __controlflow__31 = true;
+  alg bool pre1 = not p1;
+  alg bool __token_on_first_controlflow = __controlflow__31;
+  alg bool __precondition = pre1 and __token_on_first_controlflow;
+  alg bool __token_on_last_controlflow = __controlflow__30;
+  alg bool __postcondition = __token_on_last_controlflow;
+  initial __precondition;
+  marked __postcondition;
+  location:
+    initial;
+    marked;
+    edge __node__CallBehaviorAction__35 when true, __controlflow__31, true, not __controlflow__30 do p1 := not p1, __controlflow__31 := false, __controlflow__30 := true;
+end

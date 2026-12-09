@@ -45,6 +45,7 @@ import org.eclipse.escet.cif.metamodel.java.CifConstructors;
 import org.eclipse.escet.common.java.Lists;
 import org.eclipse.escet.common.java.Pair;
 import org.eclipse.escet.common.java.Termination;
+import org.eclipse.uml2.uml.Activity;
 import org.eclipse.uml2.uml.ActivityEdge;
 import org.eclipse.uml2.uml.ActivityFinalNode;
 import org.eclipse.uml2.uml.ActivityNode;
@@ -92,12 +93,15 @@ public class GuardComputation {
         this.synthesisTracker = tracker;
     }
 
-    public void computeGuards(Specification specification, Path specPath) {
+    public CifDataSynthesisResult computeGuards(Specification specification, Path specPath) {
+        // Get translation purpose.
+        UmlToCifTranslationPurpose purpose = synthesisTracker.isInterfaceActivity()
+                ? UmlToCifTranslationPurpose.INTERFACE : UmlToCifTranslationPurpose.GUARD_COMPUTATION;
+
         // Obtain the mapping from UML (activity) elements to all the CIF start events created for them. Note that we
         // can have multiple of them in case we have 'or'-type nodes with multiple incoming and/or outgoing control
         // flows.
-        Map<RedefinableElement, List<Event>> startEventMap = reverse(
-                synthesisTracker.getStartEventMap(UmlToCifTranslationPurpose.GUARD_COMPUTATION));
+        Map<RedefinableElement, List<Event>> startEventMap = reverse(synthesisTracker.getStartEventMap(purpose));
 
         // Helper function for obtaining the single CIF start event of a given UML element.
         Function<RedefinableElement, Event> getSingleStartEvent = element -> {
@@ -166,11 +170,25 @@ public class GuardComputation {
                     addIncomingGuard(pair.right, toUmlGuard(guard, cifBddSpec));
                 }
             } else if (node instanceof MergeNode) {
-                // Compute an outgoing guard for every incoming control flow of the merge node.
-                for (Pair<ActivityEdge, ActivityEdge> pair: getControlFlowPairs(node)) {
-                    CifBddEdge edge = getCorrespondingEdge.apply(activityOrNodeMapping.get(pair));
-                    BDD guard = computeGuard(edge, controlledStates, internalVars);
-                    addOutgoingGuard(pair.left, toUmlGuard(guard, cifBddSpec));
+                // If the merge node does not have the outgoing edge and is within an interface activity, it represent
+                // the activity final node of a called activity, hence it should be treated as an activity final node.
+                // If it does not have outgoing edges but it is not in an interface activity, something went wrong, so
+                // we throw an exception. Otherwise, if the merge node has the outgoing edge, compute the guards based
+                // on the pairs of edges.
+                if (node.getOutgoings().isEmpty()) {
+                    if (PokaYokeUmlProfileUtil.isInterface((Activity)node.eContainer())) {
+                        addGuardToTerminalNode(node, controlledStates, cifBddSpec, internalVars);
+                    } else {
+                        throw new RuntimeException(
+                                "Found a merge node without outgoing edges within a non-interface activity.");
+                    }
+                } else {
+                    // Compute an outgoing guard for every incoming control flow of the merge node.
+                    for (Pair<ActivityEdge, ActivityEdge> pair: getControlFlowPairs(node)) {
+                        CifBddEdge edge = getCorrespondingEdge.apply(activityOrNodeMapping.get(pair));
+                        BDD guard = computeGuard(edge, controlledStates, internalVars);
+                        addOutgoingGuard(pair.left, toUmlGuard(guard, cifBddSpec));
+                    }
                 }
             } else if (node instanceof ForkNode) {
                 // Compute an outgoing guard for the (single) incoming control flow of the fork node.
@@ -195,21 +213,7 @@ public class GuardComputation {
                 controlledGuard.free();
                 addIncomingGuard(outgoing, toUmlGuard(guard, cifBddSpec));
             } else if (node instanceof ActivityFinalNode) {
-                // Compute an outgoing guard for the (single) incoming control flow of the final node. In the UML
-                // activity, we can only take the final node if there is a token in the incoming control flow to the
-                // final node. We assume we arrive there only if that concerns a controlled system state. Hence, the
-                // uncontrolled guard consists of the conjunction of these two predicates. For the final node to be
-                // taken, the marker predicate must also hold. Hence, we add this via conjunction for the controlled
-                // system guard. We then compute the extra condition needed for the final node to be taken. We check
-                // that this extra guard is always 'true', since if it is not 'true', there is a deadlock.
-                ActivityEdge incoming = Lists.single(node.getIncomings());
-                BDD tokenConstraint = getTokenConstraint(incoming, cifBddSpec);
-                BDD uncontrolledGuard = controlledStates.id().andWith(tokenConstraint);
-                BDD controlledGuard = uncontrolledGuard.and(cifBddSpec.marked);
-                BDD guard = computeGuard(uncontrolledGuard, controlledGuard, internalVars);
-                Verify.verify(guard.isOne());
-                controlledGuard.free();
-                addOutgoingGuard(incoming, toUmlGuard(guard, cifBddSpec));
+                addGuardToTerminalNode(node, controlledStates, cifBddSpec, internalVars);
             } else if (node instanceof CallBehaviorAction || node instanceof OpaqueAction) {
                 // Compute an outgoing guard for the (single) incoming control flow of the action node.
                 ActivityEdge incoming = Lists.single(node.getIncomings());
@@ -229,6 +233,8 @@ public class GuardComputation {
         for (CifBddEdge edge: cifBddSpec.edges) {
             edge.freeBDDs();
         }
+
+        return synthResult;
     }
 
     /**
@@ -460,5 +466,27 @@ public class GuardComputation {
         List<String> guards = Arrays.asList(PokaYokeUmlProfileUtil.getOutgoingGuard(edge), guard).stream()
                 .filter(g -> !ExprHelper.isNullOrTriviallyTrue(g)).toList();
         PokaYokeUmlProfileUtil.setOutgoingGuard(edge, ExprHelper.conjoinExprs(guards));
+    }
+
+    private void addGuardToTerminalNode(ActivityNode node, BDD controlledStates, CifBddSpec cifBddSpec,
+            BDDVarSet internalVars)
+    {
+        // Compute an outgoing guard for the (single) incoming control flow of the activity final node, or of the
+        // "final" merge node in interface activities (representing the activity final node of a called activity). This
+        // node is denoted "terminal" node. In the UML activity, we can only take the terminal node if there is a token
+        // in the incoming control flow to the terminal node. We assume we arrive there only if that concerns a
+        // controlled system state. Hence, the uncontrolled guard consists of the conjunction of these two predicates.
+        // For the terminal node to be taken, the marker predicate must also hold (note that for interface activities,
+        // we do not allow postconditions, so the marker predicate is trivially true). Hence, we add this via
+        // conjunction for the controlled system guard. We then compute the extra condition needed for the terminal node
+        // to be taken. We check that this extra guard is always 'true', since if it is not 'true', there is a deadlock.
+        ActivityEdge incoming = Lists.single(node.getIncomings());
+        BDD tokenConstraint = getTokenConstraint(incoming, cifBddSpec);
+        BDD uncontrolledGuard = controlledStates.id().andWith(tokenConstraint);
+        BDD controlledGuard = uncontrolledGuard.and(cifBddSpec.marked);
+        BDD guard = computeGuard(uncontrolledGuard, controlledGuard, internalVars);
+        Verify.verify(guard.isOne());
+        controlledGuard.free();
+        addOutgoingGuard(incoming, toUmlGuard(guard, cifBddSpec));
     }
 }

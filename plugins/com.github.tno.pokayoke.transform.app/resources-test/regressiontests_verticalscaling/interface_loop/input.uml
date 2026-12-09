@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:SynthML="https://github.com/TNO/SynthML/" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">
+  <uml:Model xmi:id="_j9HRsPFHEfCheqtoTV509A" name="NewModel">
+    <packagedElement xmi:type="uml:Class" xmi:id="_ltUrEPFHEfCheqtoTV509A" name="Class1" classifierBehavior="_qFrycPFHEfCheqtoTV509A" isActive="true">
+      <ownedAttribute xmi:id="_m5MoUPFHEfCheqtoTV509A" name="p1">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_ofROQfFHEfCheqtoTV509A" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_ofROQvFHEfCheqtoTV509A" value="1"/>
+        <defaultValue xmi:type="uml:LiteralNull" xmi:id="_tnKBMPFfEfC-ou6Js84A8w"/>
+      </ownedAttribute>
+      <ownedBehavior xmi:type="uml:Activity" xmi:id="_qFrycPFHEfCheqtoTV509A" name="Activity1" isAbstract="true" postcondition="_rO9usPFHEfCheqtoTV509A" precondition="_-XkAIPFbEfC-ou6Js84A8w _EezEIPFcEfC-ou6Js84A8w">
+        <ownedRule xmi:id="_rO9usPFHEfCheqtoTV509A" name="post1">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_sXbyoPFHEfCheqtoTV509A">
+            <language>CIF</language>
+            <body>p1</body>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:IntervalConstraint" xmi:id="_EkSYMPFIEfCheqtoTV509A" name="ZeroCalls" constrainedElement="_0es0sPFHEfCheqtoTV509A _Zt5PMPFIEfCheqtoTV509A">
+          <specification xmi:type="uml:Interval" xmi:id="_IQ3-sPFIEfCheqtoTV509A" name="" max="_J2t7IPFIEfCheqtoTV509A" min="_J2t7IPFIEfCheqtoTV509A"/>
+        </ownedRule>
+        <ownedRule xmi:id="_-XkAIPFbEfC-ou6Js84A8w" name="pre1">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_8_FOIPMQEfGrs5vR1U346Q">
+            <language>CIF</language>
+            <body>p1 = false</body>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:id="_EezEIPFcEfC-ou6Js84A8w" name="usage1">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_29kqoPHmEfCXN9XhAxfhYQ">
+            <language>CIF</language>
+            <body>true</body>
+          </specification>
+        </ownedRule>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="_tKlG0PFHEfCheqtoTV509A" name="flip"/>
+      <ownedBehavior xmi:type="uml:Activity" xmi:id="_0es0sPFHEfCheqtoTV509A" name="Interface" node="_2lkakPFHEfCheqtoTV509A _6eZGQPFHEfCheqtoTV509A _75fLQPFHEfCheqtoTV509A _DNulMPFZEfCDQPAcTub09w">
+        <edge xmi:type="uml:ControlFlow" xmi:id="_8ytSQPFHEfCheqtoTV509A" target="_6eZGQPFHEfCheqtoTV509A" source="_2lkakPFHEfCheqtoTV509A">
+          <guard xmi:type="uml:OpaqueExpression" xmi:id="_mFK90PFcEfC-ou6Js84A8w">
+            <language>CIF</language>
+            <body>not p1</body>
+          </guard>
+          <weight xmi:type="uml:LiteralInteger" xmi:id="_8yt5UfFHEfCheqtoTV509A" name="Initial1_To_Merge1_weight"/>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="_9Se-gPFHEfCheqtoTV509A" target="_75fLQPFHEfCheqtoTV509A" source="_6eZGQPFHEfCheqtoTV509A">
+          <guard xmi:type="uml:LiteralBoolean" xmi:id="_9Se-gfFHEfCheqtoTV509A" name="Merge1_To__guard" value="true"/>
+          <weight xmi:type="uml:LiteralInteger" xmi:id="_9SflkPFHEfCheqtoTV509A" name="Merge1_To__weight"/>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="_msArcPFIEfCheqtoTV509A" target="_6eZGQPFHEfCheqtoTV509A" source="_DNulMPFZEfCDQPAcTub09w">
+          <guard xmi:type="uml:LiteralBoolean" xmi:id="_msBSgPFIEfCheqtoTV509A" name="_To_Merge1_guard" value="true"/>
+          <weight xmi:type="uml:LiteralInteger" xmi:id="_msBSgfFIEfCheqtoTV509A" name="_To_Merge1_weight"/>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="_F-HCIPFZEfCDQPAcTub09w" target="_DNulMPFZEfCDQPAcTub09w" source="_75fLQPFHEfCheqtoTV509A">
+          <guard xmi:type="uml:LiteralBoolean" xmi:id="_F-HCIfFZEfCDQPAcTub09w" name="_To__guard" value="true"/>
+          <weight xmi:type="uml:LiteralInteger" xmi:id="_F-I3UPFZEfCDQPAcTub09w" name="_To__weight"/>
+        </edge>
+        <node xmi:type="uml:InitialNode" xmi:id="_2lkakPFHEfCheqtoTV509A" name="" outgoing="_8ytSQPFHEfCheqtoTV509A"/>
+        <node xmi:type="uml:MergeNode" xmi:id="_6eZGQPFHEfCheqtoTV509A" name="" incoming="_8ytSQPFHEfCheqtoTV509A _msArcPFIEfCheqtoTV509A" outgoing="_9Se-gPFHEfCheqtoTV509A"/>
+        <node xmi:type="uml:CallBehaviorAction" xmi:id="_75fLQPFHEfCheqtoTV509A" incoming="_9Se-gPFHEfCheqtoTV509A" outgoing="_F-HCIPFZEfCDQPAcTub09w" behavior="_qFrycPFHEfCheqtoTV509A"/>
+        <node xmi:type="uml:CallBehaviorAction" xmi:id="_DNulMPFZEfCDQPAcTub09w" incoming="_F-HCIPFZEfCDQPAcTub09w" outgoing="_msArcPFIEfCheqtoTV509A" behavior="_Zt5PMPFIEfCheqtoTV509A"/>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:Activity" xmi:id="_Zt5PMPFIEfCheqtoTV509A" name="Activity2" isAbstract="true" postcondition="_bW_T8PFIEfCheqtoTV509A" precondition="_9zgUsPMQEfGrs5vR1U346Q">
+        <ownedRule xmi:id="_bW_T8PFIEfCheqtoTV509A" name="post2">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_cnercPFIEfCheqtoTV509A">
+            <language>CIF</language>
+            <body>not p1</body>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:IntervalConstraint" xmi:id="_eRadsPFIEfCheqtoTV509A" name="ZeroCalls" constrainedElement="_0es0sPFHEfCheqtoTV509A _qFrycPFHEfCheqtoTV509A">
+          <specification xmi:type="uml:Interval" xmi:id="_uETHoPFIEfCheqtoTV509A" name="" max="_J2t7IPFIEfCheqtoTV509A" min="_J2t7IPFIEfCheqtoTV509A"/>
+        </ownedRule>
+        <ownedRule xmi:id="_9zgUsPMQEfGrs5vR1U346Q" name="pre2">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="__knF8PMQEfGrs5vR1U346Q">
+            <language>CIF</language>
+            <body>p1 = true</body>
+          </specification>
+        </ownedRule>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:LiteralInteger" xmi:id="_J2t7IPFIEfCheqtoTV509A" name="LiteralZero"/>
+    <profileApplication xmi:id="_ofOyAPFHEfCheqtoTV509A">
+      <eAnnotations xmi:id="_ofROQPFHEfCheqtoTV509A" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="https://github.com/TNO/SynthML/#/"/>
+      </eAnnotations>
+      <appliedProfile href="platform:/plugin/com.github.tno.synthml.uml.profile.plugin/model/synthml.uml#_SOCIsMDxEe6C9dKnjVMyDQ"/>
+    </profileApplication>
+  </uml:Model>
+  <SynthML:Postcondition xmi:id="_r7rqwPFHEfCheqtoTV509A" base_Constraint="_rO9usPFHEfCheqtoTV509A"/>
+  <SynthML:FormalElement xmi:id="_tyBhUPFHEfCheqtoTV509A" guard="true" base_RedefinableElement="_tKlG0PFHEfCheqtoTV509A" atomic="true">
+    <effects>p1 := not p1</effects>
+  </SynthML:FormalElement>
+  <SynthML:Postcondition xmi:id="_cFv3YPFIEfCheqtoTV509A" base_Constraint="_bW_T8PFIEfCheqtoTV509A"/>
+  <SynthML:SynthesisPrecondition xmi:id="__N2u8PFbEfC-ou6Js84A8w" base_Constraint="_-XkAIPFbEfC-ou6Js84A8w"/>
+  <SynthML:UsagePrecondition xmi:id="_FHNvAPFcEfC-ou6Js84A8w" base_Constraint="_EezEIPFcEfC-ou6Js84A8w"/>
+  <SynthML:FormalActivity xmi:id="_tkkqUKeVEfGrbaX5-Sz8qA" base_Activity="_0es0sPFHEfCheqtoTV509A" interface="true"/>
+  <SynthML:SynthesisPrecondition xmi:id="_-FJeUPMQEfGrs5vR1U346Q" base_Constraint="_9zgUsPMQEfGrs5vR1U346Q"/>
+</xmi:XMI>

@@ -41,9 +41,11 @@ import org.eclipse.escet.common.app.framework.io.MemAppStream;
 import org.eclipse.escet.common.java.Pair;
 import org.eclipse.escet.common.java.PathPair;
 import org.eclipse.uml2.uml.Activity;
+import org.eclipse.uml2.uml.CallBehaviorAction;
+import org.eclipse.uml2.uml.ControlNode;
 import org.eclipse.uml2.uml.Model;
 
-import com.github.tno.pokayoke.transform.activitysynthesis.AbstractActivityDependencyOrderer;
+import com.github.tno.pokayoke.transform.activitysynthesis.ActivitySynthesisDependencyOrderer;
 import com.github.tno.pokayoke.transform.activitysynthesis.CIFDataSynthesisHelper;
 import com.github.tno.pokayoke.transform.activitysynthesis.CheckNonDeterministicChoices;
 import com.github.tno.pokayoke.transform.activitysynthesis.CifSourceSinkLocationTransformer;
@@ -69,6 +71,7 @@ import com.github.tno.pokayoke.transform.track.UmlToCifTranslationPurpose;
 import com.github.tno.pokayoke.transform.uml2cif.UmlToCifTranslator;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
+import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 
@@ -95,9 +98,9 @@ public class FullSynthesisApp {
         CompositeDataTypeFlattener.flattenCompositeDataTypes(umlSpec, ctxManager);
         ctxManager.refresh();
 
-        // Synthesize all abstract activities in the loaded UML specification in the proper order.
+        // Synthesize all abstract and interface activities in the loaded UML specification in the proper order.
         CifContext context = ctxManager.getGlobalContext();
-        AbstractActivityDependencyOrderer orderer = new AbstractActivityDependencyOrderer(context.getAllActivities());
+        ActivitySynthesisDependencyOrderer orderer = new ActivitySynthesisDependencyOrderer(context.getAllActivities());
         List<Activity> activities = orderer.computeOrder();
 
         if (activities == null) {
@@ -125,13 +128,20 @@ public class FullSynthesisApp {
     public static void performFullSynthesis(Activity activity, String filePrefix, Path outputFolderPath,
             CifContextManager ctxManager, List<String> warnings) throws IOException, CoreException
     {
+        // Perform extra validation steps for interface activities.
+        if (PokaYokeUmlProfileUtil.isInterface(activity)) {
+            performExtraValidationForInterfaces(activity);
+        }
+
         // Instantiate the tracker that indicates how results from intermediate steps of the activity synthesis chain
         // relate to the input UML.
         SynthesisChainTracking tracker = new SynthesisChainTracking(activity);
 
         // Translate the UML specification to a CIF specification.
-        UmlToCifTranslator umlToCifTranslator = new UmlToCifTranslator(ctxManager.getGlobalContext(), activity,
-                UmlToCifTranslationPurpose.SYNTHESIS, tracker, warnings);
+        UmlToCifTranslationPurpose purpose = PokaYokeUmlProfileUtil.isInterface(activity)
+                ? UmlToCifTranslationPurpose.INTERFACE : UmlToCifTranslationPurpose.SYNTHESIS;
+        UmlToCifTranslator umlToCifTranslator = new UmlToCifTranslator(ctxManager.getGlobalContext(), activity, purpose,
+                tracker, warnings);
         Specification cifSpec = umlToCifTranslator.translate();
         Path cifSpecPath = outputFolderPath.resolve(filePrefix + ".01.cif");
         try {
@@ -156,7 +166,37 @@ public class FullSynthesisApp {
         CifBddSpec cifBddSpec = CIFDataSynthesisHelper.getCifBddSpec(cifSpec,
                 cifRestrictedSpecPath.toAbsolutePath().toString(), settings);
 
-        // Perform synthesis.
+        // Handle interface activity.
+        if (PokaYokeUmlProfileUtil.isInterface(activity)) {
+            // Post-process the activity to remove the names of edges and nodes.
+            Path umlLabelsRemovedOutputPath = outputFolderPath.resolve(filePrefix + ".03.labelsremoved.uml");
+            PostProcessActivity.removeNodesEdgesNames(activity);
+            FileHelper.storeModel(activity.getModel(), umlLabelsRemovedOutputPath.toString());
+
+            // Computing guards.
+            GuardComputation guardComputer = new GuardComputation(umlToCifTranslator, tracker);
+            CifDataSynthesisResult cifSynthesisResult = guardComputer.computeGuards(cifSpec,
+                    umlLabelsRemovedOutputPath);
+
+            // Store the CIF model with the computed guards.
+            Path cifSynthesisPath = outputFolderPath.resolve(filePrefix + ".04.ctrlsys.cif");
+            CIFDataSynthesisHelper.convertSynthesisResultToCif(cifSpec, cifSynthesisResult, cifSynthesisPath,
+                    outputFolderPath.toString());
+
+            // Store the UML model with the computed guards.
+            Path umlGuardsOutputPath = outputFolderPath.resolve(filePrefix + ".05.guardsadded.uml");
+            FileHelper.storeModel(umlToCifTranslator.getActivity().getModel(), umlGuardsOutputPath.toString());
+
+            // Validate the output UML model.
+            ValidationHelper.validateModel(activity.getModel());
+
+            // Check the activity for non-deterministic choices.
+            CheckNonDeterministicChoices.check(activity, umlToCifTranslator, warnings, cifBddSpec);
+
+            return;
+        }
+
+        // Activity is not an interface activity, but rather an abstract activity. Perform synthesis.
         CifDataSynthesisResult cifSynthesisResult = CIFDataSynthesisHelper.synthesize(cifBddSpec, settings);
 
         // Convert synthesis result back to CIF.
@@ -340,6 +380,29 @@ public class FullSynthesisApp {
         // translation to CIF of the final UML model. Throws a runtime error if models are non-equivalent.
         performLanguageEquivalenceCheck(filePrefix, outputFolderPath, umlToCifTranslator, tracker, ctxManager,
                 warnings);
+    }
+
+    private static void performExtraValidationForInterfaces(Activity activity) {
+        // Check that the interface activity contains only control nodes and call behaviors.
+        if (activity.getNodes().stream()
+                .anyMatch(n -> !(n instanceof ControlNode || n instanceof CallBehaviorAction)))
+        {
+            throw new RuntimeException("Interface activity " + activity.getName()
+                    + " can only contain control nodes and call behavior action nodes.");
+        }
+
+        // Check that every call behavior action is non-shadowed.
+        Set<CallBehaviorAction> callBehaviors = activity.getNodes().stream()
+                .filter(n -> n instanceof CallBehaviorAction).map(CallBehaviorAction.class::cast)
+                .collect(Collectors.toSet());
+        if (callBehaviors.stream().anyMatch(cb -> PokaYokeUmlProfileUtil.isFormalElement(cb))) {
+            throw new RuntimeException("Only non-shadowed call behaviors are allowed within an interface activity.");
+        }
+
+        // Ideally, we would allow call behavior action nodes to call only activities. However, we must also allow calls
+        // to opaque behaviors due to the way the UML flattener currently works, i.e., by flattening the entire model at
+        // each synthesis round. If the UML flattener is modified to flatten one activity at a time, we can introduce
+        // this additional check.
     }
 
     private static Pair<String, Set<String>> getPreservedAndRemovedEventNames(Specification spec,

@@ -324,6 +324,14 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         if (clazz.getOwnedRules().stream().anyMatch(IntervalConstraint.class::isInstance)) {
             error("Class contains interval constraints.", UMLPackage.Literals.NAMESPACE__MEMBER);
         }
+
+        // Classes must have at most one interface activity.
+        long numberOfInterfaceActivities = clazz.getOwnedBehaviors().stream()
+                .filter(b -> b instanceof Activity activity && PokaYokeUmlProfileUtil.isInterface(activity)).count();
+        if (numberOfInterfaceActivities > 1) {
+            error("Class can contain at most one interface activity.",
+                    UMLPackage.Literals.BEHAVIORED_CLASSIFIER__OWNED_BEHAVIOR);
+        }
     }
 
     @Check
@@ -590,19 +598,14 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             error("Interface activity " + activity.getName() + " must be concrete.", null);
         }
 
-        // Check that the interface activity contains only control nodes and call behaviors.
-        if (activity.getNodes().stream()
-                .anyMatch(n -> !(n instanceof ControlNode || n instanceof CallBehaviorAction)))
-        {
-            error("Interface activity " + activity.getName()
-                    + " can only contain control nodes and call behavior action nodes.", null);
+        // An interface activity cannot have postconditions.
+        if (!activity.getPostconditions().isEmpty()) {
+            error("Interface activity cannot contain postconditions.", null);
         }
 
-        // An interface activity can have postconditions if it contains an activity final node.
-        if (!activity.getPostconditions().isEmpty()
-                && !activity.getNodes().stream().anyMatch(n -> n instanceof ActivityFinalNode))
-        {
-            error("Interface activity can contain postconditions if it has an activity final node.", null);
+        // An interface activity must have no activity final nodes.
+        if (activity.getNodes().stream().anyMatch(n -> n instanceof ActivityFinalNode)) {
+            error("Interface activity cannot contain activity final nodes.", null);
         }
 
         // Check that an interface activity does not contain interval constraints.
@@ -613,17 +616,6 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         // Check that an activity does not contain parameters.
         if (PokaYokeUmlProfileUtil.isParameterizedActivity(activity)) {
             error("Interface activity cannot be parameterized.", null);
-        }
-
-        // Check that every call behavior action is non-shadowed and calls an activity.
-        Set<CallBehaviorAction> callBehaviors = activity.getNodes().stream()
-                .filter(n -> n instanceof CallBehaviorAction).map(CallBehaviorAction.class::cast)
-                .collect(Collectors.toSet());
-        if (callBehaviors.stream().anyMatch(cb -> PokaYokeUmlProfileUtil.isShadowedCallBehavior(cb))) {
-            error("Only non-shadowed call behaviors are allowed within an interface activity.", null);
-        }
-        if (callBehaviors.stream().anyMatch(cb -> !(cb.getBehavior() instanceof Activity))) {
-            error("Call behaviors within an interface activity must call an activity.", null);
         }
     }
 
@@ -739,9 +731,22 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                         UMLPackage.Literals.ACTIVITY_NODE__INCOMING);
             }
             if (node.getOutgoings().size() != 1) {
-                error(String.format("Node of type '%s' should have exactly one outgoing edge, but got %s.",
-                        node.getClass().getSimpleName(), node.getOutgoings().size()), node,
-                        UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                // Call behavior actions are allowed to have no outgoing edges in interface activities.
+                Activity activity = (Activity)node.eContainer();
+                if (node instanceof CallBehaviorAction && PokaYokeUmlProfileUtil.isInterface(activity)) {
+                    int outgoingCount = node.getOutgoings().size();
+                    if (outgoingCount > 1) {
+                        error(String.format(
+                                "Call behavior actions can have at most one outgoing edge in an interface activity, but got %d.",
+                                node.getClass().getSimpleName(), outgoingCount), node,
+                                UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                    }
+                } else {
+                    error(String.format(
+                            "Node of type '%s' should have exactly one outgoing edge in a concrete non-interface activity, but got %s.",
+                            node.getClass().getSimpleName(), node.getOutgoings().size()), node,
+                            UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                }
             }
         } else if (node instanceof DecisionNode || node instanceof ForkNode) {
             if (node.getIncomings().size() != 1) {
@@ -759,9 +764,23 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                         node.getClass().getSimpleName()), node, UMLPackage.Literals.ACTIVITY_NODE__INCOMING);
             }
             if (node.getOutgoings().size() != 1) {
-                error(String.format("Node of type '%s' should have exactly one outgoing edge, but got %s.",
-                        node.getClass().getSimpleName(), node.getOutgoings().size()), node,
-                        UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                // Merge nodes are allowed to have no outgoing edges in interface activities.
+                // We temporarily allow this, to support inlined lower-level activities, since we don't fold them back
+                // yet.
+                Activity activity = (Activity)node.eContainer();
+                if (node instanceof MergeNode && PokaYokeUmlProfileUtil.isInterface(activity)) {
+                    int outgoingCount = node.getOutgoings().size();
+                    if (outgoingCount > 1) {
+                        error(String.format(
+                                "Merge nodes can have at most one outgoing edge in an interface activity, but got %d.",
+                                outgoingCount), node, UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                    }
+                } else {
+                    error(String.format(
+                            "Node of type '%s' should have exactly one outgoing edge in a concrete non-interface activity, but got %s.",
+                            node.getClass().getSimpleName(), node.getOutgoings().size()), node,
+                            UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
+                }
             }
         } else if (node instanceof InitialNode) {
             if (node.getIncomings().size() != 0) {
