@@ -398,6 +398,11 @@ public class FullSynthesisApp {
         if (callBehaviors.stream().anyMatch(cb -> PokaYokeUmlProfileUtil.isFormalElement(cb))) {
             throw new RuntimeException("Only non-shadowed call behaviors are allowed within an interface activity.");
         }
+
+        // Ideally, we would allow call behavior action nodes to call only activities. However, we must also allow calls
+        // to opaque behaviors due to the way the UML flattener currently works, i.e., by flattening the entire model at
+        // each synthesis round. If the UML flattener is modified to flatten one activity at a time, we can introduce
+        // this additional check.
     }
 
     private static Pair<String, Set<String>> getPreservedAndRemovedEventNames(Specification spec,
