@@ -733,11 +733,11 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             if (node.getOutgoings().size() != 1) {
                 // Call behavior actions are allowed to have no outgoing edges in interface activities.
                 Activity activity = (Activity)node.eContainer();
-                if (PokaYokeUmlProfileUtil.isInterface(activity)) {
+                if (node instanceof CallBehaviorAction && PokaYokeUmlProfileUtil.isInterface(activity)) {
                     int outgoingCount = node.getOutgoings().size();
                     if (outgoingCount > 1) {
                         error(String.format(
-                                "Node of type '%s' can have at most one outgoing edge in an interface activity, but got %d.",
+                                "Call behavior actions can have at most one outgoing edge in an interface activity, but got %d.",
                                 node.getClass().getSimpleName(), outgoingCount), node,
                                 UMLPackage.Literals.ACTIVITY_NODE__OUTGOING);
                     }
