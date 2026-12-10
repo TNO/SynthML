@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feature
-      id="com.github.tno.pokayoke.product.feature"
+      id="com.github.tno.synthml.product.feature"
       label="Poka Yoke Product Feature"
       version="0.0.1.qualifier"
       provider-name="TNO-ESI"
-      plugin="com.github.tno.pokayoke.product.branding">
+      plugin="com.github.tno.synthml.product.branding">
 
    <description url="http://www.example.com/description">
       [Enter Feature Description here.]
@@ -19,7 +19,7 @@
    </license>
 
    <includes
-         id="com.github.tno.pokayoke.feature"
+         id="com.github.tno.synthml.feature"
          version="0.0.0"/>
 
    <requires>
@@ -30,7 +30,7 @@
    </requires>
 
    <plugin
-         id="com.github.tno.pokayoke.product.branding"
+         id="com.github.tno.synthml.product.branding"
          download-size="0"
          install-size="0"
          version="0.0.0"/>

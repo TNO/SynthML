@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?pde version="3.5"?>
-<product name="Poka Yoke" uid="com.github.tno.pokayoke.ide" id="com.github.tno.pokayoke.product.branding.product" application="org.eclipse.ui.ide.workbench" version="0.0.1.qualifier" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
+<product name="Poka Yoke" uid="com.github.tno.synthml.ide" id="com.github.tno.synthml.product.branding.product" application="org.eclipse.ui.ide.workbench" version="0.0.1.qualifier" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
 
    <aboutInfo>
-      <image path="/com.github.tno.pokayoke.product.branding/images/about.png"/>
+      <image path="/com.github.tno.synthml.product.branding/images/about.png"/>
       <text>
          Poka Yoke
       </text>
@@ -27,16 +27,16 @@
       </vmArgs>
    </launcherArgs>
 
-   <windowImages i16="/com.github.tno.pokayoke.product.branding/images/pokayoke16.png" i32="/com.github.tno.pokayoke.product.branding/images/pokayoke32.png" i48="/com.github.tno.pokayoke.product.branding/images/pokayoke48.png" i64="/com.github.tno.pokayoke.product.branding/images/pokayoke64.png" i128="/com.github.tno.pokayoke.product.branding/images/pokayoke128.png" i256="/com.github.tno.pokayoke.product.branding/images/pokayoke256.png"/>
+   <windowImages i16="/com.github.tno.synthml.product.branding/images/pokayoke16.png" i32="/com.github.tno.synthml.product.branding/images/pokayoke32.png" i48="/com.github.tno.synthml.product.branding/images/pokayoke48.png" i64="/com.github.tno.synthml.product.branding/images/pokayoke64.png" i128="/com.github.tno.synthml.product.branding/images/pokayoke128.png" i256="/com.github.tno.synthml.product.branding/images/pokayoke256.png"/>
 
    <splash
-      location="com.github.tno.pokayoke.product.branding"
+      location="com.github.tno.synthml.product.branding"
       startupProgressRect="4,180,413,10"
       startupMessageRect="4,162,413,18"
       startupForegroundColor="9C9696" />
    <launcher name="pokayoke">
       <win useIco="true">
-         <ico path="/com.github.tno.pokayoke.product.branding/images/pokayoke.ico"/>
+         <ico path="/com.github.tno.synthml.product.branding/images/synthml.ico"/>
          <bmp/>
       </win>
    </launcher>
@@ -57,7 +57,7 @@ This work is protected by copyright laws and international treaties.
    </plugins>
 
    <features>
-      <feature id="com.github.tno.pokayoke.product.feature" installMode="root"/>
+      <feature id="com.github.tno.synthml.product.feature" installMode="root"/>
    </features>
 
    <configurations>

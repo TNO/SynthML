@@ -57,7 +57,7 @@
          point="org.eclipse.ui.intro">
       <introProductBinding
             introId="org.eclipse.ui.intro.universal"
-            productId="com.github.tno.pokayoke.product.branding.product">
+            productId="com.github.tno.synthml.product.branding.product">
       </introProductBinding>
    </extension>
 </plugin>
