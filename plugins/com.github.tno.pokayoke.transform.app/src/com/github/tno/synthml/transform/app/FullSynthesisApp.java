@@ -270,7 +270,7 @@ public class FullSynthesisApp {
         Path petrifyLogPath = outputFolderPath.resolve("petrify.log");
         Path petrifyErrorPath = outputFolderPath.resolve("petrify.err");
         PetrifyHelper.convertToPetriNet(petrifyInputPath, petrifyOutputPath,
-                ExecutableHelper.getExecutable("petrify", "com.github.tno.pokayoke.transform.distribution", "bin"),
+                ExecutableHelper.getExecutable("petrify", "com.github.tno.synthml.transform.distribution", "bin"),
                 petrifyLogPath, petrifyErrorPath, 20);
 
         // Load Petrify output.

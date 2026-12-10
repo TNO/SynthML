@@ -4,7 +4,7 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.github.tno.pokayoke</groupId>
+    <groupId>com.github.tno.synthml</groupId>
     <artifactId>com.github.tno.synthml.root</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
@@ -25,7 +25,7 @@
         <synthml.version.qualifier>dev</synthml.version.qualifier>
 
         <!-- The prefix to use for released binaries -->
-        <synthml.binary.prefix>pokayoke</synthml.binary.prefix>
+        <synthml.binary.prefix>synthml</synthml.binary.prefix>
 
         <synthml.binary.version.enduser>${synthml.binary.prefix}-${synthml.version.enduser}</synthml.binary.version.enduser>
 
