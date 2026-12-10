@@ -282,7 +282,7 @@ public class UMLToCameoTransformer {
         forkToLockHandlerFlow.setTarget(lockHandlerNode);
 
         // Remove the SynthML UML profile as all its contents has been transformed.
-        Profile synthmlUmlProfile = model.getAppliedProfile(SynthMLUmlProfileUtil.POKA_YOKE_PROFILE);
+        Profile synthmlUmlProfile = model.getAppliedProfile(SynthMLUmlProfileUtil.SYNTHML_PROFILE);
         if (synthmlUmlProfile != null) {
             model.unapplyProfile(synthmlUmlProfile);
         }

@@ -102,44 +102,44 @@ public class SynthMLUmlProfileUtil {
             .getName();
 
     /** Qualified name for the {@link SynthMLPackage SynthML} profile. */
-    public static final String POKA_YOKE_PROFILE = SynthMLPackage.eNAME;
+    public static final String SYNTHML_PROFILE = SynthMLPackage.eNAME;
 
     /** Qualified name for the {@link FormalElement} stereotype. */
-    public static final String FORMAL_ELEMENT_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR
+    public static final String FORMAL_ELEMENT_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
             + ST_FORMAL_ELEMENT;
 
     /** Qualified name for the {@link FormalCallBehaviorAction} stereotype. */
-    public static final String FORMAL_CALL_BEHAVIOR_ACTION_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR
+    public static final String FORMAL_CALL_BEHAVIOR_ACTION_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
             + ST_FORMAL_CALL_BEHAVIOR_ACTION;
 
     /** Qualified name for the {@link FormalControlFlow} stereotype. */
-    public static final String FORMAL_CONTROL_FLOW_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR
+    public static final String FORMAL_CONTROL_FLOW_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
             + ST_FORMAL_CONTROL_FLOW;
 
     /** Qualified name for the {@link FormalConstraint} stereotype. */
-    public static final String FORMAL_CONSTRAINT_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR
+    public static final String FORMAL_CONSTRAINT_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
             + ST_FORMAL_CONSTRAINT;
 
     /** Qualified name for the {@link Requirement} stereotype. */
-    public static final String REQUIREMENT_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR
+    public static final String REQUIREMENT_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
             + ST_CLASS_REQUIREMENT;
 
     /** Qualified name for the {@link SynthesisPrecondition} stereotype. */
-    public static final String SYNTHESIS_PRECONDITION_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR
+    public static final String SYNTHESIS_PRECONDITION_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
             + ST_SYNTHESIS_PRECONDITION;
 
     /** Qualified name for the {@link UsagePrecondition} stereotype. */
-    public static final String USAGE_PRECONDITION_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR
+    public static final String USAGE_PRECONDITION_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
             + ST_USAGE_PRECONDITION;
 
     /** Qualified name for the {@link Postcondition} stereotype. */
-    public static final String POSTCONDITION_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR + ST_POSTCONDITION;
+    public static final String POSTCONDITION_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR + ST_POSTCONDITION;
 
     /** Qualified name for the {@link Occurrence} stereotype. */
-    public static final String OCCURRENCE_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR + ST_OCCURRENCE;
+    public static final String OCCURRENCE_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR + ST_OCCURRENCE;
 
     /** Qualified name for the {@link FormalActivity} stereotype. */
-    public static final String FORMAL_ACTIVITY_STEREOTYPE = POKA_YOKE_PROFILE + NamedElement.SEPARATOR
+    public static final String FORMAL_ACTIVITY_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
             + ST_FORMAL_ACTIVITY;
 
     private SynthMLUmlProfileUtil() {

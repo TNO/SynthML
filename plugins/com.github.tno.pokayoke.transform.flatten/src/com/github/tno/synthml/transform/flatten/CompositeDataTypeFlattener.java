@@ -137,7 +137,7 @@ public class CompositeDataTypeFlattener {
     private static boolean isAllowedExternalObject(Object object, PrimitiveType booleanType,
             PrimitiveType integerType)
     {
-        return (object instanceof Profile profile && profile.getName().equals(SynthMLUmlProfileUtil.POKA_YOKE_PROFILE)
+        return (object instanceof Profile profile && profile.getName().equals(SynthMLUmlProfileUtil.SYNTHML_PROFILE)
                 || object instanceof SynthMLPackage || (object instanceof PrimitiveType primitive
                         && (primitive == booleanType || primitive == integerType)));
     }

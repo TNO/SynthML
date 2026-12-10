@@ -1283,7 +1283,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
     }
 
     private boolean isSynthMLUmlProfileApplied(Element element) {
-        return SynthMLUmlProfileUtil.getAppliedProfile(element, SynthMLUmlProfileUtil.POKA_YOKE_PROFILE).isPresent();
+        return SynthMLUmlProfileUtil.getAppliedProfile(element, SynthMLUmlProfileUtil.SYNTHML_PROFILE).isPresent();
     }
 
     /**
