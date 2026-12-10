@@ -1,6 +1,6 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: Functionality for Transforming Poka Yoke Activities to GAL
+Bundle-Name: Functionality for Transforming SynthML Activities to GAL
 Bundle-SymbolicName: com.github.tno.synthml.transform.uml2gal
 Bundle-Version: 0.0.1.qualifier
 Bundle-Vendor: TNO

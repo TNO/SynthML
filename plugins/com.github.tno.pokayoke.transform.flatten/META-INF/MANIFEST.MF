@@ -1,6 +1,6 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: TNO Poka Yoke Functionality For Flattening UML Specifications
+Bundle-Name: TNO SynthML Functionality For Flattening UML Specifications
 Bundle-SymbolicName: com.github.tno.synthml.transform.flatten
 Bundle-Version: 0.0.1.qualifier
 Require-Bundle: org.apache.commons.lang3;bundle-version="3.12.0",

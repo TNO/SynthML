@@ -1,6 +1,6 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: Poka Yoke UML Profile Utilities
+Bundle-Name: SynthML UML Profile Utilities
 Bundle-SymbolicName: com.github.tno.synthml.uml.profile.util;singleton:=true
 Bundle-Version: 0.0.1.qualifier
 Export-Package: com.github.tno.synthml.uml.profile.cif,
