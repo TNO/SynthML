@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feature
       id="com.github.tno.synthml.product.feature"
-      label="Poka Yoke Product Feature"
+      label="SynthML Product Feature"
       version="0.0.1.qualifier"
       provider-name="TNO-ESI"
       plugin="com.github.tno.synthml.product.branding">

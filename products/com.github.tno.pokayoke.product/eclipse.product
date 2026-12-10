@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?pde version="3.5"?>
-<product name="Poka Yoke" uid="com.github.tno.synthml.ide" id="com.github.tno.synthml.product.branding.product" application="org.eclipse.ui.ide.workbench" version="0.0.1.qualifier" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
+<product name="SynthML" uid="com.github.tno.synthml.ide" id="com.github.tno.synthml.product.branding.product" application="org.eclipse.ui.ide.workbench" version="0.0.1.qualifier" useFeatures="true" includeLaunchers="true" autoIncludeRequirements="true">
 
    <aboutInfo>
       <image path="/com.github.tno.synthml.product.branding/images/about.png"/>
       <text>
-         Poka Yoke
+         SynthML
       </text>
    </aboutInfo>
 

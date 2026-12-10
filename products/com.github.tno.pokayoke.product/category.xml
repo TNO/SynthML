@@ -3,9 +3,9 @@
    <feature id="com.github.tno.synthml.feature">
       <category name="com.github.tno.synthml"/>
    </feature>
-   <category-def name="com.github.tno.synthml" label="Poka Yoke">
+   <category-def name="com.github.tno.synthml" label="SynthML">
       <description>
-         Poka Yoke, by TNO-ESI.
+         SynthML, by TNO-ESI.
       </description>
    </category-def>
 </site>
