@@ -105,8 +105,7 @@ public class SynthMLUmlProfileUtil {
     public static final String SYNTHML_PROFILE = SynthMLPackage.eNAME;
 
     /** Qualified name for the {@link FormalElement} stereotype. */
-    public static final String FORMAL_ELEMENT_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
-            + ST_FORMAL_ELEMENT;
+    public static final String FORMAL_ELEMENT_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR + ST_FORMAL_ELEMENT;
 
     /** Qualified name for the {@link FormalCallBehaviorAction} stereotype. */
     public static final String FORMAL_CALL_BEHAVIOR_ACTION_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
@@ -121,8 +120,7 @@ public class SynthMLUmlProfileUtil {
             + ST_FORMAL_CONSTRAINT;
 
     /** Qualified name for the {@link Requirement} stereotype. */
-    public static final String REQUIREMENT_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR
-            + ST_CLASS_REQUIREMENT;
+    public static final String REQUIREMENT_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR + ST_CLASS_REQUIREMENT;
 
     /** Qualified name for the {@link SynthesisPrecondition} stereotype. */
     public static final String SYNTHESIS_PRECONDITION_STEREOTYPE = SYNTHML_PROFILE + NamedElement.SEPARATOR

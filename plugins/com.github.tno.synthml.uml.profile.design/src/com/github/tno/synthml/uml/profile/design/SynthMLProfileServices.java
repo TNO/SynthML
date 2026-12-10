@@ -70,7 +70,7 @@ import SynthML.FormalElement;
  * </p>
  */
 public class SynthMLProfileServices {
-    private static final String GUARD_EFFECTS_LAYER = "PY_GuardsEffects";
+    private static final String GUARD_EFFECTS_LAYER = "SynthML_GuardsEffects";
 
     /**
      * Regex pattern for extracting the signature from the label of a potentially parameterized {@link Activity}. Group
