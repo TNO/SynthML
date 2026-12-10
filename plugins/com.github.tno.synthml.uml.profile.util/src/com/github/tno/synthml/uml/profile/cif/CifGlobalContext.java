@@ -131,7 +131,7 @@ public class CifGlobalContext implements CifContext {
             // Add descendants, if property has them.
             Type propertyType = umlProperty.getType();
             if (SynthMLTypeUtil.isCompositeDataType(propertyType)) {
-                // Stop the recursion if instantiation cycle found (the Poka Yoke validator guarantees that valid UML
+                // Stop the recursion if instantiation cycle found (the SynthML validator guarantees that valid UML
                 // models don't contain instantiation cycles).
                 if (hierarchy.contains(propertyType)) {
                     return;

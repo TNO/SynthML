@@ -101,7 +101,7 @@ public class SynthMLUmlProfileUtil {
     private static final String PROP_FORMAL_ACTIVITY_INTERFACE = SynthMLPackage.Literals.FORMAL_ACTIVITY__INTERFACE
             .getName();
 
-    /** Qualified name for the {@link SynthMLPackage Poka Yoke} profile. */
+    /** Qualified name for the {@link SynthMLPackage SynthML} profile. */
     public static final String POKA_YOKE_PROFILE = SynthMLPackage.eNAME;
 
     /** Qualified name for the {@link FormalElement} stereotype. */
@@ -420,7 +420,7 @@ public class SynthMLUmlProfileUtil {
     }
 
     /**
-     * Applies the Poka Yoke UML Profile and sets the {@link FormalControlFlow#getOutgoingGuard()} property for
+     * Applies the SynthML UML Profile and sets the {@link FormalControlFlow#getOutgoingGuard()} property for
      * {@code edge}.
      * <p>
      * The {@link FormalControlFlow} stereotype is removed if {@code newValue} is {@code null} or
@@ -479,7 +479,7 @@ public class SynthMLUmlProfileUtil {
     }
 
     /**
-     * Applies the Poka Yoke UML Profile and sets the {@link Property#setDefault(String) default value} for
+     * Applies the SynthML UML Profile and sets the {@link Property#setDefault(String) default value} for
      * {@code property}.
      *
      * @param property The property to set the default value on.

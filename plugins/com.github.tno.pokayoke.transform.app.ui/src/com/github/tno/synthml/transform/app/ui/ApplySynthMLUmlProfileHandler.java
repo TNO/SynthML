@@ -27,7 +27,7 @@ import com.github.tno.synthml.uml.profile.transform.ApplySynthMLUmlProfile;
 
 import jakarta.inject.Named;
 
-/** Menu action handler for applying the Poka Yoke UML profile to an existing UML file. */
+/** Menu action handler for applying the SynthML UML profile to an existing UML file. */
 public class ApplySynthMLUmlProfileHandler {
     @Execute
     public void execute(@Named(IServiceConstants.ACTIVE_SELECTION) IStructuredSelection selection) {
@@ -40,7 +40,7 @@ public class ApplySynthMLUmlProfileHandler {
         } else {
             outputPath = inputPath;
         }
-        Job job = Job.create("Applying Poka Yoke UML profile", monitor -> {
+        Job job = Job.create("Applying SynthML UML profile", monitor -> {
             try {
                 ApplySynthMLUmlProfile.applyUmlProfile(inputPath.toString(), outputPath.toString());
 
@@ -49,7 +49,7 @@ public class ApplySynthMLUmlProfileHandler {
                 return Status.OK_STATUS;
             } catch (IOException | CoreException e) {
                 return new Status(IStatus.ERROR, getClass().getPackageName(),
-                        "Failed to apply Poka Yoke UML profile: " + inputPath, e);
+                        "Failed to apply SynthML UML profile: " + inputPath, e);
             }
         });
         job.setUser(true);

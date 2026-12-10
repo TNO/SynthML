@@ -251,8 +251,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidModel(Model model) {
-        // Skip the next validation steps if the Poka Yoke UML Profile is not applied to the model and all its
-        // ancestors.
+        // Skip the next validation steps if the SynthML UML Profile is not applied to the model and all its ancestors.
         if (!isSynthMLUmlProfileAppliedOnSelfOrAncestor(model)) {
             return;
         }
@@ -381,7 +380,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
      * property type} is supported, and if the {@link Property#getDefaultValue() property default} is an instance of its
      * type.
      * <p>
-     * This validation is only applied if the {@link SynthMLPackage Poka Yoke profile} is applied.
+     * This validation is only applied if the {@link SynthMLPackage SynthML profile} is applied.
      * </p>
      *
      * @param property The property to validate.

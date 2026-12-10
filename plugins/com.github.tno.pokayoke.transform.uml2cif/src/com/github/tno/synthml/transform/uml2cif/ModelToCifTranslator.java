@@ -47,7 +47,7 @@ import com.google.common.collect.ImmutableBiMap;
 import com.google.common.collect.ImmutableList;
 
 /**
- * Base functionality for transforming models (e.g., Petri nets or activities) to CIF, in the context of Poka Yoke UML
+ * Base functionality for transforming models (e.g., Petri nets or activities) to CIF, in the context of SynthML UML
  * specifications.
  */
 public abstract class ModelToCifTranslator {

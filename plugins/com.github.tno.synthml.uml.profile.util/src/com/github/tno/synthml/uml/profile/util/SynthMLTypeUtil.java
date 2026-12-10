@@ -40,7 +40,7 @@ public class SynthMLTypeUtil {
     }
 
     /**
-     * Returns all Poka Yoke supported types for {@code context}.
+     * Returns all SynthML supported types for {@code context}.
      * <p>
      * The next types are supported: {@link Enumeration enumerations in the model}, {@link UmlPrimitiveType#INTEGER
      * integers in the model}, {@link UmlPrimitiveType#BOOLEAN the primitive Boolean} and {@link DataType composite data
@@ -48,7 +48,7 @@ public class SynthMLTypeUtil {
      * </p>
      *
      * @param context The context for which the supported types are queried.
-     * @return All Poka Yoke supported types for {@code context}.
+     * @return All SynthML supported types for {@code context}.
      * @see #isSupportedType(Type)
      */
     public static List<Type> getSupportedTypes(Element context) {

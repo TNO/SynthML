@@ -380,7 +380,7 @@ public class SynthesisChainTracking {
             return isDeterministicAction(cbAction.getBehavior());
         }
 
-        // If the element does not have the Poka Yoke profile applied nor is a call behavior, it is deterministic.
+        // If the element does not have the SynthML profile applied nor is a call behavior, it is deterministic.
         return true;
     }
 

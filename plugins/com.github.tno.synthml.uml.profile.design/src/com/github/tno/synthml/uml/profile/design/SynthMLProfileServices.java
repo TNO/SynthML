@@ -483,10 +483,10 @@ public class SynthMLProfileServices {
     }
 
     /**
-     * Returns all Poka Yoke supported types for {@code property}.
+     * Returns all SynthML supported types for {@code property}.
      *
      * @param property The property (i.e. context) for which the supported types are queried.
-     * @return All Poka Yoke supported types for {@code property}.
+     * @return All SynthML supported types for {@code property}.
      * @see SynthMLTypeUtil#getSupportedTypes(org.eclipse.uml2.uml.Element)
      */
     public List<Type> getSupportedPropertyTypes(Property property) {
@@ -589,7 +589,7 @@ public class SynthMLProfileServices {
     }
 
     /**
-     * Applies the Poka Yoke UML Profile and set the {@link Property#setDefault(String) default value} property for
+     * Applies the SynthML UML Profile and set the {@link Property#setDefault(String) default value} property for
      * {@code property}.
      *
      * @param property The property to set the default value on.
