@@ -1,7 +1,7 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: TNO Poka Yoke Activity Synthesis
-Bundle-SymbolicName: com.github.tno.pokayoke.transform.activitysynthesis
+Bundle-SymbolicName: com.github.tno.synthml.transform.activitysynthesis
 Bundle-Version: 0.0.1.qualifier
 Require-Bundle: org.eclipse.escet.cif.io;bundle-version="0.0.0",
  org.eclipse.escet.cif.metamodel;bundle-version="0.0.0",
@@ -27,10 +27,10 @@ Require-Bundle: org.eclipse.escet.cif.io;bundle-version="0.0.0",
  com.github.com-github-javabdd.com.github.javabdd;bundle-version="6.0.0",
  org.eclipse.escet.common.emf;bundle-version="8.0.0",
  org.eclipse.escet.common.app.framework;bundle-version="8.0.0",
- com.github.tno.pokayoke.transform.uml2cif;bundle-version="0.0.0",
+ com.github.tno.synthml.transform.uml2cif;bundle-version="0.0.0",
  com.github.tno.synthml.uml.profile.util;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.track;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.common;bundle-version="0.0.1"
+ com.github.tno.synthml.transform.track;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.common;bundle-version="0.0.1"
 Bundle-Vendor: TNO
 Automatic-Module-Name: com.github.tno.pokayoke.transform.activitysynthesis
 Bundle-RequiredExecutionEnvironment: JavaSE-21

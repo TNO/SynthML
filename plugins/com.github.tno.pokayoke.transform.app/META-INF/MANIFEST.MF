@@ -1,7 +1,7 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: TNO Poka Yoke Applications
-Bundle-SymbolicName: com.github.tno.pokayoke.transform.app
+Bundle-SymbolicName: com.github.tno.synthml.transform.app
 Bundle-Version: 0.0.1.qualifier
 Require-Bundle: org.eclipse.escet.cif.io;bundle-version="0.0.0",
  org.eclipse.escet.cif.metamodel;bundle-version="0.0.0",
@@ -13,15 +13,15 @@ Require-Bundle: org.eclipse.escet.cif.io;bundle-version="0.0.0",
  fr.lip6.pnml.framework.ptnet;bundle-version="2.2.12",
  org.eclipse.uml2.uml;bundle-version="5.5.0",
  org.eclipse.emf.ecore;bundle-version="2.34.0",
- com.github.tno.pokayoke.transform.common;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.cif2petrify;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.common;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.cif2petrify;bundle-version="0.0.1",
  org.eclipse.escet.common.app.framework;bundle-version="0.10.0",
  org.eclipse.escet.cif.explorer;bundle-version="0.10.0",
  org.apache.commons.commons-io;bundle-version="2.8.0",
  org.eclipse.core.runtime;bundle-version="3.27.0",
  org.apache.commons.lang3;bundle-version="3.12.0",
- com.github.tno.pokayoke.transform.petrify2uml;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.uml2gal;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.petrify2uml;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.uml2gal;bundle-version="0.0.1",
  json;bundle-version="0.0.0",
  org.eclipse.escet.cif.eventbased;bundle-version="8.0.0",
  org.eclipse.escet.common.java;bundle-version="8.0.0",
@@ -29,14 +29,14 @@ Require-Bundle: org.eclipse.escet.cif.io;bundle-version="0.0.0",
  org.eclipse.escet.cif.datasynth;bundle-version="8.0.0",
  org.eclipse.escet.cif.bdd;bundle-version="8.0.0",
  com.github.com-github-javabdd.com.github.javabdd;bundle-version="6.0.0",
- com.github.tno.pokayoke.transform.activitysynthesis;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.uml2cif;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.petrify;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.activitysynthesis;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.uml2cif;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.petrify;bundle-version="0.0.1",
  com.github.tno.synthml.uml.profile.util;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.uml2cameo;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.distribution;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.flatten;bundle-version="0.0.1",
- com.github.tno.pokayoke.transform.track;bundle-version="0.0.1"
+ com.github.tno.synthml.transform.uml2cameo;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.distribution;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.flatten;bundle-version="0.0.1",
+ com.github.tno.synthml.transform.track;bundle-version="0.0.1"
 Bundle-Vendor: TNO
 Automatic-Module-Name: com.github.tno.pokayoke.transform.app
 Bundle-RequiredExecutionEnvironment: JavaSE-21

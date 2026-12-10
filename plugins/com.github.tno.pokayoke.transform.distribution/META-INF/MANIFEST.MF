@@ -1,7 +1,7 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: TNO Poka Yoke Transformation Third Party Tools Distribution
-Bundle-SymbolicName: com.github.tno.pokayoke.transform.distribution;singleton:=true
+Bundle-SymbolicName: com.github.tno.synthml.transform.distribution;singleton:=true
 Eclipse-BundleShape: dir
 Bundle-Version: 0.0.1.qualifier
 Bundle-Vendor: TNO
