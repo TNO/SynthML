@@ -185,7 +185,7 @@ public class UMLToCameoTransformer {
                         ctxManager.getScopedContext(property));
                 newDefaultValue.getBodies().add(translatedLiteral);
                 property.setDefaultValue(newDefaultValue);
-            } else if (propertyRange != null /* i.e. PokaYokeTypeUtil.isIntegerType(property.getType()) */) {
+            } else if (propertyRange != null /* i.e. SynthMLTypeUtil.isIntegerType(property.getType()) */) {
                 // As default value, we choose the value that is closest to zero within its bounds.
                 int propertyDefault = 0;
                 if (propertyRange.getMaximum() < 0) {

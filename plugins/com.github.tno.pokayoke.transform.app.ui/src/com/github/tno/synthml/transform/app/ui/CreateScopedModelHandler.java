@@ -145,7 +145,7 @@ public class CreateScopedModelHandler {
 
     private static Model createScope(LinkedHashSet<Activity> activities) {
         Model model = UMLFactory.eINSTANCE.createModel();
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(model);
+        SynthMLUmlProfileUtil.applySynthMLProfile(model);
 
         Class context = UMLFactory.eINSTANCE.createClass();
         context.setName("Context");

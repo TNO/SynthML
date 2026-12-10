@@ -65,7 +65,7 @@ import SynthML.FormalElement;
 /**
  * The services class used by VSM.
  * <p>
- * All setters in this class should {@link SynthMLUmlProfileUtil#applyPokaYokeProfile(org.eclipse.uml2.uml.Element)
+ * All setters in this class should {@link SynthMLUmlProfileUtil#applySynthMLProfile(org.eclipse.uml2.uml.Element)
  * apply the Poka Yoka profile}.
  * </p>
  */
@@ -162,7 +162,7 @@ public class SynthMLProfileServices {
             throw new RuntimeException("Control flow must use incoming or outgoing guard setter.");
         }
 
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applySynthMLProfile(element);
 
         // Empty values are not allowed, so reset the value.
         SynthMLUmlProfileUtil.setGuard(element, Strings.emptyToNull(newValue));
@@ -179,7 +179,7 @@ public class SynthMLProfileServices {
      * @param newValue The new property value.
      */
     public void setIncomingGuard(ControlFlow controlFlow, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(controlFlow);
+        SynthMLUmlProfileUtil.applySynthMLProfile(controlFlow);
         SynthMLUmlProfileUtil.setIncomingGuard(controlFlow, Strings.emptyToNull(newValue));
     }
 
@@ -341,7 +341,7 @@ public class SynthMLProfileServices {
      * @param newValue The new property value.
      */
     public void setOutgoingGuard(ControlFlow controlFlow, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(controlFlow);
+        SynthMLUmlProfileUtil.applySynthMLProfile(controlFlow);
         SynthMLUmlProfileUtil.setOutgoingGuard(controlFlow, Strings.emptyToNull(newValue));
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
@@ -382,7 +382,7 @@ public class SynthMLProfileServices {
      * @param newValue The new property value.
      */
     public void setEffects(RedefinableElement element, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applySynthMLProfile(element);
         if (Strings.isNullOrEmpty(newValue)) {
             // Empty values are not allowed, so reset the value.
             SynthMLUmlProfileUtil.setEffects(element, null);
@@ -427,7 +427,7 @@ public class SynthMLProfileServices {
      * @param newValue The new property value.
      */
     public void setArguments(CallBehaviorAction element, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applySynthMLProfile(element);
         if (Strings.isNullOrEmpty(newValue)) {
             // Empty values are not allowed, so reset the value.
             SynthMLUmlProfileUtil.setArguments(element, null);
@@ -469,7 +469,7 @@ public class SynthMLProfileServices {
      * @param newValue The new property value.
      */
     public void setAtomic(RedefinableElement element, Boolean newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applySynthMLProfile(element);
         SynthMLUmlProfileUtil.setAtomic(element, newValue);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
@@ -494,7 +494,7 @@ public class SynthMLProfileServices {
     }
 
     public void setPropertyType(Property property, Type newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(property);
+        SynthMLUmlProfileUtil.applySynthMLProfile(property);
         property.setType(newValue);
         setPropertyBounds(property);
     }
@@ -596,7 +596,7 @@ public class SynthMLProfileServices {
      * @param newValue The new default value of the property.
      */
     public void setPropertyDefaultValue(Property property, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(property);
+        SynthMLUmlProfileUtil.applySynthMLProfile(property);
         SynthMLUmlProfileUtil.setDefaultValue(property, newValue);
         setPropertyBounds(property);
     }
@@ -625,7 +625,7 @@ public class SynthMLProfileServices {
     }
 
     public void setSuperType(PrimitiveType type, PrimitiveType superType) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(type);
+        SynthMLUmlProfileUtil.applySynthMLProfile(type);
         if (superType == null) {
             type.getGeneralizations().clear();
         } else if (type.getGeneralization(superType) == null) {
@@ -640,7 +640,7 @@ public class SynthMLProfileServices {
     }
 
     public void setMinValue(PrimitiveType type, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(type);
+        SynthMLUmlProfileUtil.applySynthMLProfile(type);
         try {
             Integer intValue = Strings.isNullOrEmpty(newValue) ? null : Integer.parseInt(newValue);
             SynthMLTypeUtil.setMinValue(type, intValue);
@@ -656,7 +656,7 @@ public class SynthMLProfileServices {
     }
 
     public void setMaxValue(PrimitiveType type, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(type);
+        SynthMLUmlProfileUtil.applySynthMLProfile(type);
         try {
             Integer intValue = Strings.isNullOrEmpty(newValue) ? null : Integer.parseInt(newValue);
             SynthMLTypeUtil.setMaxValue(type, intValue);
@@ -667,7 +667,7 @@ public class SynthMLProfileServices {
     }
 
     public void setName(NamedElement element, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applySynthMLProfile(element);
         element.setName(newValue);
     }
 
@@ -708,7 +708,7 @@ public class SynthMLProfileServices {
     }
 
     public void setConstraintExpression(Constraint constraint, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(constraint);
+        SynthMLUmlProfileUtil.applySynthMLProfile(constraint);
         SynthMLUmlProfileUtil.setConstraintExpression(constraint, Strings.emptyToNull(newValue));
     }
 
@@ -725,7 +725,7 @@ public class SynthMLProfileServices {
     }
 
     public void setIntervalConstraintMax(IntervalConstraint constraint, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(constraint);
+        SynthMLUmlProfileUtil.applySynthMLProfile(constraint);
         SynthMLUmlProfileUtil.setIntervalConstraintMax(constraint, newValue);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
@@ -734,7 +734,7 @@ public class SynthMLProfileServices {
     }
 
     public void setIntervalConstraintMin(IntervalConstraint constraint, String newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(constraint);
+        SynthMLUmlProfileUtil.applySynthMLProfile(constraint);
         SynthMLUmlProfileUtil.setIntervalConstraintMin(constraint, newValue);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
@@ -765,7 +765,7 @@ public class SynthMLProfileServices {
      * @param newValue The new property value.
      */
     public void setInterface(Activity activity, Boolean newValue) {
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(activity);
+        SynthMLUmlProfileUtil.applySynthMLProfile(activity);
         SynthMLUmlProfileUtil.setInterface(activity, newValue);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'

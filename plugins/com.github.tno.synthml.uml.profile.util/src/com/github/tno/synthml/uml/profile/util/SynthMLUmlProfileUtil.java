@@ -243,7 +243,7 @@ public class SynthMLUmlProfileUtil {
                 }
             }
 
-            Stereotype st = applyStereotype(element, getPokaYokeProfile(element).getOwnedStereotype(ST_FORMAL_ELEMENT));
+            Stereotype st = applyStereotype(element, getSynthMLProfile(element).getOwnedStereotype(ST_FORMAL_ELEMENT));
             element.setValue(st, PROP_FORMAL_ELEMENT_GUARD, newValue);
         }
     }
@@ -293,7 +293,7 @@ public class SynthMLUmlProfileUtil {
                 return;
             }
         }
-        Stereotype st = applyStereotype(element, getPokaYokeProfile(element).getOwnedStereotype(ST_FORMAL_ELEMENT));
+        Stereotype st = applyStereotype(element, getSynthMLProfile(element).getOwnedStereotype(ST_FORMAL_ELEMENT));
         EList<String> value = (EList<String>)element.getValue(st, PROP_FORMAL_ELEMENT_EFFECTS);
         if (newValue == null) {
             value.clear();
@@ -330,7 +330,7 @@ public class SynthMLUmlProfileUtil {
             return;
         }
         Stereotype st = applyStereotype(element,
-                getPokaYokeProfile(element).getOwnedStereotype(ST_FORMAL_CALL_BEHAVIOR_ACTION));
+                getSynthMLProfile(element).getOwnedStereotype(ST_FORMAL_CALL_BEHAVIOR_ACTION));
         element.setValue(st, PROP_FORMAL_CALL_BEHAVIOR_ACTION_ARGUMENTS, newValue);
     }
 
@@ -360,7 +360,7 @@ public class SynthMLUmlProfileUtil {
                 return;
             }
         }
-        Stereotype st = applyStereotype(element, getPokaYokeProfile(element).getOwnedStereotype(ST_FORMAL_ELEMENT));
+        Stereotype st = applyStereotype(element, getSynthMLProfile(element).getOwnedStereotype(ST_FORMAL_ELEMENT));
         element.setValue(st, PROP_FORMAL_ELEMENT_ATOMIC, newValue);
     }
 
@@ -439,7 +439,7 @@ public class SynthMLUmlProfileUtil {
             SynthMLUmlProfileUtil.unapplyStereotype(edge, FORMAL_CONTROL_FLOW_STEREOTYPE);
             return;
         }
-        Stereotype st = applyStereotype(edge, getPokaYokeProfile(edge).getOwnedStereotype(ST_FORMAL_CONTROL_FLOW));
+        Stereotype st = applyStereotype(edge, getSynthMLProfile(edge).getOwnedStereotype(ST_FORMAL_CONTROL_FLOW));
         edge.setValue(st, PROP_FORMAL_CONTROL_FLOW_OUTGOING_GUARD, newGuard);
     }
 
@@ -510,7 +510,7 @@ public class SynthMLUmlProfileUtil {
         getAppliedStereotype(element, qualifiedName).ifPresent(st -> element.unapplyStereotype(st));
     }
 
-    private static Profile getPokaYokeProfile(Element context) {
+    private static Profile getSynthMLProfile(Element context) {
         URI uri = UMLPlugin.getEPackageNsURIToProfileLocationMap().get(SynthMLPackage.eNS_URI);
         Resource resource = context.eResource();
         ResourceSet resourceSet = resource == null ? null : resource.getResourceSet();
@@ -528,8 +528,8 @@ public class SynthMLUmlProfileUtil {
         return profile;
     }
 
-    public static Profile applyPokaYokeProfile(Element element) {
-        return applyProfile(element, getPokaYokeProfile(element));
+    public static Profile applySynthMLProfile(Element element) {
+        return applyProfile(element, getSynthMLProfile(element));
     }
 
     private static Stereotype applyStereotype(Element element, Stereotype stereotype) {
@@ -572,7 +572,7 @@ public class SynthMLUmlProfileUtil {
     }
 
     private static Stereotype getStereotype(Constraint constraint, String stereotypeName) {
-        return getPokaYokeProfile(constraint).getOwnedStereotype(stereotypeName);
+        return getSynthMLProfile(constraint).getOwnedStereotype(stereotypeName);
     }
 
     private static boolean isPreconditionConstraint(Constraint constraint) {
@@ -617,7 +617,7 @@ public class SynthMLUmlProfileUtil {
      */
     public static void setConstraintStereotype(Constraint constraint, Stereotype stereotype) {
         List<Stereotype> constraintStereotypes = constraint.getAppliedStereotypes();
-        SynthMLUmlProfileUtil.applyPokaYokeProfile(constraint);
+        SynthMLUmlProfileUtil.applySynthMLProfile(constraint);
 
         // Unapply all and only the formal constraint stereotypes.
         constraintStereotypes.stream().map(s -> getQualifiedStereotypeName(s.getName()))
@@ -732,7 +732,7 @@ public class SynthMLUmlProfileUtil {
      * @param maxValue The maximum value to set.
      */
     public static void setIntervalConstraintMax(IntervalConstraint constraint, String maxValue) {
-        applyStereotype(constraint, getPokaYokeProfile(constraint).getOwnedStereotype(ST_OCCURRENCE));
+        applyStereotype(constraint, getSynthMLProfile(constraint).getOwnedStereotype(ST_OCCURRENCE));
 
         if (maxValue.isEmpty() && getIntervalConstraintMin(constraint).isEmpty()) {
             SynthMLUmlProfileUtil.unapplyStereotype(constraint, OCCURRENCE_STEREOTYPE);
@@ -761,7 +761,7 @@ public class SynthMLUmlProfileUtil {
      * @param minValue The minimum value to set.
      */
     public static void setIntervalConstraintMin(IntervalConstraint constraint, String minValue) {
-        applyStereotype(constraint, getPokaYokeProfile(constraint).getOwnedStereotype(ST_OCCURRENCE));
+        applyStereotype(constraint, getSynthMLProfile(constraint).getOwnedStereotype(ST_OCCURRENCE));
 
         if (minValue.isEmpty() && getIntervalConstraintMax(constraint).isEmpty()) {
             SynthMLUmlProfileUtil.unapplyStereotype(constraint, OCCURRENCE_STEREOTYPE);
@@ -878,7 +878,7 @@ public class SynthMLUmlProfileUtil {
             SynthMLUmlProfileUtil.unapplyStereotype(activity, FORMAL_ACTIVITY_STEREOTYPE);
             return;
         }
-        Stereotype st = applyStereotype(activity, getPokaYokeProfile(activity).getOwnedStereotype(ST_FORMAL_ACTIVITY));
+        Stereotype st = applyStereotype(activity, getSynthMLProfile(activity).getOwnedStereotype(ST_FORMAL_ACTIVITY));
         activity.setValue(st, PROP_FORMAL_ACTIVITY_INTERFACE, newValue);
     }
 
