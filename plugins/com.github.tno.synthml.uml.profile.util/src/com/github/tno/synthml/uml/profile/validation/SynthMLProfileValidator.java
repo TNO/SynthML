@@ -110,7 +110,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
         /**
          * Name should be set, should not contain double underscores and should match
-         * {@link PokaYokeProfileValidator#IDENTIFIER_PATTERN}.
+         * {@link SynthMLProfileValidator#IDENTIFIER_PATTERN}.
          */
         IDENTIFIER
     }
@@ -220,7 +220,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
      */
     @Check
     private void checkGlobalUniqueNames(Model model) {
-        if (!isPokaYokeUmlProfileApplied(model)) {
+        if (!isSynthMLUmlProfileApplied(model)) {
             return;
         }
         CifContext ctx = getGlobalContext(model);
@@ -253,7 +253,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
     private void checkValidModel(Model model) {
         // Skip the next validation steps if the Poka Yoke UML Profile is not applied to the model and all its
         // ancestors.
-        if (!isPokaYokeUmlProfileAppliedOnSelfOrAncestor(model)) {
+        if (!isSynthMLUmlProfileAppliedOnSelfOrAncestor(model)) {
             return;
         }
         checkNamingConventions(model, NamingConvention.MANDATORY);
@@ -272,7 +272,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidClass(Class clazz) {
-        if (!isPokaYokeUmlProfileApplied(clazz)) {
+        if (!isSynthMLUmlProfileApplied(clazz)) {
             return;
         }
 
@@ -336,7 +336,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidDataType(DataType dataType) {
-        if (!isPokaYokeUmlProfileApplied(dataType)) {
+        if (!isSynthMLUmlProfileApplied(dataType)) {
             return;
         }
 
@@ -360,7 +360,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidBehavior(Behavior behavior) {
-        if (!isPokaYokeUmlProfileApplied(behavior)) {
+        if (!isSynthMLUmlProfileApplied(behavior)) {
             return;
         }
 
@@ -388,7 +388,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
      */
     @Check
     private void checkValidProperty(Property property) {
-        if (!isPokaYokeUmlProfileApplied(property)) {
+        if (!isSynthMLUmlProfileApplied(property)) {
             return;
         }
 
@@ -438,7 +438,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidEnumeration(Enumeration enumeration) {
-        if (!isPokaYokeUmlProfileApplied(enumeration)) {
+        if (!isSynthMLUmlProfileApplied(enumeration)) {
             return;
         }
 
@@ -460,7 +460,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidPrimitiveType(PrimitiveType primitiveType) {
-        if (!isPokaYokeUmlProfileApplied(primitiveType)) {
+        if (!isSynthMLUmlProfileApplied(primitiveType)) {
             return;
         }
 
@@ -515,7 +515,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidOpaqueExpression(OpaqueExpression expression) {
-        if (!isPokaYokeUmlProfileApplied(expression)) {
+        if (!isSynthMLUmlProfileApplied(expression)) {
             return;
         }
         checkNamingConventions(expression, NamingConvention.OPTIONAL);
@@ -528,7 +528,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidActivity(Activity activity) {
-        if (!isPokaYokeUmlProfileApplied(activity)) {
+        if (!isSynthMLUmlProfileApplied(activity)) {
             return;
         }
         checkNamingConventions(activity, NamingConvention.MANDATORY);
@@ -673,7 +673,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidActivityEdge(ActivityEdge activityEdge) {
-        if (!isPokaYokeUmlProfileApplied(activityEdge)) {
+        if (!isSynthMLUmlProfileApplied(activityEdge)) {
             return;
         }
         if (!(activityEdge instanceof ControlFlow)) {
@@ -685,7 +685,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
 
     @Check
     private void checkValidActivityNode(ActivityNode node) {
-        if (!isPokaYokeUmlProfileApplied(node)) {
+        if (!isSynthMLUmlProfileApplied(node)) {
             return;
         }
         if (!(node instanceof ControlNode || node instanceof CallBehaviorAction || node instanceof OpaqueAction)) {
@@ -813,7 +813,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
      */
     @Check
     private void checkShadowedFormalElement(CallBehaviorAction action) {
-        if (!isPokaYokeUmlProfileApplied(action)) {
+        if (!isSynthMLUmlProfileApplied(action)) {
             return;
         }
         Behavior behavior = action.getBehavior();
@@ -1269,13 +1269,13 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
         }
     }
 
-    public boolean isPokaYokeUmlProfileAppliedOnSelfOrAncestor(Element element) {
-        if (isPokaYokeUmlProfileApplied(element)) {
+    public boolean isSynthMLUmlProfileAppliedOnSelfOrAncestor(Element element) {
+        if (isSynthMLUmlProfileApplied(element)) {
             return true;
         }
 
         while (element.getOwner() != null) {
-            if (isPokaYokeUmlProfileApplied(element.getOwner())) {
+            if (isSynthMLUmlProfileApplied(element.getOwner())) {
                 return true;
             }
             element = element.getOwner();
@@ -1283,7 +1283,7 @@ public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
         return false;
     }
 
-    private boolean isPokaYokeUmlProfileApplied(Element element) {
+    private boolean isSynthMLUmlProfileApplied(Element element) {
         return SynthMLUmlProfileUtil.getAppliedProfile(element, SynthMLUmlProfileUtil.POKA_YOKE_PROFILE).isPresent();
     }
 
