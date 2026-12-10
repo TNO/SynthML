@@ -19,7 +19,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import com.github.tno.synthml.transform.flatten.CompositeDataTypeFlattener;
 import com.github.tno.synthml.transform.tests.common.RegressionTest;
 
 /** Regression tests for the composite data type flattener. */

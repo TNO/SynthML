@@ -72,12 +72,12 @@ public class ConcreteActivityRestorer {
             // Sanity check: the outgoing guard of the node's incoming edges and the incoming guard of the node's
             // outgoing edges must have no guards.
             Verify.verify(
-                    node.getIncomings().stream().allMatch(
-                            e -> ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getOutgoingGuard(e))),
+                    node.getIncomings().stream()
+                            .allMatch(e -> ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getOutgoingGuard(e))),
                     String.format("Node '%s' has non-'null' outgoing guards on its incoming edges.", node.getName()));
             Verify.verify(
-                    node.getOutgoings().stream().allMatch(
-                            e -> ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getIncomingGuard(e))),
+                    node.getOutgoings().stream()
+                            .allMatch(e -> ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getIncomingGuard(e))),
                     String.format("Node '%s' has non-'null' incoming guards on its outgoing edges.", node.getName()));
 
             // Add the entry and exit guards to its incoming and outgoing edges, respectively.

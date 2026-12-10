@@ -65,8 +65,8 @@ import SynthML.FormalElement;
 /**
  * The services class used by VSM.
  * <p>
- * All setters in this class should {@link SynthMLUmlProfileUtil#applySynthMLProfile(org.eclipse.uml2.uml.Element)
- * apply the Poka Yoka profile}.
+ * All setters in this class should {@link SynthMLUmlProfileUtil#applySynthMLProfile(org.eclipse.uml2.uml.Element) apply
+ * the Poka Yoka profile}.
  * </p>
  */
 public class SynthMLProfileServices {

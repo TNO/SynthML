@@ -31,7 +31,6 @@ import com.github.tno.synthml.transform.common.FileHelper;
 import com.github.tno.synthml.transform.tests.common.RegressionTest;
 import com.github.tno.synthml.transform.track.SynthesisChainTracking;
 import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
-import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
 import com.google.common.base.Preconditions;

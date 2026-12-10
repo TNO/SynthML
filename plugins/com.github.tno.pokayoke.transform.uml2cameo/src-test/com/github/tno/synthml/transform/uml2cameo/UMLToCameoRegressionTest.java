@@ -20,7 +20,6 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import com.github.tno.synthml.transform.tests.common.RegressionTest;
-import com.github.tno.synthml.transform.uml2cameo.UMLToCameoTransformer;
 
 /** Regression test for the UML-to-Cameo transformer. */
 class UMLToCameoRegressionTest extends RegressionTest {
