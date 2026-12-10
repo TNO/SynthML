@@ -14,6 +14,6 @@ Require-Bundle: org.eclipse.uml2;bundle-version="5.5.2",
  org.eclipse.escet.cif.parser;bundle-version="8.0.0",
  org.apache.commons.lang3;bundle-version="3.12.0"
 Bundle-Vendor: TNO
-Automatic-Module-Name: com.github.tno.pokayoke.transform.common
+Automatic-Module-Name: com.github.tno.synthml.transform.common
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Export-Package: com.github.tno.synthml.transform.common

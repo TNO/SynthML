@@ -14,7 +14,7 @@ Require-Bundle: org.apache.commons.lang3;bundle-version="3.12.0",
  com.github.tno.synthml.transform.common;bundle-version="0.0.1",
  org.apache.commons.commons-io;bundle-version="2.8.0"
 Bundle-Vendor: TNO
-Automatic-Module-Name: com.github.tno.pokayoke.transform.flatten
+Automatic-Module-Name: com.github.tno.synthml.transform.flatten
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Export-Package: com.github.tno.synthml.transform.flatten
 Import-Package: com.github.tno.synthml.transform.tests.common;version="0.0.0",

@@ -5,5 +5,5 @@ Bundle-SymbolicName: com.github.tno.synthml.transform.distribution;singleton:=tr
 Eclipse-BundleShape: dir
 Bundle-Version: 0.0.1.qualifier
 Bundle-Vendor: TNO
-Automatic-Module-Name: com.github.tno.pokayoke.transform.distribution
+Automatic-Module-Name: com.github.tno.synthml.transform.distribution
 Bundle-ActivationPolicy: lazy

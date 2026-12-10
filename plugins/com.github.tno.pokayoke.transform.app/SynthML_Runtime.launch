@@ -25,23 +25,23 @@
     <stringAttribute key="org.eclipse.jdt.launching.SOURCE_PATH_PROVIDER" value="org.eclipse.pde.ui.workbenchClasspathProvider"/>
     <stringAttribute key="org.eclipse.jdt.launching.VM_ARGUMENTS" value="-Dorg.eclipse.swt.graphics.Resource.reportNonDisposed=true -Dosgi.requiredJavaVersion=21 -Declipse.p2.unsignedPolicy=allow -Djava.net.preferIPv4Stack=true -Dfile.encoding=UTF-8 -Xmx8g -XX:+UseG1GC -XX:+UseStringDeduplication --add-modules=ALL-SYSTEM -Declipse.e4.inject.javax.warning=false"/>
     <stringAttribute key="pde.version" value="3.3"/>
-    <stringAttribute key="product" value="com.github.tno.pokayoke.product.branding.product"/>
-    <stringAttribute key="productFile" value="\com.github.tno.pokayoke.product\eclipse.product"/>
+    <stringAttribute key="product" value="com.github.tno.synthml.product.branding.product"/>
+    <stringAttribute key="productFile" value="\com.github.tno.synthml.product\eclipse.product"/>
     <setAttribute key="selected_features">
-        <setEntry value="com.github.tno.pokayoke.product.feature:default"/>
+        <setEntry value="com.github.tno.synthml.product.feature:default"/>
     </setAttribute>
     <setAttribute key="selected_target_bundles"/>
     <setAttribute key="selected_workspace_bundles">
-        <setEntry value="com.github.tno.pokayoke.product.branding@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.app.ui@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.app@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.cif2petrify@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.common@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.distribution@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.petrify2uml@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.region2statemapping@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.uml2gal@default:default"/>
-        <setEntry value="com.github.tno.pokayoke.transform.uml@default:default"/>
+        <setEntry value="com.github.tno.synthml.product.branding@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.app.ui@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.app@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.cif2petrify@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.common@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.distribution@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.petrify2uml@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.region2statemapping@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.uml2gal@default:default"/>
+        <setEntry value="com.github.tno.synthml.transform.uml@default:default"/>
         <setEntry value="com.github.tno.synthml.uml.profile.design@default:default"/>
         <setEntry value="com.github.tno.synthml.uml.profile.plugin@default:default"/>
         <setEntry value="com.github.tno.synthml.uml.profile.util@default:default"/>

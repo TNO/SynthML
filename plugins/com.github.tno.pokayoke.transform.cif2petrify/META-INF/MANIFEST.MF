@@ -18,7 +18,7 @@ Require-Bundle: org.eclipse.escet.cif.io;bundle-version="0.0.0",
  com.github.tno.synthml.transform.activitysynthesis;bundle-version="0.0.1",
  com.github.tno.synthml.transform.petrify;bundle-version="0.0.1"
 Bundle-Vendor: TNO
-Automatic-Module-Name: com.github.tno.pokayoke.transform.cif2petrify
+Automatic-Module-Name: com.github.tno.synthml.transform.cif2petrify
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Export-Package: com.github.tno.synthml.transform.cif2petrify
 Import-Package: com.github.tno.synthml.transform.tests.common;version="0.0.0",

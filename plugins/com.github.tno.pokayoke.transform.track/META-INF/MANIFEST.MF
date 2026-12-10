@@ -4,7 +4,7 @@ Bundle-Name: Functionality for Tracking Synthesis Chain Transformations
 Bundle-SymbolicName: com.github.tno.synthml.transform.track
 Bundle-Version: 0.0.1.qualifier
 Bundle-Vendor: TNO
-Automatic-Module-Name: com.github.tno.pokayoke.transform.track
+Automatic-Module-Name: com.github.tno.synthml.transform.track
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Export-Package: com.github.tno.synthml.transform.track
 Require-Bundle: com.google.guava;bundle-version="30.1.0",

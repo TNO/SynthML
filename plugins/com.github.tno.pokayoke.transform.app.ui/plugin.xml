@@ -2,7 +2,7 @@
 <plugin>
 
    <extension
-         id="com.github.tno.pokayoke.transform.app.ui.fragment"
+         id="com.github.tno.synthml.transform.app.ui.fragment"
          point="org.eclipse.e4.workbench.model">
       <fragment
             uri="fragment.e4xmi">
@@ -11,7 +11,7 @@
    <extension
          point="org.eclipse.core.expressions.definitions">
       <definition
-            id="com.github.tno.pokayoke.transform.app.ui.oneCifFile">
+            id="com.github.tno.synthml.transform.app.ui.oneCifFile">
          <with
                variable="selection">
             <count
@@ -31,7 +31,7 @@
          </with>
       </definition>
       <definition
-            id="com.github.tno.pokayoke.transform.app.ui.oneUmlFile">
+            id="com.github.tno.synthml.transform.app.ui.oneUmlFile">
          <with
                variable="selection">
             <count

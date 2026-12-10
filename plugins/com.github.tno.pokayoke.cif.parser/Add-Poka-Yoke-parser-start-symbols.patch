@@ -6,10 +6,10 @@ index ce8a9e6..49b93bb 100644
  
  @main Specification: org.eclipse.escet.cif.parser.CifParser;
  
-+@start Expression: com.github.tno.pokayoke.cif.parser.CifExpressionParser;
-+@start Invariant: com.github.tno.pokayoke.cif.parser.CifInvariantParser;
-+@start Updates: com.github.tno.pokayoke.cif.parser.CifUpdatesParser;
-+@start Update: com.github.tno.pokayoke.cif.parser.CifUpdateParser;
++@start Expression: com.github.tno.synthml.cif.parser.CifExpressionParser;
++@start Invariant: com.github.tno.synthml.cif.parser.CifInvariantParser;
++@start Updates: com.github.tno.synthml.cif.parser.CifUpdatesParser;
++@start Update: com.github.tno.synthml.cif.parser.CifUpdateParser;
 +
  @hooks org.eclipse.escet.cif.parser.CifParserHooks;
  
