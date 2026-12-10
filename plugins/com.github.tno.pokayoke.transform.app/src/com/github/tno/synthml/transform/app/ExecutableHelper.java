@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.app;
+package com.github.tno.synthml.transform.app;
 
 import java.io.File;
 import java.io.IOException;

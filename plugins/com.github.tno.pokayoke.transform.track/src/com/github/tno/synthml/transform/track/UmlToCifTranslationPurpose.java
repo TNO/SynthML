@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.track;
+package com.github.tno.synthml.transform.track;
 
 /**
  * The enumeration that describes the purpose of a UML-to-CIF translation. It is used in the UML-to-CIF translator to

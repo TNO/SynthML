@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.cif2petrify;
+package com.github.tno.synthml.transform.cif2petrify;
 
 import java.nio.file.Path;
 

@@ -3,7 +3,7 @@ Bundle-ManifestVersion: 2
 Bundle-Name: TNO Poka Yoke Applications UI
 Bundle-SymbolicName: com.github.tno.synthml.transform.app.ui;singleton:=true
 Bundle-Version: 0.0.1.qualifier
-Export-Package: com.github.tno.pokayoke.transform.app.ui
+Export-Package: com.github.tno.synthml.transform.app.ui
 Bundle-Vendor: TNO
 Automatic-Module-Name: com.github.tno.pokayoke.transform.app.ui
 Bundle-RequiredExecutionEnvironment: JavaSE-21

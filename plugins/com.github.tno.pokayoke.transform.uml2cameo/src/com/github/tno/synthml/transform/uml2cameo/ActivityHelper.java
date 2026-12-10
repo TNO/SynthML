@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.uml2cameo;
+package com.github.tno.synthml.transform.uml2cameo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +43,7 @@ import org.eclipse.uml2.uml.SignalEvent;
 import org.eclipse.uml2.uml.Trigger;
 import org.eclipse.uml2.uml.UMLFactory;
 
-import com.github.tno.pokayoke.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
 import com.github.tno.synthml.uml.profile.cif.CifParserHelper;

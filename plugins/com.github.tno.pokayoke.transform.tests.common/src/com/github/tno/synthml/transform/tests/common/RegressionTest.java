@@ -8,9 +8,9 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.tests.common;
+package com.github.tno.synthml.transform.tests.common;
 
-import static com.github.tno.pokayoke.transform.tests.common.PathAssertions.assertDirectoryExists;
+import static com.github.tno.synthml.transform.tests.common.PathAssertions.assertDirectoryExists;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;

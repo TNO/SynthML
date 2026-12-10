@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.petrify2uml;
+package com.github.tno.synthml.transform.petrify2uml;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,7 +22,7 @@ import java.util.Map;
 
 import org.apache.commons.io.FilenameUtils;
 
-import com.github.tno.pokayoke.transform.petrify.PetrifyHelper;
+import com.github.tno.synthml.transform.petrify.PetrifyHelper;
 import com.google.common.base.Preconditions;
 
 import fr.lip6.move.pnml.ptnet.Arc;

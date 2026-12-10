@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.uml2cif;
+package com.github.tno.synthml.transform.uml2cif;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -76,13 +76,13 @@ import org.eclipse.uml2.uml.OpaqueBehavior;
 import org.eclipse.uml2.uml.RedefinableElement;
 import org.eclipse.uml2.uml.ValueSpecification;
 
-import com.github.tno.pokayoke.transform.common.ExprHelper;
-import com.github.tno.pokayoke.transform.common.FileHelper;
-import com.github.tno.pokayoke.transform.common.IDHelper;
-import com.github.tno.pokayoke.transform.common.ValidationHelper;
-import com.github.tno.pokayoke.transform.flatten.FlattenUMLActivity;
-import com.github.tno.pokayoke.transform.track.SynthesisChainTracking;
-import com.github.tno.pokayoke.transform.track.UmlToCifTranslationPurpose;
+import com.github.tno.synthml.transform.common.ExprHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.IDHelper;
+import com.github.tno.synthml.transform.common.ValidationHelper;
+import com.github.tno.synthml.transform.flatten.FlattenUMLActivity;
+import com.github.tno.synthml.transform.track.SynthesisChainTracking;
+import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifParserHelper;
 import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;

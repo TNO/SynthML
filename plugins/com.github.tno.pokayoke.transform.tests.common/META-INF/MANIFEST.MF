@@ -3,7 +3,7 @@ Bundle-ManifestVersion: 2
 Bundle-Name: Common Test Functionality for Transformers
 Bundle-SymbolicName: com.github.tno.synthml.transform.tests.common
 Bundle-Version: 0.0.1.qualifier
-Export-Package: com.github.tno.pokayoke.transform.tests.common
+Export-Package: com.github.tno.synthml.transform.tests.common
 Require-Bundle: com.github.tno.synthml.transform.common;bundle-version="0.0.0",
  junit-jupiter-api;bundle-version="5.9.3",
  junit-jupiter-params;bundle-version="5.9.3",

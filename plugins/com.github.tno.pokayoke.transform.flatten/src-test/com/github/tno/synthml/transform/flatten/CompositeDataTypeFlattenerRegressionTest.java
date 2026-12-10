@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.flatten;
+package com.github.tno.synthml.transform.flatten;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -19,7 +19,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import com.github.tno.pokayoke.transform.tests.common.RegressionTest;
+import com.github.tno.synthml.transform.flatten.CompositeDataTypeFlattener;
+import com.github.tno.synthml.transform.tests.common.RegressionTest;
 
 /** Regression tests for the composite data type flattener. */
 class CompositeDataTypeFlattenerRegressionTest extends RegressionTest {

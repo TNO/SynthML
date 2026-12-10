@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.app.ui;
+package com.github.tno.synthml.transform.app.ui;
 
 import java.util.Iterator;
 import java.util.LinkedHashSet;
@@ -57,7 +57,7 @@ import org.eclipse.uml2.uml.OpaqueBehavior;
 import org.eclipse.uml2.uml.Package;
 import org.eclipse.uml2.uml.UMLFactory;
 
-import com.github.tno.pokayoke.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
 import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
 
 import jakarta.inject.Named;

@@ -76,7 +76,7 @@ import org.eclipse.uml2.uml.UMLPackage;
 import org.espilce.periksa.validation.Check;
 import org.espilce.periksa.validation.ContextAwareDeclarativeValidator;
 
-import com.github.tno.pokayoke.transform.common.NameHelper;
+import com.github.tno.synthml.transform.common.NameHelper;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
 import com.github.tno.synthml.uml.profile.cif.CifParserHelper;

@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.uml2cif;
+package com.github.tno.synthml.transform.uml2cif;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -27,10 +27,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import com.github.tno.pokayoke.transform.common.FileHelper;
-import com.github.tno.pokayoke.transform.tests.common.RegressionTest;
-import com.github.tno.pokayoke.transform.track.SynthesisChainTracking;
-import com.github.tno.pokayoke.transform.track.UmlToCifTranslationPurpose;
+import com.github.tno.synthml.transform.common.FileHelper;
+import com.github.tno.synthml.transform.tests.common.RegressionTest;
+import com.github.tno.synthml.transform.track.SynthesisChainTracking;
+import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
+import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
 import com.google.common.base.Preconditions;

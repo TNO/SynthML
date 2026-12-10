@@ -34,5 +34,5 @@ Require-Bundle: org.eclipse.escet.cif.io;bundle-version="0.0.0",
 Bundle-Vendor: TNO
 Automatic-Module-Name: com.github.tno.pokayoke.transform.activitysynthesis
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: com.github.tno.pokayoke.transform.activitysynthesis
+Export-Package: com.github.tno.synthml.transform.activitysynthesis
 

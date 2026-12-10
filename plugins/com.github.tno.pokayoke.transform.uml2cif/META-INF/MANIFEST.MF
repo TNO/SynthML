@@ -6,7 +6,7 @@ Bundle-Version: 0.0.1.qualifier
 Bundle-Vendor: TNO
 Automatic-Module-Name: com.github.tno.pokayoke.transform.uml2cif
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: com.github.tno.pokayoke.transform.uml2cif
+Export-Package: com.github.tno.synthml.transform.uml2cif
 Require-Bundle: org.eclipse.uml2.uml;bundle-version="5.5.0",
  com.github.tno.synthml.transform.common;bundle-version="0.0.1",
  org.eclipse.escet.cif.metamodel;bundle-version="8.0.0",

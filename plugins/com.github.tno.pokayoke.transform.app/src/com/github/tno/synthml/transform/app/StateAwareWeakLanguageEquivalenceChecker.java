@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.app;
+package com.github.tno.synthml.transform.app;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -34,7 +34,7 @@ import org.eclipse.escet.cif.metamodel.cif.automata.Location;
 import org.eclipse.escet.cif.metamodel.cif.declarations.Event;
 import org.eclipse.escet.common.java.Pair;
 
-import com.github.tno.pokayoke.transform.activitysynthesis.CifLocationHelper;
+import com.github.tno.synthml.transform.activitysynthesis.CifLocationHelper;
 import com.google.common.base.Verify;
 
 /**

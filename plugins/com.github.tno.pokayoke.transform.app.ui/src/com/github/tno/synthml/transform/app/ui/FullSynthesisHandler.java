@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.app.ui;
+package com.github.tno.synthml.transform.app.ui;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -34,7 +34,7 @@ import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Shell;
 
-import com.github.tno.pokayoke.transform.app.FullSynthesisApp;
+import com.github.tno.synthml.transform.app.FullSynthesisApp;
 
 import jakarta.inject.Named;
 

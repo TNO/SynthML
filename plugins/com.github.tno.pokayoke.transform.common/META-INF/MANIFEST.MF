@@ -16,4 +16,4 @@ Require-Bundle: org.eclipse.uml2;bundle-version="5.5.2",
 Bundle-Vendor: TNO
 Automatic-Module-Name: com.github.tno.pokayoke.transform.common
 Bundle-RequiredExecutionEnvironment: JavaSE-21
-Export-Package: com.github.tno.pokayoke.transform.common
+Export-Package: com.github.tno.synthml.transform.common

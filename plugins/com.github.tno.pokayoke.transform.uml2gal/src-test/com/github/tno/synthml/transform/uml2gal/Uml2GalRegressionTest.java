@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.uml2gal;
+package com.github.tno.synthml.transform.uml2gal;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,7 +22,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import com.github.tno.pokayoke.transform.tests.common.RegressionTest;
+import com.github.tno.synthml.transform.tests.common.RegressionTest;
+import com.github.tno.synthml.transform.uml2gal.Uml2GalTranslationHelper;
 
 /** Regression tests for translating UML models to GAL specifications. */
 public class Uml2GalRegressionTest extends RegressionTest {

@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.petrify2uml;
+package com.github.tno.synthml.transform.petrify2uml;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -28,8 +28,8 @@ import org.eclipse.uml2.uml.MergeNode;
 import org.eclipse.uml2.uml.OpaqueBehavior;
 import org.eclipse.uml2.uml.RedefinableElement;
 
-import com.github.tno.pokayoke.transform.common.ExprHelper;
-import com.github.tno.pokayoke.transform.track.SynthesisChainTracking;
+import com.github.tno.synthml.transform.common.ExprHelper;
+import com.github.tno.synthml.transform.track.SynthesisChainTracking;
 import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
 import com.google.common.base.Verify;
 

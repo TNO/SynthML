@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.petrify2uml;
+package com.github.tno.synthml.transform.petrify2uml;
 
 import java.util.List;
 

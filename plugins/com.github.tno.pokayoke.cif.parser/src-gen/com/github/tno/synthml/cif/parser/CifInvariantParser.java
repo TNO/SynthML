@@ -14,7 +14,7 @@
 // Disable Eclipse Java formatter for generated code file:
 // @formatter:off
 
-package com.github.tno.pokayoke.cif.parser;
+package com.github.tno.synthml.cif.parser;
 
 import static org.eclipse.escet.common.java.Strings.fmt;
 

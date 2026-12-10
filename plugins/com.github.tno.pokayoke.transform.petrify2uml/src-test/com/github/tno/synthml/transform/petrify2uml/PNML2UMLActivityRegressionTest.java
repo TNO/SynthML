@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.petrify2uml;
+package com.github.tno.synthml.transform.petrify2uml;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -18,7 +18,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import com.github.tno.pokayoke.transform.tests.common.RegressionTest;
+import com.github.tno.synthml.transform.petrify2uml.PNML2UMLTranslator;
+import com.github.tno.synthml.transform.tests.common.RegressionTest;
 
 import fr.lip6.move.pnml.framework.utils.exception.ImportException;
 import fr.lip6.move.pnml.framework.utils.exception.InvalidIDException;

@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.app;
+package com.github.tno.synthml.transform.app;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,7 +17,7 @@ import java.nio.file.Path;
 import org.apache.commons.io.FilenameUtils;
 import org.eclipse.core.runtime.CoreException;
 
-import com.github.tno.pokayoke.transform.uml2cameo.UMLToCameoTransformer;
+import com.github.tno.synthml.transform.uml2cameo.UMLToCameoTransformer;
 
 public class Uml2CameoTranslationApp {
     private Uml2CameoTranslationApp() {

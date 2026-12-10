@@ -46,8 +46,8 @@ import org.eclipse.uml2.uml.UMLFactory;
 import org.eclipse.uml2.uml.UMLPlugin;
 import org.eclipse.uml2.uml.ValueSpecification;
 
-import com.github.tno.pokayoke.transform.common.ExprHelper;
-import com.github.tno.pokayoke.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.ExprHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
 import com.github.tno.synthml.uml.profile.cif.CifScopedContext;
 import com.google.common.base.Strings;
 import com.google.common.base.Verify;

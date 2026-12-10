@@ -21,7 +21,7 @@ import org.eclipse.uml2.uml.Model;
 import org.eclipse.uml2.uml.OpaqueAction;
 import org.eclipse.uml2.uml.OpaqueBehavior;
 
-import com.github.tno.pokayoke.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
 import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
 import com.google.common.base.Strings;
 import com.google.common.collect.Lists;

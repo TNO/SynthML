@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.app.ui;
+package com.github.tno.synthml.transform.app.ui;
 
 import static org.eclipse.lsat.common.queries.QueryableIterable.from;
 
@@ -42,7 +42,7 @@ import org.eclipse.uml2.uml.Activity;
 import org.eclipse.uml2.uml.Class;
 import org.eclipse.uml2.uml.Model;
 
-import com.github.tno.pokayoke.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
 
 @SuppressWarnings("restriction")
 public class CreateDiagramsHelper {

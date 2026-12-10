@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.common;
+package com.github.tno.synthml.transform.common;
 
 import java.util.Arrays;
 import java.util.Collections;

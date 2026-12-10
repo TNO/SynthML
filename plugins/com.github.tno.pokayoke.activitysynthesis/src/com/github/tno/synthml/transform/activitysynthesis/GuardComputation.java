@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.activitysynthesis;
+package com.github.tno.synthml.transform.activitysynthesis;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -61,10 +61,10 @@ import org.eclipse.uml2.uml.RedefinableElement;
 import com.github.javabdd.BDD;
 import com.github.javabdd.BDDFactory;
 import com.github.javabdd.BDDVarSet;
-import com.github.tno.pokayoke.transform.common.ExprHelper;
-import com.github.tno.pokayoke.transform.track.SynthesisChainTracking;
-import com.github.tno.pokayoke.transform.track.UmlToCifTranslationPurpose;
-import com.github.tno.pokayoke.transform.uml2cif.UmlToCifTranslator;
+import com.github.tno.synthml.transform.common.ExprHelper;
+import com.github.tno.synthml.transform.track.SynthesisChainTracking;
+import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
+import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
 import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
 import com.google.common.base.Verify;
 import com.google.common.collect.BiMap;

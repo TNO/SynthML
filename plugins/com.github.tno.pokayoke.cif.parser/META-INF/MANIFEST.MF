@@ -3,7 +3,7 @@ Bundle-ManifestVersion: 2
 Bundle-Name: CIF Parser Extensions
 Bundle-SymbolicName: com.github.tno.synthml.cif.parser
 Bundle-Version: 0.0.1.qualifier
-Export-Package: com.github.tno.pokayoke.cif.parser
+Export-Package: com.github.tno.synthml.cif.parser
 Require-Bundle: org.eclipse.jface.text;bundle-version="3.16.100",
  org.eclipse.escet.common.position.common;bundle-version="8.0.0",
  org.eclipse.escet.common.position.metamodel;bundle-version="8.0.0",

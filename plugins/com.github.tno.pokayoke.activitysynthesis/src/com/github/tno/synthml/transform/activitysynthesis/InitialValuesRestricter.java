@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.activitysynthesis;
+package com.github.tno.synthml.transform.activitysynthesis;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ import org.eclipse.escet.common.java.Termination;
 
 import com.github.javabdd.BDD;
 import com.github.javabdd.BDDFactory;
-import com.github.tno.pokayoke.transform.uml2cif.UmlToCifTranslator;
+import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
 
 /** Restricts the possible initial values of CIF variables according to the activity's preconditions. */
 public class InitialValuesRestricter {

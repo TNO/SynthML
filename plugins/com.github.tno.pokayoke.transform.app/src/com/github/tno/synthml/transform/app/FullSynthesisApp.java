@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.app;
+package com.github.tno.synthml.transform.app;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -45,30 +45,30 @@ import org.eclipse.uml2.uml.CallBehaviorAction;
 import org.eclipse.uml2.uml.ControlNode;
 import org.eclipse.uml2.uml.Model;
 
-import com.github.tno.pokayoke.transform.activitysynthesis.ActivitySynthesisDependencyOrderer;
-import com.github.tno.pokayoke.transform.activitysynthesis.CIFDataSynthesisHelper;
-import com.github.tno.pokayoke.transform.activitysynthesis.CheckNonDeterministicChoices;
-import com.github.tno.pokayoke.transform.activitysynthesis.CifSourceSinkLocationTransformer;
-import com.github.tno.pokayoke.transform.activitysynthesis.GuardComputation;
-import com.github.tno.pokayoke.transform.activitysynthesis.InitialValuesRestricter;
-import com.github.tno.pokayoke.transform.activitysynthesis.NonAtomicPatternRewriter;
-import com.github.tno.pokayoke.transform.activitysynthesis.NonAtomicPatternRewriter.NonAtomicPattern;
-import com.github.tno.pokayoke.transform.app.StateAwareWeakLanguageEquivalenceHelper.ModelPreparationResult;
-import com.github.tno.pokayoke.transform.cif2petrify.Cif2Petrify;
-import com.github.tno.pokayoke.transform.cif2petrify.CifFileHelper;
-import com.github.tno.pokayoke.transform.common.FileHelper;
-import com.github.tno.pokayoke.transform.common.ValidationHelper;
-import com.github.tno.pokayoke.transform.flatten.CompositeDataTypeFlattener;
-import com.github.tno.pokayoke.transform.petrify.PetrifyHelper;
-import com.github.tno.pokayoke.transform.petrify2uml.ConcreteActivityRestorer;
-import com.github.tno.pokayoke.transform.petrify2uml.PNML2UMLTranslator;
-import com.github.tno.pokayoke.transform.petrify2uml.PNMLUMLFileHelper;
-import com.github.tno.pokayoke.transform.petrify2uml.PetrifyOutput2PNMLTranslator;
-import com.github.tno.pokayoke.transform.petrify2uml.PostProcessActivity;
-import com.github.tno.pokayoke.transform.petrify2uml.PostProcessPNML;
-import com.github.tno.pokayoke.transform.track.SynthesisChainTracking;
-import com.github.tno.pokayoke.transform.track.UmlToCifTranslationPurpose;
-import com.github.tno.pokayoke.transform.uml2cif.UmlToCifTranslator;
+import com.github.tno.synthml.transform.activitysynthesis.ActivitySynthesisDependencyOrderer;
+import com.github.tno.synthml.transform.activitysynthesis.CIFDataSynthesisHelper;
+import com.github.tno.synthml.transform.activitysynthesis.CheckNonDeterministicChoices;
+import com.github.tno.synthml.transform.activitysynthesis.CifSourceSinkLocationTransformer;
+import com.github.tno.synthml.transform.activitysynthesis.GuardComputation;
+import com.github.tno.synthml.transform.activitysynthesis.InitialValuesRestricter;
+import com.github.tno.synthml.transform.activitysynthesis.NonAtomicPatternRewriter;
+import com.github.tno.synthml.transform.activitysynthesis.NonAtomicPatternRewriter.NonAtomicPattern;
+import com.github.tno.synthml.transform.app.StateAwareWeakLanguageEquivalenceHelper.ModelPreparationResult;
+import com.github.tno.synthml.transform.cif2petrify.Cif2Petrify;
+import com.github.tno.synthml.transform.cif2petrify.CifFileHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.ValidationHelper;
+import com.github.tno.synthml.transform.flatten.CompositeDataTypeFlattener;
+import com.github.tno.synthml.transform.petrify.PetrifyHelper;
+import com.github.tno.synthml.transform.petrify2uml.ConcreteActivityRestorer;
+import com.github.tno.synthml.transform.petrify2uml.PNML2UMLTranslator;
+import com.github.tno.synthml.transform.petrify2uml.PNMLUMLFileHelper;
+import com.github.tno.synthml.transform.petrify2uml.PetrifyOutput2PNMLTranslator;
+import com.github.tno.synthml.transform.petrify2uml.PostProcessActivity;
+import com.github.tno.synthml.transform.petrify2uml.PostProcessPNML;
+import com.github.tno.synthml.transform.track.SynthesisChainTracking;
+import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
+import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
 import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;

@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.activitysynthesis;
+package com.github.tno.synthml.transform.activitysynthesis;
 
 import static org.eclipse.escet.common.java.Lists.list;
 

@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.flatten;
+package com.github.tno.synthml.transform.flatten;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -33,12 +33,12 @@ import org.eclipse.uml2.uml.InitialNode;
 import org.eclipse.uml2.uml.MergeNode;
 import org.eclipse.uml2.uml.Model;
 
-import com.github.tno.pokayoke.transform.common.ExprHelper;
-import com.github.tno.pokayoke.transform.common.FileHelper;
-import com.github.tno.pokayoke.transform.common.IDHelper;
-import com.github.tno.pokayoke.transform.common.NameHelper;
-import com.github.tno.pokayoke.transform.common.StructureInfoHelper;
-import com.github.tno.pokayoke.transform.common.ValidationHelper;
+import com.github.tno.synthml.transform.common.ExprHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.IDHelper;
+import com.github.tno.synthml.transform.common.NameHelper;
+import com.github.tno.synthml.transform.common.StructureInfoHelper;
+import com.github.tno.synthml.transform.common.ValidationHelper;
 import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
 import com.github.tno.synthml.uml.profile.util.UMLActivityUtils;
 

@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.activitysynthesis;
+package com.github.tno.synthml.transform.activitysynthesis;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -29,8 +29,8 @@ import org.eclipse.escet.cif.metamodel.java.CifConstructors;
 import org.eclipse.escet.common.app.framework.AppEnv;
 import org.eclipse.escet.common.java.PathPair;
 
-import com.github.tno.pokayoke.transform.track.SynthesisChainTracking;
-import com.github.tno.pokayoke.transform.track.UmlToCifTranslationPurpose;
+import com.github.tno.synthml.transform.track.SynthesisChainTracking;
+import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
 import com.google.common.base.Preconditions;
 
 /**

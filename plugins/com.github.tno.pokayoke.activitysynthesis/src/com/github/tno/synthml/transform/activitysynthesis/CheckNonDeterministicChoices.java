@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.activitysynthesis;
+package com.github.tno.synthml.transform.activitysynthesis;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -23,7 +23,7 @@ import org.eclipse.uml2.uml.ActivityNode;
 import org.eclipse.uml2.uml.DecisionNode;
 
 import com.github.javabdd.BDD;
-import com.github.tno.pokayoke.transform.uml2cif.UmlToCifTranslator;
+import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
 
 public class CheckNonDeterministicChoices {
     private CheckNonDeterministicChoices() {

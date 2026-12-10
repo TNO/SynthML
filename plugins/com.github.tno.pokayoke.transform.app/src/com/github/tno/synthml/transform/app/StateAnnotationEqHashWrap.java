@@ -1,5 +1,5 @@
 
-package com.github.tno.pokayoke.transform.app;
+package com.github.tno.synthml.transform.app;
 
 //////////////////////////////////////////////////////////////////////////////
 // Copyright (c) 2023, 2025 Contributors to the Eclipse Foundation

@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.cif2petrify;
+package com.github.tno.synthml.transform.cif2petrify;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -27,7 +27,7 @@ import org.eclipse.escet.cif.metamodel.cif.automata.Edge;
 import org.eclipse.escet.cif.metamodel.cif.automata.Location;
 import org.eclipse.escet.cif.metamodel.cif.declarations.Event;
 
-import com.github.tno.pokayoke.transform.activitysynthesis.CifLocationHelper;
+import com.github.tno.synthml.transform.activitysynthesis.CifLocationHelper;
 import com.google.common.base.Preconditions;
 
 /** Transforms CIF state spaces to Petrify input. */

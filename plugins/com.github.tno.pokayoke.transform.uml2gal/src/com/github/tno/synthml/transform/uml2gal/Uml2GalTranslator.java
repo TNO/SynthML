@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.uml2gal;
+package com.github.tno.synthml.transform.uml2gal;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -47,10 +47,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import com.github.tno.pokayoke.transform.common.FileHelper;
-import com.github.tno.pokayoke.transform.common.NameHelper;
-import com.github.tno.pokayoke.transform.flatten.CompositeDataTypeFlattener;
-import com.github.tno.pokayoke.transform.flatten.FlattenUMLActivity;
+import com.github.tno.synthml.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.NameHelper;
+import com.github.tno.synthml.transform.flatten.CompositeDataTypeFlattener;
+import com.github.tno.synthml.transform.flatten.FlattenUMLActivity;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
 import com.github.tno.synthml.uml.profile.cif.CifParserHelper;

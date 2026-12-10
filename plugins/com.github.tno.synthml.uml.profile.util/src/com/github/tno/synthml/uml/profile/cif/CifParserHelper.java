@@ -31,9 +31,9 @@ import org.eclipse.uml2.uml.OpaqueExpression;
 import org.eclipse.uml2.uml.RedefinableElement;
 import org.eclipse.uml2.uml.ValueSpecification;
 
-import com.github.tno.pokayoke.cif.parser.CifExpressionParser;
-import com.github.tno.pokayoke.cif.parser.CifInvariantParser;
-import com.github.tno.pokayoke.cif.parser.CifUpdatesParser;
+import com.github.tno.synthml.cif.parser.CifExpressionParser;
+import com.github.tno.synthml.cif.parser.CifInvariantParser;
+import com.github.tno.synthml.cif.parser.CifUpdatesParser;
 import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
 import com.google.common.base.Preconditions;
 

@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.uml2gal;
+package com.github.tno.synthml.transform.uml2gal;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

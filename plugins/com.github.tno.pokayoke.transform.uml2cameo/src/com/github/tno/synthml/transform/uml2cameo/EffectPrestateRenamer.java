@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: EPL-2.0
 ////////////////////////////////////////////////////////////////////////////////////////
 
-package com.github.tno.pokayoke.transform.uml2cameo;
+package com.github.tno.synthml.transform.uml2cameo;
 
 import java.util.List;
 import java.util.Map;
