@@ -9,8 +9,8 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>PokaYoke</name>
-    <url>https://github.com/TNO/PokaYoke</url>
+    <name>SynthML</name>
+    <url>https://github.com/TNO/SynthML</url>
     <description>Poka Yoke</description>
 
     <properties>
