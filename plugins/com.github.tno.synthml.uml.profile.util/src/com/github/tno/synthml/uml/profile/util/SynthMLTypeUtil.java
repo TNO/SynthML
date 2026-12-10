@@ -34,8 +34,8 @@ import org.eclipse.uml2.uml.UMLPackage;
  * <li>Composite data type</li>
  * </ul>
  */
-public class PokaYokeTypeUtil {
-    private PokaYokeTypeUtil() {
+public class SynthMLTypeUtil {
+    private SynthMLTypeUtil() {
         // Empty for utility classes
     }
 
@@ -53,7 +53,7 @@ public class PokaYokeTypeUtil {
      */
     public static List<Type> getSupportedTypes(Element context) {
         QueryableIterable<Type> supportedTypes = QueryableIterable.from(context.getModel().getOwnedTypes())
-                .select(PokaYokeTypeUtil::isSupportedType).union(UmlPrimitiveType.BOOLEAN.load(context));
+                .select(SynthMLTypeUtil::isSupportedType).union(UmlPrimitiveType.BOOLEAN.load(context));
 
         return IterableUtil.sortedBy(supportedTypes, Type::getName);
     }

@@ -38,7 +38,7 @@ import com.github.tno.synthml.transform.track.SynthesisChainTracking;
 import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifParserHelper;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Verify;
 import com.google.common.collect.BiMap;
@@ -183,7 +183,7 @@ public abstract class ModelToCifTranslator {
         cifVariable.setType(translator.translateType(umlProperty.getType()));
 
         // Determine the default value(s) of the CIF variable.
-        if (PokaYokeUmlProfileUtil.hasDefaultValue(umlProperty)) {
+        if (SynthMLUmlProfileUtil.hasDefaultValue(umlProperty)) {
             // Translate the UML default property value.
             ValueSpecification umlDefaultValue = umlProperty.getDefaultValue();
             Expression cifDefaultValueExpr = translator.translate(CifParserHelper.parseExpression(umlDefaultValue));

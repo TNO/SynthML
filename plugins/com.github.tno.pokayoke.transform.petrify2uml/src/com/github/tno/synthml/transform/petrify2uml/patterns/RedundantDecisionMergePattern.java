@@ -26,7 +26,7 @@ import org.eclipse.uml2.uml.InitialNode;
 import org.eclipse.uml2.uml.MergeNode;
 
 import com.github.tno.synthml.transform.track.SynthesisChainTracking;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 
 /**
@@ -96,7 +96,7 @@ public class RedundantDecisionMergePattern {
             if (targetNodes.size() == 1 && targetNodes.iterator().next() instanceof MergeNode mergeNode
                     && !(tracker
                             .getOriginalUmlElementForSynthesizedActivityNode(mergeNode) instanceof ActivityFinalNode)
-                    && !PokaYokeUmlProfileUtil.isGuardedControlFlow((ControlFlow)decisionNode.getOutgoings().get(0)))
+                    && !SynthMLUmlProfileUtil.isGuardedControlFlow((ControlFlow)decisionNode.getOutgoings().get(0)))
             {
                 return Optional.of(new RedundantDecisionMergePattern(decisionNode, mergeNode));
             }

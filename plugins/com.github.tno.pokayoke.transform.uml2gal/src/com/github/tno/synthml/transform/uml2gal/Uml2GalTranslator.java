@@ -54,8 +54,8 @@ import com.github.tno.synthml.transform.flatten.FlattenUMLActivity;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
 import com.github.tno.synthml.uml.profile.cif.CifParserHelper;
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.common.base.Verify;
@@ -164,7 +164,7 @@ public class Uml2GalTranslator {
 
     private void translateModel(Model model) {
         // Translate all supported UML types
-        for (Type type: PokaYokeTypeUtil.getSupportedTypes(model)) {
+        for (Type type: SynthMLTypeUtil.getSupportedTypes(model)) {
             if (type instanceof Enumeration enumeration) {
                 // Translate UML enumerations to typedef declarations in GAL with an appropriate range.
                 specificationBuilder.addTypedef(enumeration.getName(), Uml2GalTranslationHelper.toIntExpression(0),
@@ -176,11 +176,11 @@ public class Uml2GalTranslator {
                     specificationBuilder.addParam(literal.getName(),
                             literal.getEnumeration().getOwnedLiterals().indexOf(literal));
                 }
-            } else if (PokaYokeTypeUtil.isIntegerType(type)) {
+            } else if (SynthMLTypeUtil.isIntegerType(type)) {
                 specificationBuilder.addTypedef(type.getName(),
-                        Uml2GalTranslationHelper.toIntExpression(PokaYokeTypeUtil.getMinValue(type)),
-                        Uml2GalTranslationHelper.toIntExpression(PokaYokeTypeUtil.getMaxValue(type)));
-            } else if (PokaYokeTypeUtil.isBooleanType(type)) {
+                        Uml2GalTranslationHelper.toIntExpression(SynthMLTypeUtil.getMinValue(type)),
+                        Uml2GalTranslationHelper.toIntExpression(SynthMLTypeUtil.getMaxValue(type)));
+            } else if (SynthMLTypeUtil.isBooleanType(type)) {
                 specificationBuilder.addTypedef(type.getName(), Uml2GalTranslationHelper.toIntExpression(false),
                         Uml2GalTranslationHelper.toIntExpression(true));
             }
@@ -228,7 +228,7 @@ public class Uml2GalTranslator {
         // For every class property without default value, define a parameter that ranges over the type domain, as well
         // as an assignment to assign this parameter to the corresponding variable, making its value arbitrary.
         for (Property property: classElement.getOwnedAttributes()) {
-            if (!PokaYokeUmlProfileUtil.hasDefaultValue(property)) {
+            if (!SynthMLUmlProfileUtil.hasDefaultValue(property)) {
                 String name = property.getName();
                 Parameter parameter = initTransitionBuilder.addParam(name,
                         specificationBuilder.getTypedef(property.getType().getName()));
@@ -291,7 +291,7 @@ public class Uml2GalTranslator {
         // Make sure the created variable can be traced back to the property.
         variableTracing.put(variable, property);
 
-        if (PokaYokeTypeUtil.isIntegerType(property.getType())) {
+        if (SynthMLTypeUtil.isIntegerType(property.getType())) {
             specificationBuilder.addVariableBoundsInvariant(variable, typedef);
         }
     }
@@ -337,7 +337,7 @@ public class Uml2GalTranslator {
     }
 
     private void translateActionNode(Action node) {
-        if (!PokaYokeUmlProfileUtil.isAtomic(node)) {
+        if (!SynthMLUmlProfileUtil.isAtomic(node)) {
             throw new RuntimeException(String.format("Non-atomic action '%s' is not supported yet!", node.getName()));
         }
 
@@ -426,7 +426,7 @@ public class Uml2GalTranslator {
 
         for (Map.Entry<Variable, Element> entry: variableTracing.entrySet()) {
             Variable variable = entry.getKey();
-            if (entry.getValue() instanceof Property property && PokaYokeTypeUtil.isIntegerType(property.getType())) {
+            if (entry.getValue() instanceof Property property && SynthMLTypeUtil.isIntegerType(property.getType())) {
                 TypedefDeclaration intType = specificationBuilder.getTypedef(property.getType().getName());
                 transitionBuilder.addGuard(Uml2GalTranslationHelper.createVariableBoundsPredicate(variable, intType));
             }

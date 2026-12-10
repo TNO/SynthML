@@ -36,7 +36,7 @@ import org.eclipse.uml2.uml.OpaqueAction;
 import org.eclipse.uml2.uml.OpaqueBehavior;
 import org.eclipse.uml2.uml.RedefinableElement;
 
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Verify;
 import com.google.common.collect.ImmutableSet;
 
@@ -325,8 +325,8 @@ public class SynthesisChainTracking {
             return true;
         }
 
-        if (PokaYokeUmlProfileUtil.isFormalElement(umlElement)) {
-            return PokaYokeUmlProfileUtil.isAtomic(umlElement);
+        if (SynthMLUmlProfileUtil.isFormalElement(umlElement)) {
+            return SynthMLUmlProfileUtil.isAtomic(umlElement);
         } else if (umlElement instanceof CallBehaviorAction cbAction) {
             return isAtomicAction(cbAction.getBehavior());
         }
@@ -374,8 +374,8 @@ public class SynthesisChainTracking {
             return true;
         }
 
-        if (PokaYokeUmlProfileUtil.isFormalElement(umlElement)) {
-            return PokaYokeUmlProfileUtil.isDeterministic(umlElement);
+        if (SynthMLUmlProfileUtil.isFormalElement(umlElement)) {
+            return SynthMLUmlProfileUtil.isDeterministic(umlElement);
         } else if (umlElement instanceof CallBehaviorAction cbAction) {
             return isDeterministicAction(cbAction.getBehavior());
         }
@@ -826,7 +826,7 @@ public class SynthesisChainTracking {
                 // If the UML element is a non-shadowed call behavior action, consider the called opaque behavior.
                 RedefinableElement umlElement = getEventTraceInfo(cifEvents.iterator().next()).getUmlElement();
                 if (umlElement instanceof CallBehaviorAction cbAction
-                        && !PokaYokeUmlProfileUtil.isShadowedCallBehavior(cbAction))
+                        && !SynthMLUmlProfileUtil.isShadowedCallBehavior(cbAction))
                 {
                     umlElement = cbAction.getBehavior();
                 }
@@ -837,7 +837,7 @@ public class SynthesisChainTracking {
                 Set<Integer> eventsEffectIdxs = endEvents.stream().map(e -> getEventTraceInfo(e).getEffectIdx())
                         .collect(Collectors.toCollection(LinkedHashSet::new));
 
-                int umlElemEffectSize = PokaYokeUmlProfileUtil.getEffects(umlElement).size();
+                int umlElemEffectSize = SynthMLUmlProfileUtil.getEffects(umlElement).size();
                 for (int i = 0; i < umlElemEffectSize; i++) {
                     Verify.verify(eventsEffectIdxs.contains(i),
                             String.format("Effect index %d of UML element '%s' is missing.", i, umlElement.getName()));
@@ -1059,7 +1059,7 @@ public class SynthesisChainTracking {
         }
 
         if (umlElement instanceof CallBehaviorAction cbAction) {
-            if (PokaYokeUmlProfileUtil.isShadowedCallBehavior(cbAction)) {
+            if (SynthMLUmlProfileUtil.isShadowedCallBehavior(cbAction)) {
                 if (transitionInfo.isCompleteTransition()) {
                     return ActionKind.COMPLETE_SHADOW;
                 } else if (transitionInfo.isStartOnlyTransition()) {
@@ -2012,8 +2012,8 @@ public class SynthesisChainTracking {
         // Non-atomic end       end                    Non-merged (traces to single event) start + end  (need to trace)
         // @formatter:on
         if (!belongsToExistingConcreteActivity(languageEqOriginalUmlElement) && !transitionInfo.isMergedTransition()
-                && (!PokaYokeUmlProfileUtil.isAtomic(languageEqOriginalUmlElement)
-                        || PokaYokeUmlProfileUtil.isDeterministic(languageEqOriginalUmlElement)))
+                && (!SynthMLUmlProfileUtil.isAtomic(languageEqOriginalUmlElement)
+                        || SynthMLUmlProfileUtil.isDeterministic(languageEqOriginalUmlElement)))
         {
             Event languageEqSynthesisEvent = transitionInfo.getSingleCifEvent();
             EventTraceInfo thatSynthesisEventInfo = getEventTraceInfo(languageEqSynthesisEvent);
@@ -2103,6 +2103,6 @@ public class SynthesisChainTracking {
      * @return {@code true} if the activity is an interface activity, {@code false} otherwise.
      */
     public boolean isInterfaceActivity() {
-        return PokaYokeUmlProfileUtil.isInterface(activity);
+        return SynthMLUmlProfileUtil.isInterface(activity);
     }
 }

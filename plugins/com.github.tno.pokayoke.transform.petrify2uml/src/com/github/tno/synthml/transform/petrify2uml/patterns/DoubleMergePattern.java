@@ -21,7 +21,7 @@ import org.eclipse.uml2.uml.ControlFlow;
 import org.eclipse.uml2.uml.MergeNode;
 
 import com.github.tno.synthml.transform.track.SynthesisChainTracking;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 
 /**
  * Functionality for finding and replacing <i>double merge</i> patterns in UML activities.
@@ -88,7 +88,7 @@ public class DoubleMergePattern {
                         .getOriginalUmlElementForSynthesizedActivityNode(sourceMergeNode) instanceof ActivityFinalNode)
                 && !(tracker
                         .getOriginalUmlElementForSynthesizedActivityNode(targetMergeNode) instanceof ActivityFinalNode)
-                && !PokaYokeUmlProfileUtil.isGuardedControlFlow((ControlFlow)controlFlow))
+                && !SynthMLUmlProfileUtil.isGuardedControlFlow((ControlFlow)controlFlow))
         {
             return Optional.of(new DoubleMergePattern(controlFlow));
         } else {

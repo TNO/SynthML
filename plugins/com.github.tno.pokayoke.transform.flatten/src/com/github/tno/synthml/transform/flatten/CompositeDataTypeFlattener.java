@@ -68,8 +68,8 @@ import com.github.tno.synthml.uml.profile.cif.ACifObjectToString;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
 import com.github.tno.synthml.uml.profile.cif.CifParserHelper;
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.github.tno.synthml.uml.profile.util.UmlPrimitiveType;
 import com.google.common.base.Objects;
 import com.google.common.base.Verify;
@@ -137,7 +137,7 @@ public class CompositeDataTypeFlattener {
     private static boolean isAllowedExternalObject(Object object, PrimitiveType booleanType,
             PrimitiveType integerType)
     {
-        return (object instanceof Profile profile && profile.getName().equals(PokaYokeUmlProfileUtil.POKA_YOKE_PROFILE)
+        return (object instanceof Profile profile && profile.getName().equals(SynthMLUmlProfileUtil.POKA_YOKE_PROFILE)
                 || object instanceof SynthMLPackage || (object instanceof PrimitiveType primitive
                         && (primitive == booleanType || primitive == integerType)));
     }
@@ -155,7 +155,7 @@ public class CompositeDataTypeFlattener {
             Map<String, Set<String>> propertyToLeaves)
     {
         for (Property property: owner.getOwnedAttributes()) {
-            if (PokaYokeTypeUtil.isCompositeDataType(property.getType())) {
+            if (SynthMLTypeUtil.isCompositeDataType(property.getType())) {
                 String absName = prefix.isEmpty() ? property.getName() : prefix + "." + property.getName();
                 getLeavesForAllCompositeProperties((DataType)property.getType(), absName, propertyToLeaves);
 
@@ -180,7 +180,7 @@ public class CompositeDataTypeFlattener {
     {
         for (Property property: ((DataType)parentProperty.getType()).getOwnedAttributes()) {
             String relName = prefix + "." + property.getName();
-            if (PokaYokeTypeUtil.isCompositeDataType(property.getType())) {
+            if (SynthMLTypeUtil.isCompositeDataType(property.getType())) {
                 collectRelativeNamesOfLeafProperties(property, relName, collectedNames);
             } else {
                 collectedNames.add(relName);
@@ -203,7 +203,7 @@ public class CompositeDataTypeFlattener {
         // First, flatten children recursively, if the composite data type has not been processed already.
         List<Property> ownerProperties = attributeOwner.getOwnedAttributes();
         for (Property property: ownerProperties) {
-            if (PokaYokeTypeUtil.isCompositeDataType(property.getType())
+            if (SynthMLTypeUtil.isCompositeDataType(property.getType())
                     && !attributeOwnerRenames.containsKey((AttributeOwner)property.getType()))
             {
                 renameAndFlattenProperties((DataType)property.getType(), attributeOwnerRenames);
@@ -212,7 +212,7 @@ public class CompositeDataTypeFlattener {
 
         // Collect the names of the properties with non-composite data types, to avoid these names when flattening.
         Set<String> primitivePropertiesNames = ownerProperties.stream()
-                .filter(p -> !PokaYokeTypeUtil.isCompositeDataType(p.getType())).map(Property::getName)
+                .filter(p -> !SynthMLTypeUtil.isCompositeDataType(p.getType())).map(Property::getName)
                 .collect(Collectors.toSet());
 
         // Flatten the attribute owner's properties.
@@ -220,7 +220,7 @@ public class CompositeDataTypeFlattener {
         Set<Property> propertiesToRemove = new LinkedHashSet<>();
         Map<String, String> childrenRenames = new LinkedHashMap<>();
         for (Property property: ownerProperties) {
-            if (PokaYokeTypeUtil.isCompositeDataType(property.getType())) {
+            if (SynthMLTypeUtil.isCompositeDataType(property.getType())) {
                 // Get renames for the children of the property's composite data type.
                 Map<String, String> dataTypeRenames = attributeOwnerRenames.get((AttributeOwner)property.getType());
                 Verify.verifyNotNull(dataTypeRenames);
@@ -325,11 +325,11 @@ public class CompositeDataTypeFlattener {
         if (guardExpr != null) {
             AExpression newGuard = unfoldAExpression(guardExpr, propertyToLeaves, absoluteToFlatNames);
             String newGuardString = ACifObjectToString.toString(newGuard);
-            PokaYokeUmlProfileUtil.setGuard(element, newGuardString);
+            SynthMLUmlProfileUtil.setGuard(element, newGuardString);
         }
 
         // Perform the unfolding of the effects.
-        List<String> effects = PokaYokeUmlProfileUtil.getEffects(element);
+        List<String> effects = SynthMLUmlProfileUtil.getEffects(element);
         List<String> newEffects = new ArrayList<>();
         for (String effect: effects) {
             List<AUpdate> updates = CifParserHelper.parseUpdates(effect, element);
@@ -338,7 +338,7 @@ public class CompositeDataTypeFlattener {
                     .map(newUpdate -> ACifObjectToString.toString(newUpdate)).collect(Collectors.joining(", "));
             newEffects.add(newEffect);
         }
-        PokaYokeUmlProfileUtil.setEffects(element, newEffects);
+        SynthMLUmlProfileUtil.setEffects(element, newEffects);
     }
 
     /**
@@ -601,17 +601,17 @@ public class CompositeDataTypeFlattener {
                 if (incomingGuard != null) {
                     AExpression unfoldedIncoming = unfoldAExpression(incomingGuard, propertyToLeaves,
                             absoluteToFlatNames);
-                    PokaYokeUmlProfileUtil.setIncomingGuard(controlEdge, ACifObjectToString.toString(unfoldedIncoming));
+                    SynthMLUmlProfileUtil.setIncomingGuard(controlEdge, ACifObjectToString.toString(unfoldedIncoming));
                 }
 
                 AExpression outgoingGuard = CifParserHelper.parseOutgoingGuard(controlEdge);
                 if (outgoingGuard != null) {
                     AExpression unfoldedOutgoing = unfoldAExpression(outgoingGuard, propertyToLeaves,
                             absoluteToFlatNames);
-                    PokaYokeUmlProfileUtil.setOutgoingGuard(controlEdge, ACifObjectToString.toString(unfoldedOutgoing));
+                    SynthMLUmlProfileUtil.setOutgoingGuard(controlEdge, ACifObjectToString.toString(unfoldedOutgoing));
                 }
             } else if (ownedElement instanceof CallBehaviorAction callBehavior) {
-                if (PokaYokeUmlProfileUtil.isShadowedCallBehavior(callBehavior)) {
+                if (SynthMLUmlProfileUtil.isShadowedCallBehavior(callBehavior)) {
                     // Shadowed call, process guards and effects of the call behavior.
                     unfoldRedefinableElement(callBehavior, propertyToLeaves, absoluteToFlatNames);
                 }

@@ -34,7 +34,7 @@ import org.eclipse.uml2.uml.ValueSpecification;
 import com.github.tno.synthml.cif.parser.CifExpressionParser;
 import com.github.tno.synthml.cif.parser.CifInvariantParser;
 import com.github.tno.synthml.cif.parser.CifUpdatesParser;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 
 /** Helps parsing CIF expressions. */
@@ -69,21 +69,21 @@ public class CifParserHelper {
         if (element == null) {
             return null;
         }
-        return parseExpression(PokaYokeUmlProfileUtil.getGuard(element), element);
+        return parseExpression(SynthMLUmlProfileUtil.getGuard(element), element);
     }
 
     public static AExpression parseIncomingGuard(ControlFlow controlFlow) throws SyntaxException {
         if (controlFlow == null) {
             return null;
         }
-        return parseExpression(PokaYokeUmlProfileUtil.getIncomingGuard(controlFlow), controlFlow);
+        return parseExpression(SynthMLUmlProfileUtil.getIncomingGuard(controlFlow), controlFlow);
     }
 
     public static AExpression parseOutgoingGuard(ControlFlow controlFlow) throws SyntaxException {
         if (controlFlow == null) {
             return null;
         }
-        return parseExpression(PokaYokeUmlProfileUtil.getOutgoingGuard(controlFlow), controlFlow);
+        return parseExpression(SynthMLUmlProfileUtil.getOutgoingGuard(controlFlow), controlFlow);
     }
 
     public static List<AUpdate> parseUpdates(String updates, Element context) throws SyntaxException {
@@ -100,7 +100,7 @@ public class CifParserHelper {
         if (callBehaviorAction == null) {
             return null;
         }
-        String arguments = PokaYokeUmlProfileUtil.getArguments(callBehaviorAction);
+        String arguments = SynthMLUmlProfileUtil.getArguments(callBehaviorAction);
 
         if (arguments.isBlank()) {
             return Collections.emptyList();
@@ -124,7 +124,7 @@ public class CifParserHelper {
         if (element == null) {
             return null;
         }
-        List<String> effects = PokaYokeUmlProfileUtil.getEffects(element);
+        List<String> effects = SynthMLUmlProfileUtil.getEffects(element);
         List<List<AUpdate>> updates = new ArrayList<>(effects.size());
         for (String effect: effects) {
             updates.add(parseUpdates(effect, element));

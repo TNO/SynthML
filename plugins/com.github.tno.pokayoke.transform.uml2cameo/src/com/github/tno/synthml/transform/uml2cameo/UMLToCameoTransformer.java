@@ -75,8 +75,8 @@ import com.github.tno.synthml.uml.profile.cif.CifParserHelper;
 import com.github.tno.synthml.uml.profile.cif.CifScopedContext;
 import com.github.tno.synthml.uml.profile.cif.NamedTemplateParameter;
 import com.github.tno.synthml.uml.profile.cif.UsedParametersCollector;
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.github.tno.synthml.uml.profile.util.UMLActivityUtils;
 import com.github.tno.synthml.uml.profile.util.UmlPrimitiveType;
 import com.google.common.base.Preconditions;
@@ -169,9 +169,9 @@ public class UMLToCameoTransformer {
         for (Property property: contextClass.getOwnedAttributes()) {
             // Collect the bounds for integer properties, they will be validated later.
             Range<Integer> propertyRange = null;
-            if (PokaYokeTypeUtil.isIntegerType(property.getType())) {
-                propertyRange = Range.of(PokaYokeTypeUtil.getMinValue(property.getType()),
-                        PokaYokeTypeUtil.getMaxValue(property.getType()));
+            if (SynthMLTypeUtil.isIntegerType(property.getType())) {
+                propertyRange = Range.of(SynthMLTypeUtil.getMinValue(property.getType()),
+                        SynthMLTypeUtil.getMaxValue(property.getType()));
                 propertyBounds.put(property.getName(), propertyRange);
             }
 
@@ -196,9 +196,9 @@ public class UMLToCameoTransformer {
                 LiteralInteger value = FileHelper.FACTORY.createLiteralInteger();
                 value.setValue(propertyDefault);
                 property.setDefaultValue(value);
-            } else if (PokaYokeTypeUtil.isBooleanType(property.getType())) {
+            } else if (SynthMLTypeUtil.isBooleanType(property.getType())) {
                 property.setDefaultValue(FileHelper.FACTORY.createLiteralBoolean());
-            } else if (PokaYokeTypeUtil.isEnumerationType(property.getType())) {
+            } else if (SynthMLTypeUtil.isEnumerationType(property.getType())) {
                 InstanceValue value = FileHelper.FACTORY.createInstanceValue();
                 value.setInstance(((Enumeration)property.getType()).getOwnedLiterals().get(0));
                 property.setDefaultValue(value);
@@ -282,7 +282,7 @@ public class UMLToCameoTransformer {
         forkToLockHandlerFlow.setTarget(lockHandlerNode);
 
         // Remove the Poka Yoke UML profile as all its contents has been transformed.
-        Profile pokaYokeUmlProfile = model.getAppliedProfile(PokaYokeUmlProfileUtil.POKA_YOKE_PROFILE);
+        Profile pokaYokeUmlProfile = model.getAppliedProfile(SynthMLUmlProfileUtil.POKA_YOKE_PROFILE);
         if (pokaYokeUmlProfile != null) {
             model.unapplyProfile(pokaYokeUmlProfile);
         }
@@ -385,7 +385,7 @@ public class UMLToCameoTransformer {
         // Define a new activity that encodes the behavior of the action.
         List<String> usedParameters = new ArrayList<>(getUsedParameters(behavior));
         Activity activity = ActivityHelper.createActivity(behavior.getName(), guard, effects, propertyBounds,
-                acquireSignal, PokaYokeUmlProfileUtil.isAtomic(behavior), usedParameters);
+                acquireSignal, SynthMLUmlProfileUtil.isAtomic(behavior), usedParameters);
 
         // Store the created activity as the single owned behavior of the given opaque behavior.
         behavior.getOwnedBehaviors().add(activity);
@@ -487,11 +487,11 @@ public class UMLToCameoTransformer {
     }
 
     private void transformCallBehaviorAction(Activity activity, CallBehaviorAction action, Signal acquireSignal) {
-        if (PokaYokeUmlProfileUtil.isGuardEffectsAction(action)) {
+        if (SynthMLUmlProfileUtil.isGuardEffectsAction(action)) {
             transformAction(activity, action, acquireSignal);
         } else if (action.getBehavior() instanceof OpaqueBehavior behavior) {
             // Check whether 'action' has an outgoing guard on the incoming edge.
-            boolean incomingEdgeHasOutgoingGuard = PokaYokeUmlProfileUtil
+            boolean incomingEdgeHasOutgoingGuard = SynthMLUmlProfileUtil
                     .getOutgoingGuard(action.getIncomings().get(0)) != null;
 
             // If the action has an outgoing guard on the incoming edge, we must translate the outgoing guard in such a
@@ -501,9 +501,9 @@ public class UMLToCameoTransformer {
             // translation, we first shadow the call behavior node by lifting the guard, effects, and atomicity of the
             // called behavior to the call node, and then translate the call node as an action.
             if (incomingEdgeHasOutgoingGuard) {
-                PokaYokeUmlProfileUtil.setGuard(action, PokaYokeUmlProfileUtil.getGuard(behavior));
-                PokaYokeUmlProfileUtil.setEffects(action, PokaYokeUmlProfileUtil.getEffects(behavior));
-                PokaYokeUmlProfileUtil.setAtomic(action, PokaYokeUmlProfileUtil.isAtomic(behavior));
+                SynthMLUmlProfileUtil.setGuard(action, SynthMLUmlProfileUtil.getGuard(behavior));
+                SynthMLUmlProfileUtil.setEffects(action, SynthMLUmlProfileUtil.getEffects(behavior));
+                SynthMLUmlProfileUtil.setAtomic(action, SynthMLUmlProfileUtil.isAtomic(behavior));
                 transformAction(activity, action, acquireSignal);
             } else {
                 Verify.verify(behavior.getOwnedBehaviors().size() == 1,
@@ -561,7 +561,7 @@ public class UMLToCameoTransformer {
         String actionName = action.getName();
         List<String> usedParameters = new ArrayList<>(getUsedParameters(action));
         Activity newActivity = ActivityHelper.createActivity(actionName, guard, effects, propertyBounds, acquireSignal,
-                PokaYokeUmlProfileUtil.isAtomic(action), usedParameters);
+                SynthMLUmlProfileUtil.isAtomic(action), usedParameters);
 
         // Define the call behavior action that replaces the action in the activity.
         CallBehaviorAction replacementActionNode = FileHelper.FACTORY.createCallBehaviorAction();

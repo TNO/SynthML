@@ -28,7 +28,7 @@ import org.eclipse.uml2.uml.MergeNode;
 import org.eclipse.uml2.uml.UMLFactory;
 
 import com.github.tno.synthml.transform.track.SynthesisChainTracking;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 
 /**
@@ -102,7 +102,7 @@ public class RedundantDecisionForkMergePattern {
             // Find the set of all target nodes of the decision node, and check whether these are all fork nodes. The
             // control flow should also have no guard.
             Set<ForkNode> forkNodes = decisionNode.getOutgoings().stream()
-                    .filter(e -> !PokaYokeUmlProfileUtil.isGuardedControlFlow((ControlFlow)e))
+                    .filter(e -> !SynthMLUmlProfileUtil.isGuardedControlFlow((ControlFlow)e))
                     .map(ActivityEdge::getTarget).filter(ForkNode.class::isInstance).map(ForkNode.class::cast)
                     .collect(Collectors.toCollection(LinkedHashSet::new));
 
@@ -117,7 +117,7 @@ public class RedundantDecisionForkMergePattern {
 
                 for (ForkNode forkNode: forkNodes) {
                     Set<MergeNode> localMergeNodes = forkNode.getOutgoings().stream()
-                            .filter(e -> !PokaYokeUmlProfileUtil.isGuardedControlFlow((ControlFlow)e))
+                            .filter(e -> !SynthMLUmlProfileUtil.isGuardedControlFlow((ControlFlow)e))
                             .map(ActivityEdge::getTarget).filter(MergeNode.class::isInstance).map(MergeNode.class::cast)
                             .filter(m -> !(tracker
                                     .getOriginalUmlElementForSynthesizedActivityNode(m) instanceof ActivityFinalNode))

@@ -36,7 +36,7 @@ import com.github.tno.synthml.transform.petrify2uml.patterns.RedundantDecisionMe
 import com.github.tno.synthml.transform.track.SynthesisChainTracking;
 import com.github.tno.synthml.transform.track.SynthesisChainTracking.ActionKind;
 import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Verify;
 
@@ -64,13 +64,13 @@ public class PostProcessActivity {
                     "Expected that an opaque action has exactly one outgoing edge.");
             ActivityEdge outgoingEdge = outgoingEdges.get(0);
 
-            Verify.verify(ExprHelper.isNullOrTriviallyTrue(PokaYokeUmlProfileUtil.getIncomingGuard(incomingEdge)),
+            Verify.verify(ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getIncomingGuard(incomingEdge)),
                     "Expected no incoming guard for incoming edge to opaque action to remove.");
-            Verify.verify(ExprHelper.isNullOrTriviallyTrue(PokaYokeUmlProfileUtil.getOutgoingGuard(incomingEdge)),
+            Verify.verify(ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getOutgoingGuard(incomingEdge)),
                     "Expected no outgoing guard for incoming edge to opaque action to remove.");
-            Verify.verify(ExprHelper.isNullOrTriviallyTrue(PokaYokeUmlProfileUtil.getIncomingGuard(outgoingEdge)),
+            Verify.verify(ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getIncomingGuard(outgoingEdge)),
                     "Expected no incoming guard for outgoing edge from opaque action to remove.");
-            Verify.verify(ExprHelper.isNullOrTriviallyTrue(PokaYokeUmlProfileUtil.getOutgoingGuard(outgoingEdge)),
+            Verify.verify(ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getOutgoingGuard(outgoingEdge)),
                     "Expected no outgoing guard for outgoing edge from opaque action to remove.");
 
             ActivityNode source = incomingEdge.getSource();
@@ -168,8 +168,8 @@ public class PostProcessActivity {
                         // The action is the start of a non-merged non-atomic opaque behavior. Add its guards to the
                         // opaque action. Set the atomicity property to 'true'.
                         action.setName(newElementName + UmlToCifTranslator.START_ACTION_SUFFIX);
-                        PokaYokeUmlProfileUtil.setAtomic(action, true);
-                        PokaYokeUmlProfileUtil.setGuard(action, PokaYokeUmlProfileUtil.getGuard(umlElement));
+                        SynthMLUmlProfileUtil.setAtomic(action, true);
+                        SynthMLUmlProfileUtil.setGuard(action, SynthMLUmlProfileUtil.getGuard(umlElement));
 
                         // Store the finalized UML element in the synthesis chain tracker.
                         tracker.addFinalizedUmlElement(action, action);
@@ -205,9 +205,9 @@ public class PostProcessActivity {
                         // non-atomic opaque behavior. Add the guards of the called opaque behavior to the opaque
                         // action. Set the atomicity property to 'true'.
                         action.setName(newElementName + UmlToCifTranslator.START_ACTION_SUFFIX);
-                        PokaYokeUmlProfileUtil.setAtomic(action, true);
-                        PokaYokeUmlProfileUtil.setGuard(action,
-                                PokaYokeUmlProfileUtil.getGuard(((CallBehaviorAction)umlElement).getBehavior()));
+                        SynthMLUmlProfileUtil.setAtomic(action, true);
+                        SynthMLUmlProfileUtil.setGuard(action,
+                                SynthMLUmlProfileUtil.getGuard(((CallBehaviorAction)umlElement).getBehavior()));
 
                         // Store the finalized UML element in the synthesis chain tracker.
                         tracker.addFinalizedUmlElement(action, action);
@@ -222,9 +222,9 @@ public class PostProcessActivity {
                     case COMPLETE_OPAQUE_ACTION -> {
                         // Atomic or rewritten opaque action. Add the original UML element's guard and effects to the
                         // current action. Set the atomicity property based on the UML element's one.
-                        PokaYokeUmlProfileUtil.setGuard(action, PokaYokeUmlProfileUtil.getGuard(umlElement));
-                        PokaYokeUmlProfileUtil.setEffects(action, PokaYokeUmlProfileUtil.getEffects(umlElement));
-                        PokaYokeUmlProfileUtil.setAtomic(action, PokaYokeUmlProfileUtil.isAtomic(umlElement));
+                        SynthMLUmlProfileUtil.setGuard(action, SynthMLUmlProfileUtil.getGuard(umlElement));
+                        SynthMLUmlProfileUtil.setEffects(action, SynthMLUmlProfileUtil.getEffects(umlElement));
+                        SynthMLUmlProfileUtil.setAtomic(action, SynthMLUmlProfileUtil.isAtomic(umlElement));
                         action.setName(newElementName);
 
                         // Store the finalized UML element in the synthesis chain tracker.
@@ -235,8 +235,8 @@ public class PostProcessActivity {
                     case START_OPAQUE_ACTION -> {
                         // Non-atomic non-rewritten opaque action: this represents just the start of an opaque action.
                         // Add the original UML element's guard. Set the atomicity property to 'true'.
-                        PokaYokeUmlProfileUtil.setGuard(action, PokaYokeUmlProfileUtil.getGuard(umlElement));
-                        PokaYokeUmlProfileUtil.setAtomic(action, true);
+                        SynthMLUmlProfileUtil.setGuard(action, SynthMLUmlProfileUtil.getGuard(umlElement));
+                        SynthMLUmlProfileUtil.setAtomic(action, true);
                         action.setName(newElementName + UmlToCifTranslator.START_ACTION_SUFFIX);
 
                         // Store the finalized UML element in the synthesis chain tracker.
@@ -252,9 +252,9 @@ public class PostProcessActivity {
                     case COMPLETE_SHADOW -> {
                         // Atomic or rewritten shadowed call behavior. Add the original UML element's guard and effects
                         // to the current action. Set the atomicity property based on the UML element's one.
-                        PokaYokeUmlProfileUtil.setGuard(action, PokaYokeUmlProfileUtil.getGuard(umlElement));
-                        PokaYokeUmlProfileUtil.setEffects(action, PokaYokeUmlProfileUtil.getEffects(umlElement));
-                        PokaYokeUmlProfileUtil.setAtomic(action, PokaYokeUmlProfileUtil.isAtomic(umlElement));
+                        SynthMLUmlProfileUtil.setGuard(action, SynthMLUmlProfileUtil.getGuard(umlElement));
+                        SynthMLUmlProfileUtil.setEffects(action, SynthMLUmlProfileUtil.getEffects(umlElement));
+                        SynthMLUmlProfileUtil.setAtomic(action, SynthMLUmlProfileUtil.isAtomic(umlElement));
                         action.setName(newElementName);
 
                         // Store the finalized UML element in the synthesis chain tracker.
@@ -265,8 +265,8 @@ public class PostProcessActivity {
                     case START_SHADOW -> {
                         // Non-atomic non-rewritten shadowed call behavior: this represents just the start of a shadowed
                         // call. Add the original UML element's guard. Set the atomicity property to 'true'.
-                        PokaYokeUmlProfileUtil.setGuard(action, PokaYokeUmlProfileUtil.getGuard(umlElement));
-                        PokaYokeUmlProfileUtil.setAtomic(action, true);
+                        SynthMLUmlProfileUtil.setGuard(action, SynthMLUmlProfileUtil.getGuard(umlElement));
+                        SynthMLUmlProfileUtil.setAtomic(action, true);
                         action.setName(newElementName + UmlToCifTranslator.START_ACTION_SUFFIX);
 
                         // Store the finalized UML element in the synthesis chain tracker.
@@ -291,20 +291,20 @@ public class PostProcessActivity {
                         int effectIdx = tracker.getEffectIdx(action);
                         action.setName(
                                 newElementName + UmlToCifTranslator.END_ACTION_SUFFIX + String.valueOf(effectIdx + 1));
-                        PokaYokeUmlProfileUtil.setAtomic(action, true);
-                        PokaYokeUmlProfileUtil.setGuard(action, "true");
+                        SynthMLUmlProfileUtil.setAtomic(action, true);
+                        SynthMLUmlProfileUtil.setGuard(action, "true");
 
                         // If the element is a non-shadowed call behavior, get the called behavior's effects. Otherwise,
                         // get the current UML element effects.
                         String effect;
                         if (umlElement instanceof CallBehaviorAction cbAction
-                                && !PokaYokeUmlProfileUtil.isShadowedCallBehavior(cbAction))
+                                && !SynthMLUmlProfileUtil.isShadowedCallBehavior(cbAction))
                         {
-                            effect = PokaYokeUmlProfileUtil.getEffects(cbAction.getBehavior()).get(effectIdx);
+                            effect = SynthMLUmlProfileUtil.getEffects(cbAction.getBehavior()).get(effectIdx);
                         } else {
-                            effect = PokaYokeUmlProfileUtil.getEffects(umlElement).get(effectIdx);
+                            effect = SynthMLUmlProfileUtil.getEffects(umlElement).get(effectIdx);
                         }
-                        PokaYokeUmlProfileUtil.setEffects(action, List.of(effect));
+                        SynthMLUmlProfileUtil.setEffects(action, List.of(effect));
 
                         // Store the finalized UML element in the synthesis chain tracker.
                         tracker.addFinalizedUmlElement(action, action);

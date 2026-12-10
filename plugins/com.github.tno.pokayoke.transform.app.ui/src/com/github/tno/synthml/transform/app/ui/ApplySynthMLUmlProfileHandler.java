@@ -23,12 +23,12 @@ import org.eclipse.e4.core.di.annotations.Execute;
 import org.eclipse.e4.ui.services.IServiceConstants;
 import org.eclipse.jface.viewers.IStructuredSelection;
 
-import com.github.tno.synthml.uml.profile.transform.ApplyPokaYokeUmlProfile;
+import com.github.tno.synthml.uml.profile.transform.ApplySynthMLUmlProfile;
 
 import jakarta.inject.Named;
 
 /** Menu action handler for applying the Poka Yoke UML profile to an existing UML file. */
-public class ApplyPokaYokeUmlProfileHandler {
+public class ApplySynthMLUmlProfileHandler {
     @Execute
     public void execute(@Named(IServiceConstants.ACTIVE_SELECTION) IStructuredSelection selection) {
         IResource inputResource = (IResource)selection.getFirstElement();
@@ -42,7 +42,7 @@ public class ApplyPokaYokeUmlProfileHandler {
         }
         Job job = Job.create("Applying Poka Yoke UML profile", monitor -> {
             try {
-                ApplyPokaYokeUmlProfile.applyUmlProfile(inputPath.toString(), outputPath.toString());
+                ApplySynthMLUmlProfile.applyUmlProfile(inputPath.toString(), outputPath.toString());
 
                 inputResource.getProject().refreshLocal(IResource.DEPTH_INFINITE, null);
 

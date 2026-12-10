@@ -58,7 +58,7 @@ import org.eclipse.uml2.uml.Package;
 import org.eclipse.uml2.uml.UMLFactory;
 
 import com.github.tno.synthml.transform.common.FileHelper;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 
 import jakarta.inject.Named;
 
@@ -145,7 +145,7 @@ public class CreateScopedModelHandler {
 
     private static Model createScope(LinkedHashSet<Activity> activities) {
         Model model = UMLFactory.eINSTANCE.createModel();
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(model);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(model);
 
         Class context = UMLFactory.eINSTANCE.createClass();
         context.setName("Context");

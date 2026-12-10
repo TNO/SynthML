@@ -22,14 +22,14 @@ import org.eclipse.uml2.uml.OpaqueAction;
 import org.eclipse.uml2.uml.OpaqueBehavior;
 
 import com.github.tno.synthml.transform.common.FileHelper;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Strings;
 import com.google.common.collect.Lists;
 
 import SynthML.FormalElement;
 
-public class ApplyPokaYokeUmlProfile {
-    private ApplyPokaYokeUmlProfile() {
+public class ApplySynthMLUmlProfile {
+    private ApplySynthMLUmlProfile() {
         // Empty for utility classes
     }
 
@@ -58,9 +58,9 @@ public class ApplyPokaYokeUmlProfile {
      * @param action The action to transform
      */
     private static void applyUmlProfile(OpaqueAction action) {
-        if (PokaYokeUmlProfileUtil.isFormalElement(action)) {
-            String guard = PokaYokeUmlProfileUtil.getGuard(action);
-            List<String> effects = PokaYokeUmlProfileUtil.getEffects(action);
+        if (SynthMLUmlProfileUtil.isFormalElement(action)) {
+            String guard = SynthMLUmlProfileUtil.getGuard(action);
+            List<String> effects = SynthMLUmlProfileUtil.getEffects(action);
             if (effects.size() > 1) {
                 throw new RuntimeException("Multi-effects are not supported on OpaqueActions");
             }
@@ -75,7 +75,7 @@ public class ApplyPokaYokeUmlProfile {
             return;
         }
         Iterator<String> bodiesIterator = action.getBodies().iterator();
-        PokaYokeUmlProfileUtil.setGuard(action, bodiesIterator.next());
+        SynthMLUmlProfileUtil.setGuard(action, bodiesIterator.next());
         if (!bodiesIterator.hasNext()) {
             return;
         }
@@ -83,7 +83,7 @@ public class ApplyPokaYokeUmlProfile {
         while (bodiesIterator.hasNext()) {
             effectsBuilder.append(",\n").append(bodiesIterator.next());
         }
-        PokaYokeUmlProfileUtil.setEffects(action, Arrays.asList(effectsBuilder.toString()));
+        SynthMLUmlProfileUtil.setEffects(action, Arrays.asList(effectsBuilder.toString()));
     }
 
     /**
@@ -95,9 +95,9 @@ public class ApplyPokaYokeUmlProfile {
      * @param behavior The action to transform
      */
     private static void applyUmlProfile(OpaqueBehavior behavior) {
-        if (PokaYokeUmlProfileUtil.isFormalElement(behavior)) {
-            String guard = PokaYokeUmlProfileUtil.getGuard(behavior);
-            List<String> effects = PokaYokeUmlProfileUtil.getEffects(behavior);
+        if (SynthMLUmlProfileUtil.isFormalElement(behavior)) {
+            String guard = SynthMLUmlProfileUtil.getGuard(behavior);
+            List<String> effects = SynthMLUmlProfileUtil.getEffects(behavior);
 
             // Data provisioned on stereotype, copy to bodies
             effects.add(0, Strings.isNullOrEmpty(guard) ? "true" : guard);
@@ -107,7 +107,7 @@ public class ApplyPokaYokeUmlProfile {
             return;
         }
         Iterator<String> bodiesIterator = behavior.getBodies().iterator();
-        PokaYokeUmlProfileUtil.setGuard(behavior, bodiesIterator.next());
-        PokaYokeUmlProfileUtil.setEffects(behavior, Lists.newArrayList(bodiesIterator));
+        SynthMLUmlProfileUtil.setGuard(behavior, bodiesIterator.next());
+        SynthMLUmlProfileUtil.setEffects(behavior, Lists.newArrayList(bodiesIterator));
     }
 }

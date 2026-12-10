@@ -53,7 +53,7 @@ import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
 import com.github.tno.synthml.uml.profile.cif.ACifObjectWalker;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.NamedTemplateParameter;
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
 import com.google.common.base.Verify;
 
 /** Translates UML annotations like guards and effects in UML synthesis specifications to CIF. */
@@ -141,11 +141,11 @@ public class UmlAnnotationsToCif extends ACifObjectWalker<Object> {
     public CifType translateType(Type umlType) {
         if (umlType instanceof Enumeration umlEnum) {
             return CifConstructors.newEnumType(enumMap.get(umlEnum), null);
-        } else if (PokaYokeTypeUtil.isBooleanType(umlType)) {
+        } else if (SynthMLTypeUtil.isBooleanType(umlType)) {
             return CifConstructors.newBoolType();
-        } else if (PokaYokeTypeUtil.isIntegerType(umlType)) {
-            return CifConstructors.newIntType(PokaYokeTypeUtil.getMinValue(umlType), null,
-                    PokaYokeTypeUtil.getMaxValue(umlType));
+        } else if (SynthMLTypeUtil.isIntegerType(umlType)) {
+            return CifConstructors.newIntType(SynthMLTypeUtil.getMinValue(umlType), null,
+                    SynthMLTypeUtil.getMaxValue(umlType));
         } else {
             throw new RuntimeException("Unsupported type: " + umlType);
         }

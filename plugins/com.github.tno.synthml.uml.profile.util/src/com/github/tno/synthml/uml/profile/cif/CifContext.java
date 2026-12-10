@@ -31,8 +31,8 @@ import org.eclipse.uml2.uml.OpaqueBehavior;
 import org.eclipse.uml2.uml.PrimitiveType;
 import org.eclipse.uml2.uml.Property;
 
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 
 /**
  * Symbol table of the UML model, with all its declared and referenceable named elements from the scope for which it is
@@ -120,7 +120,7 @@ public interface CifContext {
 
     default List<DataType> getAllCompositeDataTypes() {
         return getDeclaredElements().stream()
-                .filter(e -> e instanceof DataType d && PokaYokeTypeUtil.isCompositeDataType(d))
+                .filter(e -> e instanceof DataType d && SynthMLTypeUtil.isCompositeDataType(d))
                 .map(DataType.class::cast).toList();
     }
 
@@ -283,6 +283,6 @@ public interface CifContext {
 
     default boolean hasParameterizedActivities() {
         return getDeclaredElements().stream()
-                .anyMatch(e -> e instanceof Activity a && PokaYokeUmlProfileUtil.isParameterizedActivity(a));
+                .anyMatch(e -> e instanceof Activity a && SynthMLUmlProfileUtil.isParameterizedActivity(a));
     }
 }

@@ -30,7 +30,7 @@ import org.eclipse.uml2.uml.RedefinableElement;
 
 import com.github.tno.synthml.transform.common.ExprHelper;
 import com.github.tno.synthml.transform.track.SynthesisChainTracking;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Verify;
 
 public class ConcreteActivityRestorer {
@@ -73,16 +73,16 @@ public class ConcreteActivityRestorer {
             // outgoing edges must have no guards.
             Verify.verify(
                     node.getIncomings().stream().allMatch(
-                            e -> ExprHelper.isNullOrTriviallyTrue(PokaYokeUmlProfileUtil.getOutgoingGuard(e))),
+                            e -> ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getOutgoingGuard(e))),
                     String.format("Node '%s' has non-'null' outgoing guards on its incoming edges.", node.getName()));
             Verify.verify(
                     node.getOutgoings().stream().allMatch(
-                            e -> ExprHelper.isNullOrTriviallyTrue(PokaYokeUmlProfileUtil.getIncomingGuard(e))),
+                            e -> ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getIncomingGuard(e))),
                     String.format("Node '%s' has non-'null' incoming guards on its outgoing edges.", node.getName()));
 
             // Add the entry and exit guards to its incoming and outgoing edges, respectively.
-            node.getIncomings().stream().forEach(e -> PokaYokeUmlProfileUtil.setOutgoingGuard(e, entryGuard));
-            node.getOutgoings().stream().forEach(e -> PokaYokeUmlProfileUtil.setIncomingGuard(e, exitGuard));
+            node.getIncomings().stream().forEach(e -> SynthMLUmlProfileUtil.setOutgoingGuard(e, entryGuard));
+            node.getOutgoings().stream().forEach(e -> SynthMLUmlProfileUtil.setIncomingGuard(e, exitGuard));
         }
     }
 
@@ -168,7 +168,7 @@ public class ConcreteActivityRestorer {
             boolean completePattern = originalDecisionNode.getOutgoings().size() == patternNodes.size();
             boolean unifiable = patternNodes.stream().allMatch(m -> m.getIncomings().size() == 1
                     && m.getIncomings().get(0).getSource().equals(decisionNode) && ExprHelper
-                            .isNullOrTriviallyTrue(PokaYokeUmlProfileUtil.getIncomingGuard(m.getIncomings().get(0))));
+                            .isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getIncomingGuard(m.getIncomings().get(0))));
 
             if (!completePattern || !unifiable) {
                 continue;
@@ -176,10 +176,10 @@ public class ConcreteActivityRestorer {
 
             // Sanity check: all the pattern decision nodes have the entry guard equal to the entry guard of the
             // original decision node (from which they are derived).
-            String originalEntryGuard = PokaYokeUmlProfileUtil
+            String originalEntryGuard = SynthMLUmlProfileUtil
                     .getOutgoingGuard(originalDecisionNode.getIncomings().get(0));
             boolean equalEntryGuard = patternNodes.stream().allMatch(m -> Objects
-                    .equals(PokaYokeUmlProfileUtil.getOutgoingGuard(m.getIncomings().get(0)), originalEntryGuard));
+                    .equals(SynthMLUmlProfileUtil.getOutgoingGuard(m.getIncomings().get(0)), originalEntryGuard));
             Verify.verify(equalEntryGuard,
                     String.format("The decision nodes derived from node '%s' have a different entry guard.",
                             originalDecisionNode.getName()));
@@ -250,7 +250,7 @@ public class ConcreteActivityRestorer {
             boolean unifiable = patternNodes.stream()
                     .allMatch(m -> m.getOutgoings().size() == 1 && m.getOutgoings().get(0).getTarget().equals(mergeNode)
                             && ExprHelper.isNullOrTriviallyTrue(
-                                    PokaYokeUmlProfileUtil.getOutgoingGuard(m.getOutgoings().get(0))));
+                                    SynthMLUmlProfileUtil.getOutgoingGuard(m.getOutgoings().get(0))));
 
             if (!completePattern || !unifiable) {
                 continue;
@@ -258,9 +258,9 @@ public class ConcreteActivityRestorer {
 
             // Sanity check: all the pattern merge nodes have the exit guard equal to the exit guard of the original
             // merge node (from which they are derived).
-            String originalExitGuard = PokaYokeUmlProfileUtil.getIncomingGuard(originalMergeNode.getOutgoings().get(0));
+            String originalExitGuard = SynthMLUmlProfileUtil.getIncomingGuard(originalMergeNode.getOutgoings().get(0));
             boolean equalExitGuard = patternNodes.stream().allMatch(m -> java.util.Objects
-                    .equals(PokaYokeUmlProfileUtil.getIncomingGuard(m.getOutgoings().get(0)), originalExitGuard));
+                    .equals(SynthMLUmlProfileUtil.getIncomingGuard(m.getOutgoings().get(0)), originalExitGuard));
             Verify.verify(equalExitGuard,
                     String.format("The merge nodes derived from node '%s' have a different exit guard.",
                             originalMergeNode.getName()));

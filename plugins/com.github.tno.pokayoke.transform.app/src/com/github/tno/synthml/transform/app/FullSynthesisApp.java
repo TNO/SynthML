@@ -71,7 +71,7 @@ import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
 import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifContextManager;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 
@@ -129,7 +129,7 @@ public class FullSynthesisApp {
             CifContextManager ctxManager, List<String> warnings) throws IOException, CoreException
     {
         // Perform extra validation steps for interface activities.
-        if (PokaYokeUmlProfileUtil.isInterface(activity)) {
+        if (SynthMLUmlProfileUtil.isInterface(activity)) {
             performExtraValidationForInterfaces(activity);
         }
 
@@ -138,7 +138,7 @@ public class FullSynthesisApp {
         SynthesisChainTracking tracker = new SynthesisChainTracking(activity);
 
         // Translate the UML specification to a CIF specification.
-        UmlToCifTranslationPurpose purpose = PokaYokeUmlProfileUtil.isInterface(activity)
+        UmlToCifTranslationPurpose purpose = SynthMLUmlProfileUtil.isInterface(activity)
                 ? UmlToCifTranslationPurpose.INTERFACE : UmlToCifTranslationPurpose.SYNTHESIS;
         UmlToCifTranslator umlToCifTranslator = new UmlToCifTranslator(ctxManager.getGlobalContext(), activity, purpose,
                 tracker, warnings);
@@ -167,7 +167,7 @@ public class FullSynthesisApp {
                 cifRestrictedSpecPath.toAbsolutePath().toString(), settings);
 
         // Handle interface activity.
-        if (PokaYokeUmlProfileUtil.isInterface(activity)) {
+        if (SynthMLUmlProfileUtil.isInterface(activity)) {
             // Post-process the activity to remove the names of edges and nodes.
             Path umlLabelsRemovedOutputPath = outputFolderPath.resolve(filePrefix + ".03.labelsremoved.uml");
             PostProcessActivity.removeNodesEdgesNames(activity);
@@ -395,7 +395,7 @@ public class FullSynthesisApp {
         Set<CallBehaviorAction> callBehaviors = activity.getNodes().stream()
                 .filter(n -> n instanceof CallBehaviorAction).map(CallBehaviorAction.class::cast)
                 .collect(Collectors.toSet());
-        if (callBehaviors.stream().anyMatch(cb -> PokaYokeUmlProfileUtil.isFormalElement(cb))) {
+        if (callBehaviors.stream().anyMatch(cb -> SynthMLUmlProfileUtil.isFormalElement(cb))) {
             throw new RuntimeException("Only non-shadowed call behaviors are allowed within an interface activity.");
         }
 

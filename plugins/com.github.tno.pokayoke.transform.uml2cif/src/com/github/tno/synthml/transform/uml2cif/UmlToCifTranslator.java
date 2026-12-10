@@ -85,7 +85,7 @@ import com.github.tno.synthml.transform.track.SynthesisChainTracking;
 import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
 import com.github.tno.synthml.uml.profile.cif.CifContext;
 import com.github.tno.synthml.uml.profile.cif.CifParserHelper;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.common.base.Verify;
@@ -415,7 +415,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 continue;
             }
             ActionTranslationResult translationResult = translateAsAction(umlBehavior, umlBehavior.getName(),
-                    PokaYokeUmlProfileUtil.isAtomic(umlBehavior), true, null, null);
+                    SynthMLUmlProfileUtil.isAtomic(umlBehavior), true, null, null);
             eventEdges.putAll(translationResult.eventEdges);
         }
 
@@ -437,7 +437,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
      * no updates. Any end edge has 'true' as its guard, and the translated action effect as its updates.
      * </p>
      * <p>
-     * If the UML element is a {@link PokaYokeUmlProfileUtil#isFormalElement(RedefinableElement) formal element} (e.g.,
+     * If the UML element is a {@link SynthMLUmlProfileUtil#isFormalElement(RedefinableElement) formal element} (e.g.,
      * an opaque behavior, an opaque action node, or a shadowed call behavior node), then its guard and effects are used
      * for translating the action. If the UML element is a call behavior node that calls an opaque behavior, then the
      * guard and effects of that opaque behavior are used. Otherwise, the UML element doesn't have guards nor effects,
@@ -478,7 +478,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         // guards and effects), then the called action is translated, otherwise the UML element itself is translated.
         RedefinableElement umlAction;
 
-        if (PokaYokeUmlProfileUtil.isFormalElement(umlElement)) {
+        if (SynthMLUmlProfileUtil.isFormalElement(umlElement)) {
             // Opaque behavior, opaque action, or shadowed call behavior, with our stereotype.
             umlAction = umlElement;
         } else if (umlElement instanceof CallBehaviorAction cbAction) {
@@ -532,7 +532,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         newEventEdges.put(cifStartEvent, cifStartEdge);
 
         // Create any CIF end events and corresponding end edges.
-        boolean isDeterministic = PokaYokeUmlProfileUtil.isDeterministic(umlAction);
+        boolean isDeterministic = SynthMLUmlProfileUtil.isDeterministic(umlAction);
 
         List<Event> cifEndEvents = new ArrayList<>(effects.size());
 
@@ -719,14 +719,14 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
         } else if (node instanceof ForkNode || node instanceof JoinNode) {
             newEventEdges = translateActivityAndNode(node, true, false);
         } else if (node instanceof CallBehaviorAction callNode) {
-            if (PokaYokeUmlProfileUtil.isShadowedCallBehavior(callNode)) {
+            if (SynthMLUmlProfileUtil.isShadowedCallBehavior(callNode)) {
                 // Sanity check. Translating a shadowed call behavior should occur only if translating for synthesis.
                 Verify.verify(translationPurpose == UmlToCifTranslationPurpose.SYNTHESIS,
                         "Translating a shadowed call behavior is allowed only for synthesis translation purpose.");
 
                 // The call behavior shadows the called behavior. We use the guards/effects of the call behavior node
                 // and ignore the called behavior.
-                newEventEdges = translateActivityAndNode(callNode, PokaYokeUmlProfileUtil.isAtomic(callNode), false);
+                newEventEdges = translateActivityAndNode(callNode, SynthMLUmlProfileUtil.isAtomic(callNode), false);
             } else {
                 // We translate the called behavior, inlining it. We do transform on the call node, to ensure that
                 // each call gets a unique action.
@@ -737,10 +737,10 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                     throw new RuntimeException("Found a call behavior to an activity.");
                 }
 
-                newEventEdges = translateActivityAndNode(callNode, PokaYokeUmlProfileUtil.isAtomic(behavior), false);
+                newEventEdges = translateActivityAndNode(callNode, SynthMLUmlProfileUtil.isAtomic(behavior), false);
             }
         } else if (node instanceof OpaqueAction) {
-            newEventEdges = translateActivityAndNode(node, PokaYokeUmlProfileUtil.isAtomic(node), false);
+            newEventEdges = translateActivityAndNode(node, SynthMLUmlProfileUtil.isAtomic(node), false);
         } else {
             throw new RuntimeException("Unsupported activity node: " + node);
         }
@@ -801,7 +801,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 List<Constraint> preOrPostConditions;
                 if (addPreconditions) {
                     preOrPostConditions = node.getActivity().getPreconditions().stream()
-                            .filter(p -> PokaYokeUmlProfileUtil.isUsagePrecondition(p)).toList();
+                            .filter(p -> SynthMLUmlProfileUtil.isUsagePrecondition(p)).toList();
                 } else {
                     preOrPostConditions = node.getActivity().getPostconditions();
                 }
@@ -826,9 +826,9 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
     {
         // Get the relevant guards for the CIF event.
         String entryGuardConjunction = ExprHelper.conjoinExprs(
-                node.getIncomings().stream().map(e -> PokaYokeUmlProfileUtil.getOutgoingGuard(e)).toList());
+                node.getIncomings().stream().map(e -> SynthMLUmlProfileUtil.getOutgoingGuard(e)).toList());
         String exitGuardConjunction = ExprHelper.conjoinExprs(
-                node.getOutgoings().stream().map(e -> PokaYokeUmlProfileUtil.getIncomingGuard(e)).toList());
+                node.getOutgoings().stream().map(e -> SynthMLUmlProfileUtil.getIncomingGuard(e)).toList());
 
         // Translate the UML activity node as an action.
         String actionName = getActionNameForActivityNode(node);
@@ -891,8 +891,8 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
             ActivityEdge outgoing = pair.right;
 
             // Get the relevant guards for the CIF event.
-            String entryGuard = (incoming == null) ? null : PokaYokeUmlProfileUtil.getOutgoingGuard(incoming);
-            String exitGuard = (outgoing == null) ? null : PokaYokeUmlProfileUtil.getIncomingGuard(outgoing);
+            String entryGuard = (incoming == null) ? null : SynthMLUmlProfileUtil.getOutgoingGuard(incoming);
+            String exitGuard = (outgoing == null) ? null : SynthMLUmlProfileUtil.getIncomingGuard(outgoing);
 
             // Translate the UML activity node for the current control flow pair, as an action.
             String actionName = String.format("%s__%d", getActionNameForActivityNode(node), count);
@@ -972,7 +972,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
             startEdge.getGuards().add(guard);
 
             // Add a guard expressing that the outgoing guard of the current incoming UML control flow must hold.
-            if (PokaYokeUmlProfileUtil.getOutgoingGuard(incoming) != null) {
+            if (SynthMLUmlProfileUtil.getOutgoingGuard(incoming) != null) {
                 startEdge.getGuards().add(getOutgoingGuard(incoming));
             }
 
@@ -1024,10 +1024,10 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
                 // to the execution semantics of activities. In practice, the UML activity node is likely a UML decision
                 // node and thus is atomic, deterministic, and has no effects. There are some validation checks just to
                 // be sure.
-                if (!ExprHelper.isNullOrTriviallyTrue(PokaYokeUmlProfileUtil.getIncomingGuard(outgoing))) {
+                if (!ExprHelper.isNullOrTriviallyTrue(SynthMLUmlProfileUtil.getIncomingGuard(outgoing))) {
                     Verify.verify(endEdge.equals(startEdge),
                             "Expected the activity node to have been translated as an atomic deterministic action.");
-                    Verify.verify(!PokaYokeUmlProfileUtil.isSetEffects(outgoing.getSource()),
+                    Verify.verify(!SynthMLUmlProfileUtil.isSetEffects(outgoing.getSource()),
                             "Expected the source nodes of guarded outgoing control flows to have no defined effects.");
 
                     endEdge.getGuards().add(getIncomingGuard(outgoing));
@@ -1527,7 +1527,7 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
     private Pair<List<AlgVariable>, AlgVariable> translatePreconditions() {
         // Translate the user-specified synthesis preconditions of the activity.
         List<Constraint> synthesisPreconditions = activity.getPreconditions().stream()
-                .filter(p -> PokaYokeUmlProfileUtil.isSynthesisPrecondition(p)).toList();
+                .filter(p -> SynthMLUmlProfileUtil.isSynthesisPrecondition(p)).toList();
         List<AlgVariable> preconditionVars = translateUserSpecifiedPrePostconditions(synthesisPreconditions);
 
         // Add the synthesized/interface activity's initial node configuration.

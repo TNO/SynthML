@@ -50,8 +50,8 @@ import org.obeonetwork.dsl.uml2.core.internal.services.DisplayLabelSwitch;
 import org.obeonetwork.dsl.uml2.core.internal.services.EditLabelSwitch;
 import org.obeonetwork.dsl.uml2.core.internal.services.LabelServices;
 
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.github.tno.synthml.uml.profile.util.UmlPrimitiveType;
 import com.google.common.base.Joiner;
 import com.google.common.base.Splitter;
@@ -65,11 +65,11 @@ import SynthML.FormalElement;
 /**
  * The services class used by VSM.
  * <p>
- * All setters in this class should {@link PokaYokeUmlProfileUtil#applyPokaYokeProfile(org.eclipse.uml2.uml.Element)
+ * All setters in this class should {@link SynthMLUmlProfileUtil#applyPokaYokeProfile(org.eclipse.uml2.uml.Element)
  * apply the Poka Yoka profile}.
  * </p>
  */
-public class PokaYokeProfileServices {
+public class SynthMLProfileServices {
     private static final String GUARD_EFFECTS_LAYER = "PY_GuardsEffects";
 
     /**
@@ -100,11 +100,11 @@ public class PokaYokeProfileServices {
         if (diagram.getActivatedLayers().stream().anyMatch(l -> GUARD_EFFECTS_LAYER.equals(l.getName()))) {
             return false;
         }
-        return PokaYokeUmlProfileUtil.isFormalElement(element);
+        return SynthMLUmlProfileUtil.isFormalElement(element);
     }
 
     public static boolean isFormalElement(RedefinableElement element) {
-        return PokaYokeUmlProfileUtil.isFormalElement(element);
+        return SynthMLUmlProfileUtil.isFormalElement(element);
     }
 
     /**
@@ -119,18 +119,18 @@ public class PokaYokeProfileServices {
         if (element instanceof ControlFlow) {
             throw new RuntimeException("Control flow must use incoming or outgoing guard getter.");
         }
-        return PokaYokeUmlProfileUtil.getGuard(element);
+        return SynthMLUmlProfileUtil.getGuard(element);
     }
 
     /**
-     * Returns the control flow {@link PokaYokeUmlProfileUtil#getIncomingGuard incoming guard}.
+     * Returns the control flow {@link SynthMLUmlProfileUtil#getIncomingGuard incoming guard}.
      *
      * @param controlFlow The control flow to interrogate.
      * @return The {@link FormalControlFlow#getOutgoingGuard() guard} property value if {@code controlFlow} is
      *     stereotyped, {@code null} otherwise.
      */
     public String getIncomingGuard(ControlFlow controlFlow) {
-        return PokaYokeUmlProfileUtil.getIncomingGuard(controlFlow);
+        return SynthMLUmlProfileUtil.getIncomingGuard(controlFlow);
     }
 
     /**
@@ -142,7 +142,7 @@ public class PokaYokeProfileServices {
      *     stereotyped, {@code null} otherwise.
      */
     public String getOutgoingGuard(ControlFlow controlFlow) {
-        return PokaYokeUmlProfileUtil.getOutgoingGuard(controlFlow);
+        return SynthMLUmlProfileUtil.getOutgoingGuard(controlFlow);
     }
 
     /**
@@ -162,10 +162,10 @@ public class PokaYokeProfileServices {
             throw new RuntimeException("Control flow must use incoming or outgoing guard setter.");
         }
 
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
 
         // Empty values are not allowed, so reset the value.
-        PokaYokeUmlProfileUtil.setGuard(element, Strings.emptyToNull(newValue));
+        SynthMLUmlProfileUtil.setGuard(element, Strings.emptyToNull(newValue));
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
         // is used in the odesign file. So we trigger a refresh here.
@@ -179,8 +179,8 @@ public class PokaYokeProfileServices {
      * @param newValue The new property value.
      */
     public void setIncomingGuard(ControlFlow controlFlow, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(controlFlow);
-        PokaYokeUmlProfileUtil.setIncomingGuard(controlFlow, Strings.emptyToNull(newValue));
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(controlFlow);
+        SynthMLUmlProfileUtil.setIncomingGuard(controlFlow, Strings.emptyToNull(newValue));
     }
 
     /**
@@ -243,7 +243,7 @@ public class PokaYokeProfileServices {
             String baseLabel = matcher.group(1);
             String generics = matcher.group(2) != null ? matcher.group(2) : "";
 
-            List<Type> dataTypes = PokaYokeTypeUtil.getSupportedTypes(activity);
+            List<Type> dataTypes = SynthMLTypeUtil.getSupportedTypes(activity);
 
             // Map the parameter names to corresponding types.
             Map<String, DataType> parameterNameToType = new LinkedHashMap<>();
@@ -319,7 +319,7 @@ public class PokaYokeProfileServices {
         // directly.
         DisplayLabelSwitch displaySwitch = new DisplayLabelSwitch();
 
-        String arguments = PokaYokeUmlProfileUtil.getArguments(callAction);
+        String arguments = SynthMLUmlProfileUtil.getArguments(callAction);
         arguments = arguments.replaceAll("\s", "").replace("\n", "");
 
         if (arguments.isEmpty()) {
@@ -341,8 +341,8 @@ public class PokaYokeProfileServices {
      * @param newValue The new property value.
      */
     public void setOutgoingGuard(ControlFlow controlFlow, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(controlFlow);
-        PokaYokeUmlProfileUtil.setOutgoingGuard(controlFlow, Strings.emptyToNull(newValue));
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(controlFlow);
+        SynthMLUmlProfileUtil.setOutgoingGuard(controlFlow, Strings.emptyToNull(newValue));
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
         // is used in the odesign file. So we trigger a refresh here.
@@ -354,7 +354,7 @@ public class PokaYokeProfileServices {
     }
 
     public boolean isSetGuard(RedefinableElement element) {
-        return PokaYokeUmlProfileUtil.isSetGuard(element);
+        return SynthMLUmlProfileUtil.isSetGuard(element);
     }
 
     /**
@@ -366,7 +366,7 @@ public class PokaYokeProfileServices {
      *     {@code null} otherwise.
      */
     public String getEffects(RedefinableElement element) {
-        return Joiner.on(EFFECTS_SEPARATOR).join(PokaYokeUmlProfileUtil.getEffects(element));
+        return Joiner.on(EFFECTS_SEPARATOR).join(SynthMLUmlProfileUtil.getEffects(element));
     }
 
     /**
@@ -382,12 +382,12 @@ public class PokaYokeProfileServices {
      * @param newValue The new property value.
      */
     public void setEffects(RedefinableElement element, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
         if (Strings.isNullOrEmpty(newValue)) {
             // Empty values are not allowed, so reset the value.
-            PokaYokeUmlProfileUtil.setEffects(element, null);
+            SynthMLUmlProfileUtil.setEffects(element, null);
         } else {
-            PokaYokeUmlProfileUtil.setEffects(element, Splitter.on(EFFECTS_SEPARATOR).splitToList(newValue));
+            SynthMLUmlProfileUtil.setEffects(element, Splitter.on(EFFECTS_SEPARATOR).splitToList(newValue));
         }
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
@@ -400,7 +400,7 @@ public class PokaYokeProfileServices {
     }
 
     public boolean isSetEffects(RedefinableElement element) {
-        return PokaYokeUmlProfileUtil.isSetEffects(element);
+        return SynthMLUmlProfileUtil.isSetEffects(element);
     }
 
     /**
@@ -412,7 +412,7 @@ public class PokaYokeProfileServices {
      *     stereotyped, an empty string otherwise.
      */
     public String getArguments(CallBehaviorAction element) {
-        return PokaYokeUmlProfileUtil.getArguments(element);
+        return SynthMLUmlProfileUtil.getArguments(element);
     }
 
     /**
@@ -427,12 +427,12 @@ public class PokaYokeProfileServices {
      * @param newValue The new property value.
      */
     public void setArguments(CallBehaviorAction element, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
         if (Strings.isNullOrEmpty(newValue)) {
             // Empty values are not allowed, so reset the value.
-            PokaYokeUmlProfileUtil.setArguments(element, null);
+            SynthMLUmlProfileUtil.setArguments(element, null);
         } else {
-            PokaYokeUmlProfileUtil.setArguments(element, newValue);
+            SynthMLUmlProfileUtil.setArguments(element, newValue);
         }
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
@@ -453,7 +453,7 @@ public class PokaYokeProfileServices {
      *     {@code false} otherwise.
      */
     public boolean isAtomic(RedefinableElement element) {
-        return PokaYokeUmlProfileUtil.isAtomic(element);
+        return SynthMLUmlProfileUtil.isAtomic(element);
     }
 
     /**
@@ -469,8 +469,8 @@ public class PokaYokeProfileServices {
      * @param newValue The new property value.
      */
     public void setAtomic(RedefinableElement element, Boolean newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(element);
-        PokaYokeUmlProfileUtil.setAtomic(element, newValue);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.setAtomic(element, newValue);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
         // is used in the odesign file. So we trigger the refresh here.
@@ -487,14 +487,14 @@ public class PokaYokeProfileServices {
      *
      * @param property The property (i.e. context) for which the supported types are queried.
      * @return All Poka Yoke supported types for {@code property}.
-     * @see PokaYokeTypeUtil#getSupportedTypes(org.eclipse.uml2.uml.Element)
+     * @see SynthMLTypeUtil#getSupportedTypes(org.eclipse.uml2.uml.Element)
      */
     public List<Type> getSupportedPropertyTypes(Property property) {
-        return PokaYokeTypeUtil.getSupportedTypes(property);
+        return SynthMLTypeUtil.getSupportedTypes(property);
     }
 
     public void setPropertyType(Property property, Type newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(property);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(property);
         property.setType(newValue);
         setPropertyBounds(property);
     }
@@ -531,7 +531,7 @@ public class PokaYokeProfileServices {
      * Overrides the {@link LabelServices#editUmlLabel(Element, String) editUmlLabel} method in UML Designer. This
      * implementation allows arguments to be changed for {@link CallBehaviorAction} to parameterized activities. It also
      * changes the name of an {@link ActivityEdge activity edge} without altering its guard. The override occurs
-     * implicitly because {@link PokaYokeProfileServices} is added to the viewpoint. This method is called through
+     * implicitly because {@link SynthMLProfileServices} is added to the viewpoint. This method is called through
      * Activity Diagram defined in the uml2core.odesign file in the UML Designer project.
      *
      * @param context The UML element to be edited.
@@ -569,7 +569,7 @@ public class PokaYokeProfileServices {
      * {@link ReusedDescriptionServices#computeUmlDirectEditLabel(Element) computeUmlDirectEditLabel} method in UML
      * Designer. It adds the arguments to the label of {@link CallBehaviorAction}, and it returns the name of an
      * {@link ActivityEdge} without adding the stereotype name within angle brackets before it. The override occurs
-     * implicitly because {@link PokaYokeProfileServices} is added to the viewpoint. This method is called through
+     * implicitly because {@link SynthMLProfileServices} is added to the viewpoint. This method is called through
      * Activity Diagram defined in the uml2core.odesign file in the UML Designer project.
      *
      * @param element The {@link Element} for which to retrieve a label.
@@ -596,8 +596,8 @@ public class PokaYokeProfileServices {
      * @param newValue The new default value of the property.
      */
     public void setPropertyDefaultValue(Property property, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(property);
-        PokaYokeUmlProfileUtil.setDefaultValue(property, newValue);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(property);
+        SynthMLUmlProfileUtil.setDefaultValue(property, newValue);
         setPropertyBounds(property);
     }
 
@@ -625,7 +625,7 @@ public class PokaYokeProfileServices {
     }
 
     public void setSuperType(PrimitiveType type, PrimitiveType superType) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(type);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(type);
         if (superType == null) {
             type.getGeneralizations().clear();
         } else if (type.getGeneralization(superType) == null) {
@@ -635,15 +635,15 @@ public class PokaYokeProfileServices {
     }
 
     public String getMinValue(PrimitiveType type) {
-        Integer minValue = PokaYokeTypeUtil.getMinValue(type);
+        Integer minValue = SynthMLTypeUtil.getMinValue(type);
         return minValue == null ? null : minValue.toString();
     }
 
     public void setMinValue(PrimitiveType type, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(type);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(type);
         try {
             Integer intValue = Strings.isNullOrEmpty(newValue) ? null : Integer.parseInt(newValue);
-            PokaYokeTypeUtil.setMinValue(type, intValue);
+            SynthMLTypeUtil.setMinValue(type, intValue);
         } catch (NumberFormatException e) {
             Activator.getDefault().getLog().log(new Status(IStatus.ERROR, getClass(),
                     "Failed to parse integer value: " + e.getLocalizedMessage(), e));
@@ -651,15 +651,15 @@ public class PokaYokeProfileServices {
     }
 
     public String getMaxValue(PrimitiveType type) {
-        Integer maxValue = PokaYokeTypeUtil.getMaxValue(type);
+        Integer maxValue = SynthMLTypeUtil.getMaxValue(type);
         return maxValue == null ? null : maxValue.toString();
     }
 
     public void setMaxValue(PrimitiveType type, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(type);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(type);
         try {
             Integer intValue = Strings.isNullOrEmpty(newValue) ? null : Integer.parseInt(newValue);
-            PokaYokeTypeUtil.setMaxValue(type, intValue);
+            SynthMLTypeUtil.setMaxValue(type, intValue);
         } catch (NumberFormatException e) {
             Activator.getDefault().getLog().log(new Status(IStatus.ERROR, getClass(),
                     "Failed to parse integer value: " + e.getLocalizedMessage(), e));
@@ -667,7 +667,7 @@ public class PokaYokeProfileServices {
     }
 
     public void setName(NamedElement element, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(element);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(element);
         element.setName(newValue);
     }
 
@@ -688,15 +688,15 @@ public class PokaYokeProfileServices {
     }
 
     public Stereotype getConstraintFirstStereotype(Constraint constraint) {
-        return PokaYokeUmlProfileUtil.getConstraintFirstStereotype(constraint);
+        return SynthMLUmlProfileUtil.getConstraintFirstStereotype(constraint);
     }
 
     public List<Stereotype> getSupportedConstraintStereotypes(Constraint constraint) {
-        return PokaYokeUmlProfileUtil.getSupportedConstraintStereotypes(constraint);
+        return SynthMLUmlProfileUtil.getSupportedConstraintStereotypes(constraint);
     }
 
     public void setConstraintStereotype(Constraint constraint, Stereotype stereotype) {
-        PokaYokeUmlProfileUtil.setConstraintStereotype(constraint, stereotype);
+        SynthMLUmlProfileUtil.setConstraintStereotype(constraint, stereotype);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
         // is used in the odesign file. So we trigger a refresh here.
@@ -704,29 +704,29 @@ public class PokaYokeProfileServices {
     }
 
     public String getConstraintExpression(Constraint constraint) {
-        return PokaYokeUmlProfileUtil.getConstraintExpression(constraint);
+        return SynthMLUmlProfileUtil.getConstraintExpression(constraint);
     }
 
     public void setConstraintExpression(Constraint constraint, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(constraint);
-        PokaYokeUmlProfileUtil.setConstraintExpression(constraint, Strings.emptyToNull(newValue));
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(constraint);
+        SynthMLUmlProfileUtil.setConstraintExpression(constraint, Strings.emptyToNull(newValue));
     }
 
     public String getStereotypeName(Stereotype st) {
-        return PokaYokeUmlProfileUtil.getStereotypeName(st);
+        return SynthMLUmlProfileUtil.getStereotypeName(st);
     }
 
     public String getIntervalConstraintMax(IntervalConstraint constraint) {
-        return PokaYokeUmlProfileUtil.getIntervalConstraintMax(constraint);
+        return SynthMLUmlProfileUtil.getIntervalConstraintMax(constraint);
     }
 
     public String getIntervalConstraintMin(IntervalConstraint constraint) {
-        return PokaYokeUmlProfileUtil.getIntervalConstraintMin(constraint);
+        return SynthMLUmlProfileUtil.getIntervalConstraintMin(constraint);
     }
 
     public void setIntervalConstraintMax(IntervalConstraint constraint, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(constraint);
-        PokaYokeUmlProfileUtil.setIntervalConstraintMax(constraint, newValue);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(constraint);
+        SynthMLUmlProfileUtil.setIntervalConstraintMax(constraint, newValue);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
         // is used in the odesign file. So we trigger a refresh here.
@@ -734,8 +734,8 @@ public class PokaYokeProfileServices {
     }
 
     public void setIntervalConstraintMin(IntervalConstraint constraint, String newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(constraint);
-        PokaYokeUmlProfileUtil.setIntervalConstraintMin(constraint, newValue);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(constraint);
+        SynthMLUmlProfileUtil.setIntervalConstraintMin(constraint, newValue);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
         // is used in the odesign file. So we trigger a refresh here.
@@ -751,7 +751,7 @@ public class PokaYokeProfileServices {
      *     {@code false} otherwise.
      */
     public boolean isInterface(Activity activity) {
-        return PokaYokeUmlProfileUtil.isInterface(activity);
+        return SynthMLUmlProfileUtil.isInterface(activity);
     }
 
     /**
@@ -765,8 +765,8 @@ public class PokaYokeProfileServices {
      * @param newValue The new property value.
      */
     public void setInterface(Activity activity, Boolean newValue) {
-        PokaYokeUmlProfileUtil.applyPokaYokeProfile(activity);
-        PokaYokeUmlProfileUtil.setInterface(activity, newValue);
+        SynthMLUmlProfileUtil.applyPokaYokeProfile(activity);
+        SynthMLUmlProfileUtil.setInterface(activity, newValue);
 
         // Unapplying the stereotype does not refresh the viewer, not even when 'associated elements expression'
         // is used in the odesign file. So we trigger the refresh here.

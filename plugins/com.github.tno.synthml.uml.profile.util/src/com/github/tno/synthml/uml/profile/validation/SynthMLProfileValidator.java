@@ -84,8 +84,8 @@ import com.github.tno.synthml.uml.profile.cif.CifScopedContext;
 import com.github.tno.synthml.uml.profile.cif.CifTypeChecker;
 import com.github.tno.synthml.uml.profile.cif.NamedTemplateParameter;
 import com.github.tno.synthml.uml.profile.cif.TypeException;
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Strings;
 import com.google.common.collect.Sets;
 
@@ -93,7 +93,7 @@ import SynthML.FormalCallBehaviorAction;
 import SynthML.FormalElement;
 import SynthML.SynthMLPackage;
 
-public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
+public class SynthMLProfileValidator extends ContextAwareDeclarativeValidator {
     private static final Pattern IDENTIFIER_PATTERN = Pattern.compile("^[a-zA-Z_][0-9a-zA-Z_]*$");
 
     private enum NamingConvention {
@@ -176,7 +176,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
     @Check
     private void checkNoInstantiationCycles(DataType dataType) {
         // Only composite data types can be part of an instantiation cycle.
-        if (PokaYokeTypeUtil.isCompositeDataType(dataType)) {
+        if (SynthMLTypeUtil.isCompositeDataType(dataType)) {
             List<String> shortestCycle = new LinkedList<>();
             shortestCycle = findShortestInstantiationCycle(dataType, new Stack<>(), shortestCycle);
             if (!shortestCycle.isEmpty()) {
@@ -192,7 +192,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         hierarchy.push(dataType);
         for (Property property: dataType.getOwnedAttributes()) {
             Type propertyType = property.getType();
-            if (PokaYokeTypeUtil.isCompositeDataType(propertyType)) {
+            if (SynthMLTypeUtil.isCompositeDataType(propertyType)) {
                 if (hierarchy.contains(propertyType)) {
                     // Get only the elements forming a cycle.
                     List<String> cycle = hierarchy.stream().dropWhile(type -> !type.equals(propertyType))
@@ -304,7 +304,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             if (!(clazz.getClassifierBehavior() instanceof Activity activity)) {
                 error("Classifier behavior must be an activity.",
                         UMLPackage.Literals.BEHAVIORED_CLASSIFIER__CLASSIFIER_BEHAVIOR);
-            } else if (PokaYokeUmlProfileUtil.isParameterizedActivity(activity)) {
+            } else if (SynthMLUmlProfileUtil.isParameterizedActivity(activity)) {
                 error("The classifier behavior activity must not have parameters.",
                         UMLPackage.Literals.BEHAVIORED_CLASSIFIER__CLASSIFIER_BEHAVIOR);
             }
@@ -327,7 +327,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
 
         // Classes must have at most one interface activity.
         long numberOfInterfaceActivities = clazz.getOwnedBehaviors().stream()
-                .filter(b -> b instanceof Activity activity && PokaYokeUmlProfileUtil.isInterface(activity)).count();
+                .filter(b -> b instanceof Activity activity && SynthMLUmlProfileUtil.isInterface(activity)).count();
         if (numberOfInterfaceActivities > 1) {
             error("Class can contain at most one interface activity.",
                     UMLPackage.Literals.BEHAVIORED_CLASSIFIER__OWNED_BEHAVIOR);
@@ -349,7 +349,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         }
 
         // Skip the remaining checks for enumerations and primitive types, which are also data types.
-        if (!PokaYokeTypeUtil.isCompositeDataType(dataType)) {
+        if (!SynthMLTypeUtil.isCompositeDataType(dataType)) {
             return;
         }
 
@@ -406,7 +406,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         if (propType == null) {
             error("Property type not set", UMLPackage.Literals.TYPED_ELEMENT__TYPE);
             return;
-        } else if (!PokaYokeTypeUtil.isSupportedType(propType)) {
+        } else if (!SynthMLTypeUtil.isSupportedType(propType)) {
             error("Unsupported property type: " + propType.getName(), UMLPackage.Literals.TYPED_ELEMENT__TYPE);
             return;
         }
@@ -418,11 +418,11 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             }
             new PropertyDefaultValueTypeChecker(getScopedContext(property)).checkAssignment(propType, propDefaultExpr);
 
-            if (PokaYokeTypeUtil.isIntegerType(propType)) {
+            if (SynthMLTypeUtil.isIntegerType(propType)) {
                 // Default value is set and valid, thus can be parsed into an integer
                 int propDefaultValue = Integer.parseInt(property.getDefault());
-                Integer propMinValue = PokaYokeTypeUtil.getMinValue(propType);
-                Integer propMaxValue = PokaYokeTypeUtil.getMaxValue(propType);
+                Integer propMinValue = SynthMLTypeUtil.getMinValue(propType);
+                Integer propMaxValue = SynthMLTypeUtil.getMaxValue(propType);
                 // Only check if type range is valid, also see #checkValidPrimitiveType(PrimitiveType)
                 if (propMinValue != null && propMaxValue != null && propMaxValue >= propMinValue
                         && (propDefaultValue < propMinValue || propDefaultValue > propMaxValue))
@@ -473,17 +473,17 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             error("Primitive type is not declared on the outer-most level.", null);
         }
 
-        if (!PokaYokeTypeUtil.isIntegerType(primitiveType)) {
-            error(PokaYokeTypeUtil.getLabel(primitiveType) + " should inherit from primitive Integer type.", null);
+        if (!SynthMLTypeUtil.isIntegerType(primitiveType)) {
+            error(SynthMLTypeUtil.getLabel(primitiveType) + " should inherit from primitive Integer type.", null);
             return;
         }
 
-        Constraint minConstraint = PokaYokeTypeUtil.getMinConstraint(primitiveType, false);
+        Constraint minConstraint = SynthMLTypeUtil.getMinConstraint(primitiveType, false);
         if (minConstraint == null) {
             error("Minimum value constraint not set.", UMLPackage.Literals.NAMESPACE__OWNED_RULE);
             return;
         }
-        Constraint maxConstraint = PokaYokeTypeUtil.getMaxConstraint(primitiveType, false);
+        Constraint maxConstraint = SynthMLTypeUtil.getMaxConstraint(primitiveType, false);
         if (maxConstraint == null) {
             error("Maximum value constraint not set.", UMLPackage.Literals.NAMESPACE__OWNED_RULE);
             return;
@@ -539,7 +539,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         }
 
         // Additional checks for interface activities.
-        if (PokaYokeUmlProfileUtil.isInterface(activity)) {
+        if (SynthMLUmlProfileUtil.isInterface(activity)) {
             checkValidInterfaceActivity(activity);
         }
 
@@ -614,7 +614,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         }
 
         // Check that an activity does not contain parameters.
-        if (PokaYokeUmlProfileUtil.isParameterizedActivity(activity)) {
+        if (SynthMLUmlProfileUtil.isParameterizedActivity(activity)) {
             error("Interface activity cannot be parameterized.", null);
         }
     }
@@ -648,8 +648,8 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         }
 
         if (!templateParameters.stream().map(CifScopedContext::getClassifierTemplateParameterType)
-                .allMatch(parameter -> parameter instanceof DataType && (PokaYokeTypeUtil.isPrimitiveType(parameter)
-                        || PokaYokeTypeUtil.isEnumerationType(parameter))))
+                .allMatch(parameter -> parameter instanceof DataType && (SynthMLTypeUtil.isPrimitiveType(parameter)
+                        || SynthMLTypeUtil.isEnumerationType(parameter))))
         {
             error("Activity parameters must be of primitive or enumeration type.", null);
         }
@@ -693,7 +693,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             return;
         }
 
-        if (node instanceof Action action && PokaYokeUmlProfileUtil.isFormalElement(action)) {
+        if (node instanceof Action action && SynthMLUmlProfileUtil.isFormalElement(action)) {
             checkNamingConventions(node, NamingConvention.MANDATORY);
         } else {
             checkNamingConventions(node, NamingConvention.OPTIONAL);
@@ -708,7 +708,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                 // Concrete non-interface activities can only contain call behaviors to (other) concrete activities.
                 // Note that interface activities can contain call behaviors to abstract or concrete activities.
                 if (node.eContainer() instanceof Activity containerActivity
-                        && !PokaYokeUmlProfileUtil.isInterface(containerActivity) && activityElement.isAbstract())
+                        && !SynthMLUmlProfileUtil.isInterface(containerActivity) && activityElement.isAbstract())
                 {
                     error("Call behavior actions within concrete non-interface activities cannot call an abstract activity.",
                             node, UMLPackage.Literals.CALL_BEHAVIOR_ACTION__BEHAVIOR);
@@ -716,7 +716,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             }
 
             if (cbAction.getBehavior() instanceof Activity activityElement
-                    && PokaYokeUmlProfileUtil.isInterface(activityElement))
+                    && SynthMLUmlProfileUtil.isInterface(activityElement))
             {
                 error("Interface activities cannot be called.", node,
                         UMLPackage.Literals.CALL_BEHAVIOR_ACTION__BEHAVIOR);
@@ -733,7 +733,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             if (node.getOutgoings().size() != 1) {
                 // Call behavior actions are allowed to have no outgoing edges in interface activities.
                 Activity activity = (Activity)node.eContainer();
-                if (node instanceof CallBehaviorAction && PokaYokeUmlProfileUtil.isInterface(activity)) {
+                if (node instanceof CallBehaviorAction && SynthMLUmlProfileUtil.isInterface(activity)) {
                     int outgoingCount = node.getOutgoings().size();
                     if (outgoingCount > 1) {
                         error(String.format(
@@ -768,7 +768,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
                 // We temporarily allow this, to support inlined lower-level activities, since we don't fold them back
                 // yet.
                 Activity activity = (Activity)node.eContainer();
-                if (node instanceof MergeNode && PokaYokeUmlProfileUtil.isInterface(activity)) {
+                if (node instanceof MergeNode && SynthMLUmlProfileUtil.isInterface(activity)) {
                     int outgoingCount = node.getOutgoings().size();
                     if (outgoingCount > 1) {
                         error(String.format(
@@ -806,7 +806,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
 
     /**
      * Validates that the behavior that is called by {@code action} does not have guards and effects whenever
-     * {@code action} itself has {@link PokaYokeUmlProfileUtil#isFormalElement(org.eclipse.uml2.uml.RedefinableElement)
+     * {@code action} itself has {@link SynthMLUmlProfileUtil#isFormalElement(org.eclipse.uml2.uml.RedefinableElement)
      * guards and effects}.
      *
      * @param action The action to validate.
@@ -818,7 +818,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         }
         Behavior behavior = action.getBehavior();
         if (behavior instanceof Activity subActivity) {
-            if (!PokaYokeUmlProfileUtil.isGuardEffectsAction(action)) {
+            if (!SynthMLUmlProfileUtil.isGuardEffectsAction(action)) {
                 // No shadowing
                 return;
             }
@@ -829,7 +829,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         } else if (behavior instanceof OpaqueBehavior) {
             // Shadowing is not allowed in case of call opaque behavior actions, as such behaviors directly have guards
             // and effects.
-            if (PokaYokeUmlProfileUtil.isGuardEffectsAction(action)) {
+            if (SynthMLUmlProfileUtil.isGuardEffectsAction(action)) {
                 error("Cannot override the guards and effects of an opaque behavior in a call opaque behavior action.",
                         UMLPackage.Literals.CALL_BEHAVIOR_ACTION__BEHAVIOR);
             }
@@ -842,10 +842,10 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
 
     private static boolean isGuardEffectsActivity(Activity activity, Set<Activity> history) {
         boolean containsGuardEffectsActions = from(activity.getOwnedNodes()).objectsOfKind(Action.class)
-                .exists(a -> PokaYokeUmlProfileUtil.isSetGuard(a) || PokaYokeUmlProfileUtil.isSetEffects(a));
+                .exists(a -> SynthMLUmlProfileUtil.isSetGuard(a) || SynthMLUmlProfileUtil.isSetEffects(a));
         boolean containsGuardedControlFlows = from(activity.getOwnedElements()).objectsOfKind(ControlFlow.class)
-                .exists(cf -> !Strings.isNullOrEmpty(PokaYokeUmlProfileUtil.getOutgoingGuard(cf))
-                        || !Strings.isNullOrEmpty(PokaYokeUmlProfileUtil.getIncomingGuard(cf)));
+                .exists(cf -> !Strings.isNullOrEmpty(SynthMLUmlProfileUtil.getOutgoingGuard(cf))
+                        || !Strings.isNullOrEmpty(SynthMLUmlProfileUtil.getIncomingGuard(cf)));
         if (containsGuardEffectsActions || containsGuardedControlFlows) {
             return true;
         } else if (!history.add(activity)) {
@@ -904,7 +904,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
      */
     @Check
     private void checkValidEffects(RedefinableElement element) {
-        List<String> effects = PokaYokeUmlProfileUtil.getEffects(element);
+        List<String> effects = SynthMLUmlProfileUtil.getEffects(element);
         for (int i = 0; i < effects.size(); i++) {
             try {
                 checkValidUpdates(CifParserHelper.parseUpdates(effects.get(i), element), element);
@@ -1105,14 +1105,14 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
         }
 
         if (CifContext.isActivityPreconditionConstraint(constraint)
-                && !(stereotypes.get(0).getName().equals(PokaYokeUmlProfileUtil.ST_SYNTHESIS_PRECONDITION)
-                        || stereotypes.get(0).getName().equals(PokaYokeUmlProfileUtil.ST_USAGE_PRECONDITION)))
+                && !(stereotypes.get(0).getName().equals(SynthMLUmlProfileUtil.ST_SYNTHESIS_PRECONDITION)
+                        || stereotypes.get(0).getName().equals(SynthMLUmlProfileUtil.ST_USAGE_PRECONDITION)))
         {
             error(String.format("Constraint '%s' must have a precondition stereotype applied.", constraint.getName()),
                     UMLPackage.Literals.CONSTRAINT__SPECIFICATION);
             return;
         } else if (CifContext.isActivityPostconditionConstraint(constraint)
-                && !(stereotypes.get(0).getName().equals(PokaYokeUmlProfileUtil.ST_POSTCONDITION)))
+                && !(stereotypes.get(0).getName().equals(SynthMLUmlProfileUtil.ST_POSTCONDITION)))
         {
             error(String.format("Constraint '%s' must have a postcondition stereotype applied.", constraint.getName()),
                     UMLPackage.Literals.CONSTRAINT__SPECIFICATION);
@@ -1149,7 +1149,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
             return;
         }
 
-        if (!stereotypes.get(0).getName().equals(PokaYokeUmlProfileUtil.ST_CLASS_REQUIREMENT)) {
+        if (!stereotypes.get(0).getName().equals(SynthMLUmlProfileUtil.ST_CLASS_REQUIREMENT)) {
             error(String.format("Constraint '%s' must have a requirement stereotype applied.", constraint.getName()),
                     UMLPackage.Literals.CONSTRAINT__SPECIFICATION);
             return;
@@ -1284,7 +1284,7 @@ public class PokaYokeProfileValidator extends ContextAwareDeclarativeValidator {
     }
 
     private boolean isPokaYokeUmlProfileApplied(Element element) {
-        return PokaYokeUmlProfileUtil.getAppliedProfile(element, PokaYokeUmlProfileUtil.POKA_YOKE_PROFILE).isPresent();
+        return SynthMLUmlProfileUtil.getAppliedProfile(element, SynthMLUmlProfileUtil.POKA_YOKE_PROFILE).isPresent();
     }
 
     /**

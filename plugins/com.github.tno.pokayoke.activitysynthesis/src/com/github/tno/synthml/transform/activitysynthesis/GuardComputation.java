@@ -65,7 +65,7 @@ import com.github.tno.synthml.transform.common.ExprHelper;
 import com.github.tno.synthml.transform.track.SynthesisChainTracking;
 import com.github.tno.synthml.transform.track.UmlToCifTranslationPurpose;
 import com.github.tno.synthml.transform.uml2cif.UmlToCifTranslator;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Verify;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.Sets;
@@ -176,7 +176,7 @@ public class GuardComputation {
                 // we throw an exception. Otherwise, if the merge node has the outgoing edge, compute the guards based
                 // on the pairs of edges.
                 if (node.getOutgoings().isEmpty()) {
-                    if (PokaYokeUmlProfileUtil.isInterface((Activity)node.eContainer())) {
+                    if (SynthMLUmlProfileUtil.isInterface((Activity)node.eContainer())) {
                         addGuardToTerminalNode(node, controlledStates, cifBddSpec, internalVars);
                     } else {
                         throw new RuntimeException(
@@ -450,9 +450,9 @@ public class GuardComputation {
      * @param guard The guard to add.
      */
     private void addIncomingGuard(ActivityEdge edge, String guard) {
-        List<String> guards = Arrays.asList(PokaYokeUmlProfileUtil.getIncomingGuard(edge), guard).stream()
+        List<String> guards = Arrays.asList(SynthMLUmlProfileUtil.getIncomingGuard(edge), guard).stream()
                 .filter(g -> !ExprHelper.isNullOrTriviallyTrue(g)).toList();
-        PokaYokeUmlProfileUtil.setIncomingGuard(edge, ExprHelper.conjoinExprs(guards));
+        SynthMLUmlProfileUtil.setIncomingGuard(edge, ExprHelper.conjoinExprs(guards));
     }
 
     /**
@@ -463,9 +463,9 @@ public class GuardComputation {
      * @param guard The guard to add.
      */
     private void addOutgoingGuard(ActivityEdge edge, String guard) {
-        List<String> guards = Arrays.asList(PokaYokeUmlProfileUtil.getOutgoingGuard(edge), guard).stream()
+        List<String> guards = Arrays.asList(SynthMLUmlProfileUtil.getOutgoingGuard(edge), guard).stream()
                 .filter(g -> !ExprHelper.isNullOrTriviallyTrue(g)).toList();
-        PokaYokeUmlProfileUtil.setOutgoingGuard(edge, ExprHelper.conjoinExprs(guards));
+        SynthMLUmlProfileUtil.setOutgoingGuard(edge, ExprHelper.conjoinExprs(guards));
     }
 
     private void addGuardToTerminalNode(ActivityNode node, BDD controlledStates, CifBddSpec cifBddSpec,

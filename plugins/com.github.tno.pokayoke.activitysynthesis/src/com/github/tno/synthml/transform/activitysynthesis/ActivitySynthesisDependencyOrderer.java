@@ -25,7 +25,7 @@ import org.eclipse.uml2.uml.Interval;
 import org.eclipse.uml2.uml.IntervalConstraint;
 
 import com.github.tno.synthml.uml.profile.cif.CifContext;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 
 /**
  * A dependency orderer for abstract and interface activities, which determines the order in which activities should be
@@ -60,7 +60,7 @@ public class ActivitySynthesisDependencyOrderer {
         List<Activity> result = orderer.computeOrder();
 
         if (result != null) {
-            result = result.stream().filter(a -> a.isAbstract() || PokaYokeUmlProfileUtil.isInterface(a)).toList();
+            result = result.stream().filter(a -> a.isAbstract() || SynthMLUmlProfileUtil.isInterface(a)).toList();
         }
 
         return result;

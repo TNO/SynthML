@@ -24,7 +24,7 @@ import org.eclipse.uml2.uml.MergeNode;
 import org.eclipse.uml2.uml.UMLFactory;
 
 import com.github.tno.synthml.transform.track.SynthesisChainTracking;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.google.common.base.Preconditions;
 
 /**
@@ -94,9 +94,9 @@ public class EquivalentActionsIntoMergePattern {
 
             for (ActivityEdge controlFlow: node.getIncomings()) {
                 if (controlFlow.getSource() instanceof Action action
-                        && !PokaYokeUmlProfileUtil.isGuardedControlFlow((ControlFlow)controlFlow)
+                        && !SynthMLUmlProfileUtil.isGuardedControlFlow((ControlFlow)controlFlow)
                         && (incomingActions.isEmpty()
-                                || PokaYokeUmlProfileUtil.areEquivalent(action, incomingActions.get(0))))
+                                || SynthMLUmlProfileUtil.areEquivalent(action, incomingActions.get(0))))
                 {
                     incomingActions.add(action);
                 } else {

@@ -39,7 +39,7 @@ import com.github.tno.synthml.transform.common.IDHelper;
 import com.github.tno.synthml.transform.common.NameHelper;
 import com.github.tno.synthml.transform.common.StructureInfoHelper;
 import com.github.tno.synthml.transform.common.ValidationHelper;
-import com.github.tno.synthml.uml.profile.util.PokaYokeUmlProfileUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLUmlProfileUtil;
 import com.github.tno.synthml.uml.profile.util.UMLActivityUtils;
 
 /** Flattens nested UML activities. */
@@ -173,15 +173,15 @@ public class FlattenUMLActivity {
                     // If the activity has any usage preconditions, conjunct them with the incoming guard of the
                     // outgoing edge.
                     Set<String> activityPreconditions = childBehaviorCopy.getPreconditions().stream()
-                            .filter(p -> PokaYokeUmlProfileUtil.isUsagePrecondition(p))
-                            .map(up -> PokaYokeUmlProfileUtil.getConstraintBodyExpression(up))
+                            .filter(p -> SynthMLUmlProfileUtil.isUsagePrecondition(p))
+                            .map(up -> SynthMLUmlProfileUtil.getConstraintBodyExpression(up))
                             .collect(Collectors.toCollection(LinkedHashSet::new));
                     activityPreconditions
-                            .add(PokaYokeUmlProfileUtil.getIncomingGuard(initialNodeSub.getOutgoings().get(0)));
+                            .add(SynthMLUmlProfileUtil.getIncomingGuard(initialNodeSub.getOutgoings().get(0)));
                     Set<String> filteredPreconditions = activityPreconditions.stream()
                             .filter(p -> !ExprHelper.isNullOrTriviallyTrue(p))
                             .collect(Collectors.toCollection(LinkedHashSet::new));
-                    PokaYokeUmlProfileUtil.setIncomingGuard(initialNodeSub.getOutgoings().get(0),
+                    SynthMLUmlProfileUtil.setIncomingGuard(initialNodeSub.getOutgoings().get(0),
                             ExprHelper.conjoinExprs(filteredPreconditions));
 
                     // Destroy the initial node.
