@@ -5,9 +5,9 @@
     This configuration file was written by the eclipse-cs plugin configuration editor
 -->
 <!--
-    Checkstyle-Configuration: PokaYoke
+    Checkstyle-Configuration: SynthML
     Description: 
-PokaYoke Checkstyle
+SynthML Checkstyle
 -->
 <module name="Checker">
   <property name="severity" value="warning"/>
