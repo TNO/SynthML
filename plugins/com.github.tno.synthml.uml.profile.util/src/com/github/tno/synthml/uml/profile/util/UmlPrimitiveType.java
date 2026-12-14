@@ -17,7 +17,7 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.uml2.uml.PrimitiveType;
 import org.eclipse.uml2.uml.resource.UMLResource;
 
-import com.github.tno.pokayoke.transform.common.FileHelper;
+import com.github.tno.synthml.transform.common.FileHelper;
 
 public enum UmlPrimitiveType {
     BOOLEAN("Boolean"), INTEGER("Integer"), STRING("String"), REAL("Real"), UNLIMITED_NATURAL("UnlimitedNatural");

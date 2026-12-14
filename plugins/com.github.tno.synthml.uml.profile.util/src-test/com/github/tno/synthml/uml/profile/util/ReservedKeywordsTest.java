@@ -17,7 +17,7 @@ import org.eclipse.escet.cif.parser.CifScanner;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import com.github.tno.pokayoke.transform.common.NameHelper;
+import com.github.tno.synthml.transform.common.NameHelper;
 
 class ReservedKeywordsTest {
     @Test

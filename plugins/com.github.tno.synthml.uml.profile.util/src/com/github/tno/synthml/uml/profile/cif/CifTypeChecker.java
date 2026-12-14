@@ -26,7 +26,7 @@ import org.eclipse.uml2.uml.PrimitiveType;
 import org.eclipse.uml2.uml.Property;
 import org.eclipse.uml2.uml.Type;
 
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
 import com.github.tno.synthml.uml.profile.util.UmlPrimitiveType;
 
 /**
@@ -180,7 +180,7 @@ public class CifTypeChecker extends ACifObjectWalker<Type> {
     @Override
     protected Type visit(BinaryOperator operator, TextPosition operatorPos, Type left, Type right, CifContext ctx) {
         final String errorMsg = String.format("the operator '%s' is undefined for the argument type(s) %s, %s",
-                operator.cifValue(), PokaYokeTypeUtil.getLabel(left), PokaYokeTypeUtil.getLabel(right));
+                operator.cifValue(), SynthMLTypeUtil.getLabel(left), SynthMLTypeUtil.getLabel(right));
         final Type compareType = combineTypes(left, right);
         if (compareType == null) {
             throw new TypeException(errorMsg, operatorPos);
@@ -215,13 +215,13 @@ public class CifTypeChecker extends ACifObjectWalker<Type> {
             case NOT:
                 if (!child.conformsTo(booleanType)) {
                     throw new TypeException(String.format("Expected Boolean but got %s near operator '%s'",
-                            PokaYokeTypeUtil.getLabel(child), operator.cifValue()), operatorPos);
+                            SynthMLTypeUtil.getLabel(child), operator.cifValue()), operatorPos);
                 }
                 break;
             case MINUS:
                 if (!child.conformsTo(integerType)) {
                     throw new TypeException(String.format("Expected Integer but got %s near operator '%s'",
-                            PokaYokeTypeUtil.getLabel(child), operator.cifValue()), operatorPos);
+                            SynthMLTypeUtil.getLabel(child), operator.cifValue()), operatorPos);
                 }
                 break;
         }
@@ -233,7 +233,7 @@ public class CifTypeChecker extends ACifObjectWalker<Type> {
             CifContext ctx)
     {
         if (!predicate.conformsTo(booleanType)) {
-            throw new TypeException("Expected Boolean but got " + PokaYokeTypeUtil.getLabel(predicate), invariantPos);
+            throw new TypeException("Expected Boolean but got " + SynthMLTypeUtil.getLabel(predicate), invariantPos);
         }
 
         // Validate that the events exist, i.e., refer to declared opaque behaviors.
@@ -278,8 +278,8 @@ public class CifTypeChecker extends ACifObjectWalker<Type> {
     public Type combineTypesOrThrow(Type left, Type right, TextPosition combinationPos) {
         Type combined = combineTypes(left, right);
         if (combined == null) {
-            throw new TypeException(String.format("Expected %s but got %s", PokaYokeTypeUtil.getLabel(left),
-                    PokaYokeTypeUtil.getLabel(right)), combinationPos);
+            throw new TypeException(String.format("Expected %s but got %s", SynthMLTypeUtil.getLabel(left),
+                    SynthMLTypeUtil.getLabel(right)), combinationPos);
         }
 
         return combined;

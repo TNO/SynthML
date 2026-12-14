@@ -31,7 +31,7 @@ import org.eclipse.uml2.uml.Property;
 import org.eclipse.uml2.uml.Type;
 import org.eclipse.uml2.uml.UMLPackage;
 
-import com.github.tno.synthml.uml.profile.util.PokaYokeTypeUtil;
+import com.github.tno.synthml.uml.profile.util.SynthMLTypeUtil;
 import com.google.common.collect.Sets;
 
 /** Symbol table of the UML model, with all declared and named elements referencable from any scope. */
@@ -130,8 +130,8 @@ public class CifGlobalContext implements CifContext {
 
             // Add descendants, if property has them.
             Type propertyType = umlProperty.getType();
-            if (PokaYokeTypeUtil.isCompositeDataType(propertyType)) {
-                // Stop the recursion if instantiation cycle found (the Poka Yoke validator guarantees that valid UML
+            if (SynthMLTypeUtil.isCompositeDataType(propertyType)) {
+                // Stop the recursion if instantiation cycle found (the SynthML validator guarantees that valid UML
                 // models don't contain instantiation cycles).
                 if (hierarchy.contains(propertyType)) {
                     return;

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.github.tno.synthml.feature"
+      label="SynthML Feature"
+      version="0.0.1.qualifier"
+      provider-name="TNO-ESI">
+
+   <description url="http://www.example.com/description">
+      [Enter Feature Description here.]
+   </description>
+
+   <copyright url="http://www.example.com/copyright">
+      [Enter Copyright Description here.]
+   </copyright>
+
+   <license url="http://www.example.com/license">
+      [Enter License Description here.]
+   </license>
+
+   <requires>
+      <import feature="org.obeonetwork.dsl.uml2.runtime.feature" version="9.0.0" match="greaterOrEqual"/>
+      <import feature="fr.lip6.move.gal.feature.itstools" version="1.0.0" match="greaterOrEqual"/>
+      <import feature="org.eclipse.escet.cif.feature" version="8.0.0" match="greaterOrEqual"/>
+      <import feature="org.eclipse.escet.tooldef.feature" version="8.0.0" match="greaterOrEqual"/>
+      <import feature="fr.lip6.move.gal.feature.sdk" version="1.0.0.202404081527"/>
+      <import feature="org.espilce.periksa.feature" version="2.0.0.20201029-1330"/>
+   </requires>
+
+   <plugin
+         id="com.github.tno.synthml.transform.app"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.app.ui"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.cif2petrify"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.common"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.distribution"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.petrify2uml"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.uml2cameo"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.uml2cif"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.uml2gal"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.uml.profile.design"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.uml.profile.plugin"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.uml.profile.util"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.cif.parser"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.activitysynthesis"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.flatten"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+   <plugin
+         id="com.github.tno.synthml.transform.petrify"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+</feature>

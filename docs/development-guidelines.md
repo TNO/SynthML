@@ -4,7 +4,7 @@ Below you find guidelines for contributing to SynthML.
 
 ## Working with Git issues
 - Before opening a Git issue, first check the four overview issues to see whether the same issue, or a similar one, is already open.
-	- We have overview issues for: [tasks related to formalisms](https://github.com/TNO/PokaYoke/issues/265), [tasks related to analysis (i.e., V&V)](https://github.com/TNO/PokaYoke/issues/574), [tasks related to the activity synthesis workflow](https://github.com/TNO/PokaYoke/issues/298), and [industrialization-related tasks](https://github.com/TNO/PokaYoke/issues/555).
+	- We have overview issues for: [tasks related to formalisms](https://github.com/TNO/SynthML/issues/265), [tasks related to analysis (i.e., V&V)](https://github.com/TNO/SynthML/issues/574), [tasks related to the activity synthesis workflow](https://github.com/TNO/SynthML/issues/298), and [industrialization-related tasks](https://github.com/TNO/SynthML/issues/555).
 	- If the Git issue you want to open can be described in just one or two sentences, then add a task to the relevant overview issue instead of opening a new issue. This prevents us from having a large number of small Git issues, which helps us to manage all open issues and keep the overview.
 	- When updating the task list of an overview issue, also write a comment explaining what you changed to the issue list. (We don't get automatic notifications of changes to issue descriptions, so leaving a comment helps us to keep track of what changed.)
 	- When adding a task to an overview issue, please add it to the appropriate category within the overview. If the task happens to have particularly high or low priority, also indicate this explicitly.
