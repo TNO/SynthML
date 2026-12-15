@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:SynthML="https://github.com/TNO/SynthML/" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">
+  <uml:Model xmi:id="1" name="Model">
+    <packagedElement xmi:type="uml:Class" xmi:id="2" name="Machine" visibility="public" classifierBehavior="46" isActive="true">
+      <ownedRule xmi:id="3" name="StationB_door_open_implies_not_ready">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_-iDJ0E0ZEfG-S-gZWUyo3A">
+          <language>CIF</language>
+          <body>not (StationB_has_door_open and StationB_is_ready)</body>
+        </specification>
+      </ownedRule>
+      <ownedRule xmi:id="5" name="StationB_must_have_door_open_when_robot_is_at_position">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="__MzXAE0ZEfG-S-gZWUyo3A">
+          <language>CIF</language>
+          <body>not (Robot_position = ROBOTPOS03 and not StationB_has_door_open)</body>
+        </specification>
+      </ownedRule>
+      <ownedRule xmi:id="7" name="StationA_is_clamped_requires_product">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="__5WT8E0ZEfG-S-gZWUyo3A">
+          <language>CIF</language>
+          <body>not (StationA_is_clamped and not StationA_has_product)</body>
+        </specification>
+      </ownedRule>
+      <ownedRule xmi:id="9" name="StationA_is_processing_requires_product">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_AjyYEE0aEfG-S-gZWUyo3A">
+          <language>CIF</language>
+          <body>not (StationA_is_processing and not StationA_has_product)</body>
+        </specification>
+      </ownedRule>
+      <ownedRule xmi:id="11" name="Robot_exchange_needs_proper_state">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_Q20-MO47EfGOXt1eoZzf4w">
+          <language>CIF</language>
+          <body>Robot_StationA_exchange_product needs not StationA_is_processing and not StationA_is_clamped and StationA_is_position_correct</body>
+        </specification>
+      </ownedRule>
+      <ownedRule xmi:id="13" name="StationA_correct_position_requires_not_clamped">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="_6auE4O43EfGOXt1eoZzf4w">
+          <language>CIF</language>
+          <body>not (StationA_is_position_correct and StationA_is_clamped)</body>
+        </specification>
+      </ownedRule>
+      <ownedAttribute xmi:id="15" name="Robot_position" visibility="public" type="78">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="16" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="17" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="18" name="Robot_has_product" visibility="public">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="19" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="20" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="21" name="StationB_has_product" visibility="public">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="22" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="23" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="24" name="StationB_is_ready" visibility="public">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="25" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="26" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="27" name="StationB_has_door_open" visibility="public">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="28" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="29" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="30" name="StationB_product_aligned" visibility="public" type="99">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="31" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="32" value="1"/>
+        <defaultValue xmi:type="uml:OpaqueExpression" xmi:id="33">
+          <language>CIF</language>
+          <body>Unknown</body>
+        </defaultValue>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="34" name="StationA_has_product" visibility="public">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="35" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="36" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="37" name="StationA_is_clamped" visibility="public">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="38" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="39" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="40" name="StationA_is_processing" visibility="public">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="41" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="42" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="43" name="StationA_is_position_correct" visibility="public">
+        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="44" value="1"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="45" value="1"/>
+      </ownedAttribute>
+      <ownedBehavior xmi:type="uml:Activity" xmi:id="46" name="Main" isAbstract="true" postcondition="53" precondition="51">
+        <nameExpression xmi:id="47" name="literals">
+          <operand xmi:type="uml:LiteralInteger" xmi:id="48" name=""/>
+          <operand xmi:type="uml:LiteralInteger" xmi:id="49" name="" value="1"/>
+          <operand xmi:type="uml:LiteralInteger" xmi:id="50" name="" value="2"/>
+        </nameExpression>
+        <ownedRule xmi:id="51" name="Precondition">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_2_m44NKsEfGySs06vcTB7A">
+            <language>CIF</language>
+            <body>StationA_has_product and&#xD;
+StationA_is_clamped and&#xD;
+not StationA_is_position_correct and&#xD;
+StationA_is_processing and&#xD;
+not Robot_has_product and&#xD;
+(Robot_position = ROBOTPOS10 or Robot_position = ROBOTPOS07) and&#xD;
+not StationB_has_product and&#xD;
+StationB_is_ready and&#xD;
+not StationB_has_door_open and&#xD;
+StationB_product_aligned = Unknown</body>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:id="53" name="Postcondition">
+          <specification xmi:type="uml:OpaqueExpression" xmi:id="_DWiMgE0aEfG-S-gZWUyo3A">
+            <language>CIF</language>
+            <body>not StationA_has_product and&#xD;
+not Robot_has_product and&#xD;
+Robot_position = ROBOTPOS07 and&#xD;
+not StationB_has_door_open and	&#xD;
+StationB_is_ready and&#xD;
+StationB_has_product and&#xD;
+StationB_product_aligned = Yes</body>
+          </specification>
+        </ownedRule>
+        <ownedRule xmi:type="uml:IntervalConstraint" xmi:id="55" name="happens_at_most_once" constrainedElement="57 58 59 60 61 62 63 70 71 72 73 74 64 65 66 69 75 76 77">
+          <specification xmi:type="uml:Interval" xmi:id="56" name="" max="49" min="48"/>
+        </ownedRule>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="57" name="Robot_move_01">
+        <body>Robot_position = ROBOTPOS06 or&#xD;
+Robot_position = ROBOTPOS07 or&#xD;
+Robot_position = ROBOTPOS02 or&#xD;
+Robot_position = ROBOTPOS05</body>
+        <body>Robot_position := ROBOTPOS01</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="58" name="Robot_move_02">
+        <body>Robot_position = ROBOTPOS01  or&#xD;
+Robot_position = ROBOTPOS03</body>
+        <body>Robot_position := ROBOTPOS02</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="59" name="Robot_move_03">
+        <body>Robot_position = ROBOTPOS02 or&#xD;
+(Robot_position = ROBOTPOS04 and not Robot_has_product)</body>
+        <body>Robot_position := ROBOTPOS03</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="60" name="Robot_move_04">
+        <body>(Robot_position = ROBOTPOS03 and not Robot_has_product) or&#xD;
+(Robot_position = ROBOTPOS05 and not Robot_has_product)</body>
+        <body>Robot_position := ROBOTPOS04</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="61" name="Robot_move_05">
+        <body>(Robot_position = ROBOTPOS04 and not Robot_has_product) or&#xD;
+Robot_position = ROBOTPOS01 or&#xD;
+Robot_position = ROBOTPOS06 or&#xD;
+Robot_position = ROBOTPOS07</body>
+        <body>Robot_position := ROBOTPOS05</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="62" name="Robot_move_06">
+        <body>Robot_position = ROBOTPOS06 or&#xD;
+Robot_position = ROBOTPOS01 or&#xD;
+Robot_position = ROBOTPOS05 or&#xD;
+(Robot_position = ROBOTPOS10 and not Robot_has_product)&#xD;
+</body>
+        <body>Robot_position := ROBOTPOS07</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="63" name="Robot_StationB_exchange_product">
+        <body>Robot_position = ROBOTPOS03 and Robot_has_product and not StationB_has_product</body>
+        <body>Robot_has_product := false,&#xD;
+StationB_has_product := true,&#xD;
+StationB_product_aligned := Unknown</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="64" name="StationB_open_door">
+        <body>true</body>
+        <body>StationB_has_door_open := true</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="65" name="StationB_close_door">
+        <body>true</body>
+        <body>StationB_has_door_open := false</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="66" name="StationB_reset">
+        <body>true</body>
+        <body>StationB_is_ready := false</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="67" name="StationB_measure_product">
+        <body>StationB_has_product and StationB_product_aligned = Unknown</body>
+        <body>StationB_product_aligned := No</body>
+        <body>StationB_product_aligned := Yes</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="68" name="Robot_recenter_product">
+        <body>Robot_position = ROBOTPOS03 and&#xD;
+not Robot_has_product and&#xD;
+StationB_has_product and&#xD;
+StationB_product_aligned = No</body>
+        <body>StationB_product_aligned := Unknown</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="69" name="StationB_prepare">
+        <body>true</body>
+        <body>StationB_is_ready := true</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="70" name="Robot_move_08">
+        <body>Robot_position = ROBOTPOS06 or&#xD;
+Robot_position = ROBOTPOS09</body>
+        <body>Robot_position := ROBOTPOS08</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="71" name="Robot_move_09">
+        <body>Robot_position = ROBOTPOS08 or&#xD;
+(Robot_position = ROBOTPOS10 and not Robot_has_product)</body>
+        <body>Robot_position := ROBOTPOS09</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="72" name="Robot_move_10">
+        <body>(Robot_position = ROBOTPOS09 and not Robot_has_product) or&#xD;
+(Robot_position = ROBOTPOS07 and not Robot_has_product)</body>
+        <body>Robot_position := ROBOTPOS10</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="73" name="Robot_move_11">
+        <body>Robot_position = ROBOTPOS07 or&#xD;
+Robot_position = ROBOTPOS08 or&#xD;
+Robot_position = ROBOTPOS01 or&#xD;
+Robot_position = ROBOTPOS05</body>
+        <body>Robot_position := ROBOTPOS06</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="74" name="Robot_StationA_exchange_product">
+        <body>Robot_position = ROBOTPOS09 and&#xD;
+not Robot_has_product and&#xD;
+StationA_has_product</body>
+        <body>Robot_has_product := true,&#xD;
+StationA_has_product := false</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="75" name="StationA_unclamp">
+        <body>StationA_is_clamped</body>
+        <body>StationA_is_clamped := false</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="76" name="StationA_stop_processing">
+        <body>StationA_is_processing</body>
+        <body>StationA_is_processing := false</body>
+      </ownedBehavior>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="77" name="StationA_correct_position">
+        <body>not StationA_is_position_correct</body>
+        <body>StationA_is_position_correct := true</body>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="78" name="Robot_Position" visibility="public">
+      <ownedLiteral xmi:id="79" name="ROBOTPOS01">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="80"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="81" name="ROBOTPOS02">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="82" value="1"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="83" name="ROBOTPOS03">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="84" value="2"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="85" name="ROBOTPOS04">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="86" value="3"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="87" name="ROBOTPOS05">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="88" value="4"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="89" name="ROBOTPOS06">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="90" value="5"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="91" name="ROBOTPOS07">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="92" value="6"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="93" name="ROBOTPOS08">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="94" value="7"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="95" name="ROBOTPOS09">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="96" value="8"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="97" name="ROBOTPOS10">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="98" value="9"/>
+      </ownedLiteral>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="99" name="UnknownBool" visibility="public">
+      <ownedLiteral xmi:id="100" name="Yes">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="101"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="102" name="No">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="103" value="1"/>
+      </ownedLiteral>
+      <ownedLiteral xmi:id="104" name="Unknown">
+        <specification xmi:type="uml:LiteralInteger" xmi:id="105" value="2"/>
+      </ownedLiteral>
+    </packagedElement>
+    <profileApplication xmi:id="106">
+      <eAnnotations xmi:id="107" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="https://github.com/TNO/SynthML/#/"/>
+      </eAnnotations>
+      <appliedProfile href="platform:/plugin/com.github.tno.synthml.uml.profile.plugin/model/synthml.uml#_SOCIsMDxEe6C9dKnjVMyDQ"/>
+    </profileApplication>
+  </uml:Model>
+  <SynthML:FormalElement xmi:id="108" guard="Robot_position = ROBOTPOS06 or&#xD;&#xA;Robot_position = ROBOTPOS07 or&#xD;&#xA;Robot_position = ROBOTPOS02 or&#xD;&#xA;Robot_position = ROBOTPOS05" base_RedefinableElement="57">
+    <effects>Robot_position := ROBOTPOS01</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="109" guard="Robot_position = ROBOTPOS01  or&#xD;&#xA;Robot_position = ROBOTPOS03" base_RedefinableElement="58">
+    <effects>Robot_position := ROBOTPOS02</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="110" guard="Robot_position = ROBOTPOS02 or&#xD;&#xA;(Robot_position = ROBOTPOS04 and not Robot_has_product)" base_RedefinableElement="59">
+    <effects>Robot_position := ROBOTPOS03</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="111" guard="(Robot_position = ROBOTPOS03 and not Robot_has_product) or&#xD;&#xA;(Robot_position = ROBOTPOS05 and not Robot_has_product)" base_RedefinableElement="60" atomic="true">
+    <effects>Robot_position := ROBOTPOS04</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="112" guard="(Robot_position = ROBOTPOS04 and not Robot_has_product) or&#xD;&#xA;Robot_position = ROBOTPOS01 or&#xD;&#xA;Robot_position = ROBOTPOS06 or&#xD;&#xA;Robot_position = ROBOTPOS07" base_RedefinableElement="61">
+    <effects>Robot_position := ROBOTPOS05</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="113" guard="Robot_position = ROBOTPOS06 or&#xD;&#xA;Robot_position = ROBOTPOS01 or&#xD;&#xA;Robot_position = ROBOTPOS05 or&#xD;&#xA;(Robot_position = ROBOTPOS10 and not Robot_has_product)&#xD;&#xA;" base_RedefinableElement="62">
+    <effects>Robot_position := ROBOTPOS07</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="114" guard="Robot_position = ROBOTPOS03 and Robot_has_product and not StationB_has_product" base_RedefinableElement="63" atomic="true">
+    <effects>Robot_has_product := false,&#xD;
+StationB_has_product := true,&#xD;
+StationB_product_aligned := Unknown</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="115" guard="true" base_RedefinableElement="64">
+    <effects>StationB_has_door_open := true</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="116" guard="true" base_RedefinableElement="65">
+    <effects>StationB_has_door_open := false</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="117" guard="true" base_RedefinableElement="66">
+    <effects>StationB_is_ready := false</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="118" guard="StationB_has_product and StationB_product_aligned = Unknown" base_RedefinableElement="67">
+    <effects>StationB_product_aligned := No</effects>
+    <effects>StationB_product_aligned := Yes</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="119" guard="Robot_position = ROBOTPOS03 and&#xD;&#xA;not Robot_has_product and&#xD;&#xA;StationB_has_product and&#xD;&#xA;StationB_product_aligned = No" base_RedefinableElement="68">
+    <effects>StationB_product_aligned := Unknown</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="120" guard="true" base_RedefinableElement="69">
+    <effects>StationB_is_ready := true</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="121" guard="Robot_position = ROBOTPOS06 or&#xD;&#xA;Robot_position = ROBOTPOS09" base_RedefinableElement="70">
+    <effects>Robot_position := ROBOTPOS08</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="122" guard="Robot_position = ROBOTPOS08 or&#xD;&#xA;(Robot_position = ROBOTPOS10 and not Robot_has_product)" base_RedefinableElement="71" atomic="true">
+    <effects>Robot_position := ROBOTPOS09</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="123" guard="(Robot_position = ROBOTPOS09 and not Robot_has_product) or&#xD;&#xA;(Robot_position = ROBOTPOS07 and not Robot_has_product)" base_RedefinableElement="72">
+    <effects>Robot_position := ROBOTPOS10</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="124" guard="Robot_position = ROBOTPOS07 or&#xD;&#xA;Robot_position = ROBOTPOS08 or&#xD;&#xA;Robot_position = ROBOTPOS01 or&#xD;&#xA;Robot_position = ROBOTPOS05" base_RedefinableElement="73">
+    <effects>Robot_position := ROBOTPOS06</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="125" guard="Robot_position = ROBOTPOS09 and&#xD;&#xA;not Robot_has_product and&#xD;&#xA;StationA_has_product" base_RedefinableElement="74">
+    <effects>Robot_has_product := true,&#xD;
+StationA_has_product := false</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="126" guard="StationA_is_clamped" base_RedefinableElement="75">
+    <effects>StationA_is_clamped := false</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="127" guard="StationA_is_processing" base_RedefinableElement="76">
+    <effects>StationA_is_processing := false</effects>
+  </SynthML:FormalElement>
+  <SynthML:FormalElement xmi:id="128" guard="not StationA_is_position_correct" base_RedefinableElement="77">
+    <effects>StationA_is_position_correct := true</effects>
+  </SynthML:FormalElement>
+  <SynthML:SynthesisPrecondition xmi:id="_eMFVDWxpsqWoxToHGNePSR" base_Constraint="51"/>
+  <SynthML:Postcondition xmi:id="_PlpJNFEhdMdxfUMfQPLSAs" base_Constraint="53"/>
+  <SynthML:Requirement xmi:id="_sJlTvPptyvmEmlrnQatrot" base_Constraint="3"/>
+  <SynthML:Requirement xmi:id="_FUqUaesjnEQWiaJgwgaLia" base_Constraint="5"/>
+  <SynthML:Requirement xmi:id="_gOcDXPXcfVXJNSvSEYJVFG" base_Constraint="7"/>
+  <SynthML:Requirement xmi:id="_bistuOOKCiYhoNAzdJqZMP" base_Constraint="9"/>
+  <SynthML:Requirement xmi:id="_csNSnGcbNTelSCAsdSQpUu" base_Constraint="11"/>
+  <SynthML:Requirement xmi:id="_fYPVUXLSUFehMFgFNBfaTw" base_Constraint="13"/>
+</xmi:XMI>
