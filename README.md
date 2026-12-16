@@ -16,13 +16,20 @@ For further information on the vision and approach for integrating SBE into UML-
 
 For end users:
 - [Instructions for using SynthML](docs/synthml-instructions.pdf).
-- [An activity synthesis example](plugins/com.github.tno.synthml.activitysynthesis/examples/robot_movement/README.md), consisting of two robots that must together visit a number of locations exactly once.
+- Two activity synthesis examples:
+    - [Two robots](plugins/com.github.tno.synthml.activitysynthesis/examples/robot_movement/README.md) that must together visit a number of locations exactly once [1].
+    - [A product transfer](plugins/com.github.tno.synthml.activitysynthesis/examples/product_transfer/README.md) between two stations using a robot [2].
 
 For developers:
 - [Setting up a SynthML development environment](docs/setup-development-environment.md).
 - [Development guidelines](docs/development-guidelines.md).
 - [The formal definition of the execution semantics of activities in SynthML](plugins/com.github.tno.synthml.activitysynthesis/docs/semantics.pdf).
 - [Detailed information on how the activity synthesis algorithm works](plugins/com.github.tno.synthml.activitysynthesis/docs/documentation.pdf).
+
+
+[1] Wytse Oortwijn, Andrea Peruffo, Dennis Hendriks, Jos Hegge, and Dennis Arets, "SynthML: Controller Synthesis of UML Activities", In 2026 18th International Workshop on Discrete Event Systems (WODES), pp. 37-42. IEEE, 2026, doi: [10.1109/WODES69290.2026.11598066](https://doi.org/10.1109/WODES69290.2026.11598066).
+
+[2] Wytse Oortwijn, Andrea Peruffo, Dennis Hendriks, Jos Hegge, and Dennis Arets, "SynthML: Formalization of Synthesis of UML Activities", _submitted to_ Journal of Discrete Event Dynamic Systems (JDEDS), 2027.
 
 ## License
 
