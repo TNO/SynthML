@@ -1,6 +1,5 @@
 # Product transfer example
 
-
 This activity synthesis example models the transfer of a product from an upstream processing station (`StationA`) to a downstream station (`StationB`) using a robot.
 The robot can occupy ten different positions and performs movements and product exchanges. 
 Both stations have several state variables describing their operational status, such as whether they contain a product, are ready for processing, or have their doors open.
