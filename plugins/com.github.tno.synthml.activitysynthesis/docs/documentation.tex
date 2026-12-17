@@ -194,7 +194,7 @@ A high-level overview is presented below.
 			If an abstract activity is allowed to call a concrete activity by its occurrence constraints, then the preconditions and postconditions of that concrete activity are used by the synthesis algorithm to determine when the concrete activity can be called by the to-be-synthesized activity, and once called, when the concrete activity has finished its execution.
 			(Moreover, in principle it would also be possible to later use the preconditions and postconditions of concrete activities for verification, e.g., property checking.)
 			\item Interface activities are concrete activities that may contain only control nodes and call behavior action nodes. 
-            These activities sit at they highest level of activity hierarchy, and are meant to model \emph{e.g.,} interactions between multiple products. 
+            These activities sit at the highest level of the activity hierarchy, and are meant to model \emph{e.g.,} interactions between multiple products. 
             They go through a guard computation step, in which additional control flows guards are computed by synthesis. 
 		\end{itemize}
 	\end{itemize}
@@ -1119,7 +1119,7 @@ The guard computation procedure for interface activities follows the same princi
 \paragraph{Motivation.}
 
 Interface activities occupy a special role in the SynthML activity hierarchy. 
-They are meant to represent inetractions between different components, and potentially handling multiple products in the same system.
+They are meant to represent interactions between different components, and potentially handling of multiple products in the same system.
 The objective of this synthesis step is to restrict the execution of the existing interface activity by computing control flow guards that ensure safe coordination between the lower-level activities that it invokes.
 
 \paragraph{Approach.}
@@ -1133,8 +1133,8 @@ The main differences arise during the UML-to-CIF translation:
 \begin{itemize}
     \item Interface activities do not contain an activity final node and do not support activity postconditions. 
     Consequently, these constructs are omitted from the translation. 
-    As a result, there is no explicit marked predicate expressing completion of the interface activity, and every reachable state of the translated CIF specification is considered marked. 
-    This reflects the fact that interface activities model continuously executing coordination logic rather than activities that terminate once a postcondition has been achieved.
+    As a result, there is no explicit marker predicate expressing completion of the interface activity, and every reachable state of the translated CIF specification is considered marked. 
+    This reflects the fact that interface activities model continuously executing coordination logic rather, than activities that terminate once a postcondition has been achieved.
     \item The translation ensures that initially a token is placed on the initial control flow. 
     However, since interface activities have no final node, there is no postcondition variable that enforces the token on the final control flow.
     \item The additional CIF requirements to prevent the execution of action nodes after reaching the activity postcondition are not generated. 
@@ -1144,7 +1144,7 @@ Apart from these differences, the CIF translation, data-based synthesis configur
 
 \paragraph{Preconditions.} 
 
-The input activity must be a valid interface activity: it may only contain control nodes and call behavior action nodes. 
+The input activity must be a valid interface activity: it may only contain control nodes and non-shadowed call behavior action nodes that call lower-level activities. 
 Moreover, the activity must not contain a final node, activity postconditions, or occurrence constraints.
 
 \paragraph{Postconditions.}
