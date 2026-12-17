@@ -1,6 +1,6 @@
 # Robot movement example
 
-This activity synthesis example consists of two robots (`robot1` and `robot2`) that must together visit eight different locations exactly once.
+This activity synthesis example is presented in [1], [2], and consists of two robots (`robot1` and `robot2`) that must together visit eight different locations exactly once.
 These eight locations are connected via edges, as shown below.
 Robots can only move between locations that are connected by an edge.
 
@@ -58,3 +58,9 @@ Note that robot 1 can never start at location `B`, which is enforced by the inco
 (This incoming guard is equivalent to `robot1 != LocB`.)
 Finally, outgoing guards have been added to the incoming control flows of the first move actions, which ensure that the right robot moves first.
 (These outgoing guards are equivalent to `initiator != ROBOT1` and `initiator != ROBOT2`.)
+
+## References
+
+[1] Wytse Oortwijn, Andrea Peruffo, Dennis Hendriks, Jos Hegge, and Dennis Arets, "SynthML: Controller Synthesis of UML Activities", In 2026 18th International Workshop on Discrete Event Systems (WODES), pp. 37-42. IEEE, 2026, doi: [10.1109/WODES69290.2026.11598066](https://doi.org/10.1109/WODES69290.2026.11598066).
+
+[2] Wytse Oortwijn, Andrea Peruffo, Dennis Hendriks, Jos Hegge, and Dennis Arets, "SynthML: Formalization of Synthesis of UML Activities", _submitted to_ Journal of Discrete Event Dynamic Systems (JDEDS), 2027.

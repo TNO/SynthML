@@ -1,6 +1,6 @@
 # Product transfer example
 
-This activity synthesis example models the transfer of a product from an upstream processing station (`StationA`) to a downstream station (`StationB`) using a robot.
+This activity synthesis example is presented in [1] and models the transfer of a product from an upstream processing station (`StationA`) to a downstream station (`StationB`) using a robot.
 The robot can occupy ten different positions and performs movements and product exchanges. 
 Both stations have several state variables describing their operational status, such as whether they contain a product, are ready for processing, or have their doors open.
 The goal is to synthesize a UML activity that transfers a product from Station A to Station B, verifies its alignment, and corrects it if necessary. 
@@ -54,3 +54,7 @@ To synthesize a concrete activity for `<Activity> Main` that satisfies its pre- 
 2. After a few seconds, activity synthesis will terminate. The synthesis algorithm might give a warning that some non-atomic actions are not fully reduced, namely the activity contains two separate actions for the start and end of a single behavior. This is expected, as the actions' interleaving prevent a perfect reduction.
 3. The synthesized activity algorithm will have created the `output/1-Main` directory. In that directory, open the bottom-most UML file in that directory.
 4. In that UML file, navigate to the `<Activity> Main` activity, right-click on it, click _New Representation_, and click _Main Activity Diagram_ to get a diagram representation of the synthesized activity.
+
+## References
+
+[1] Wytse Oortwijn, Andrea Peruffo, Dennis Hendriks, Jos Hegge, and Dennis Arets, "SynthML: Formalization of Synthesis of UML Activities", _submitted to_ Journal of Discrete Event Dynamic Systems (JDEDS), 2027.
