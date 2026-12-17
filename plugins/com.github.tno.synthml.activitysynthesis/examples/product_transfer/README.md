@@ -32,16 +32,19 @@ Furthermore, the product alignment measurement `StationB_measure_product` is non
 Apart from the actions, the model contains six requirements expressing functional and safety constraints.
 For example, Station A must contain a product when processing, can be found within the `<<Requirement>> <Constraint> StationA_is_processing_requires_product`.
 The to-be-synthesized activity is specified using preconditions and postconditions, without manually defining its nodes and control flows.
+
 The preconditions specify that:
 
 - Station A contains a clamped product that is being processed but is not correctly positioned.
 - The robot does not contain a product and is positioned at either ROBOTPOS10 or ROBOTPOS07.
 - Station B is empty and ready, with its door closed and product alignment unknown.
+
 The postconditions specify that:
 
 - Station A and the robot no longer contain a product.
 - The robot is positioned at ROBOTPOS07.
 - Station B contains a correctly aligned product, with its door closed and the station ready.
+
 The exact precondition and postcondition expressions can be inspected in the _SynthML_ properties of the corresponding UML constraints.
 
 ## Synthesis of the example system
