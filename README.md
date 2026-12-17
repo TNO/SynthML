@@ -18,8 +18,8 @@ For further information on the vision and approach for integrating SBE into UML-
 For end users:
 - [Instructions for using SynthML](docs/synthml-instructions.pdf).
 - Two activity synthesis examples:
-    - [Two robots](plugins/com.github.tno.synthml.activitysynthesis/examples/robot_movement/README.md) that must together visit a number of locations exactly once [1].
-    - [A product transfer](plugins/com.github.tno.synthml.activitysynthesis/examples/product_transfer/README.md) between two stations using a robot [2].
+    - [Two robots](plugins/com.github.tno.synthml.activitysynthesis/examples/robot_movement/README.md) that must together visit a number of locations exactly once.
+    - [A product transfer](plugins/com.github.tno.synthml.activitysynthesis/examples/product_transfer/README.md) between two stations using a robot.
 
 For developers:
 - [Setting up a SynthML development environment](docs/setup-development-environment.md).
