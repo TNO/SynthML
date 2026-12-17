@@ -30,12 +30,16 @@
 
 % Keywords in algorithms.
 \SetKwFunction{synthAll}{synthesize-all}
-\SetKwFunction{synthSingle}{synthesize-single}
+\SetKwFunction{synthAbstract}{synthesize-abstract}
+\SetKwFunction{synthInterface}{synthesize-interface}
 \SetKwProg{procedure}{procedure}{}{}
 \SetKw{KwEveryActivity}{every activity}
 \SetKw{KwReplace}{replace}
 \SetKw{KwBy}{by}
 \SetKw{KwIn}{in}
+\SetKw{KwIf}{if}
+\SetKw{KwIs}{is}
+\SetKw{KwElse}{else}
 
 % Redefine reference names for \autoref.
 \addto\extrasenglish{\renewcommand{\algorithmautorefname}{Algorithm}}
@@ -48,7 +52,7 @@
 \newcommand{\var}[1]{\ensuremath{\mathit{#1}}}
 
 % Activity synthesis steps.
-\newcommand{\getOrderedAbstrActivitiesLabel}[0]{\keyw{get-ordered-abstr-activities}}
+\newcommand{\getOrderedActivitiesLabel}[0]{\keyw{get-ordered-synth-activities}}
 \newcommand{\transformUmlToCifLabel}[0]{\keyw{transform-uml-to-cif}}
 \newcommand{\dataBasedSynthesisLabel}[0]{\keyw{data-based-synthesis}}
 \newcommand{\generateStatespaceLabel}[0]{\keyw{generate-statespace}}
@@ -60,7 +64,7 @@
 \newcommand{\rewriteNonAtomicPatternsLabel}[0]{\keyw{rewrite-nonatomic-patterns}}
 \newcommand{\computeGuardsLabel}[0]{\keyw{compute-guards}}
 
-\newcommand{\getOrderedAbstrActivities}[1]{\getOrderedAbstrActivitiesLabel(\ensuremath{#1})}
+\newcommand{\getOrderedActivities}[1]{\getOrderedActivitiesLabel(\ensuremath{#1})}
 \newcommand{\transformUmlToCif}[1]{\transformUmlToCifLabel(\ensuremath{#1})}
 \newcommand{\dataBasedSynthesis}[1]{\dataBasedSynthesisLabel(\ensuremath{#1})}
 \newcommand{\generateStatespace}[1]{\generateStatespaceLabel(\ensuremath{#1})}
@@ -162,7 +166,7 @@ A high-level overview is presented below.
 		\item Any number of UML constraints that model the requirements for synthesis.
 		A UML constraint can be a state invariant that is expressed over the UML properties in the UML model.
 		A UML constraint can also be an action exclusion invariant, which indicates that starting the execution of some action requires the system to be in a certain state as expressed by the state invariant.
-		\item Any number of UML activities, which can either be \emph{abstract} or \emph{concrete}.
+		\item Any number of UML \emph{abstract} or \emph{concrete} activities, and at most one \emph{interface} activity.
 		\begin{itemize}
 			\item Abstract UML activities are `empty' in the sense that they contain no nodes nor control flows.
 			An abstract UML activity consists of preconditions, postconditions, and occurrence constraints.
@@ -189,11 +193,14 @@ A high-level overview is presented below.
 			In the case of abstract activities, these constraints are used as input for synthesizing a concrete activity that adheres to these constraints.
 			If an abstract activity is allowed to call a concrete activity by its occurrence constraints, then the preconditions and postconditions of that concrete activity are used by the synthesis algorithm to determine when the concrete activity can be called by the to-be-synthesized activity, and once called, when the concrete activity has finished its execution.
 			(Moreover, in principle it would also be possible to later use the preconditions and postconditions of concrete activities for verification, e.g., property checking.)
+			\item Interface activities are concrete activities that may contain only control nodes and call behavior action nodes. 
+            These activities sit at the highest level of the activity hierarchy, and are meant to model \emph{e.g.,} interactions between multiple products. 
+            They go through a guard computation step, in which additional control flows guards are computed by synthesis. 
 		\end{itemize}
 	\end{itemize}
 
-	The activity synthesis algorithm takes UML models as input, containing any number of (concrete and abstract) UML activities.
-	The goal of activity synthesis is then to synthesize a concrete UML activity for every abstract UML activity, and update the UML model by replacing all abstract UML activities by the concrete synthesized ones.
+	The activity synthesis algorithm takes UML models as input, containing any number of concrete and abstract UML activities, and at most one interface activity.
+	The goal of activity synthesis is then to synthesize a concrete UML activity for every abstract UML activity, update the UML model by replacing all abstract UML activities by the concrete synthesized ones, and to synthesize extra guards for the interface activity.
 
 	We will only consider UML models that are \emph{valid} with respect to the SynthML validator.
 	For example, UML models should not contain abstract UML activities that have nodes or control flows, and should not use double underscores `\_\_' in any names of UML elements.
@@ -263,22 +270,30 @@ More information on these types of syntheses can be found on the webpages of Ecl
 \section{Activity Synthesis}
 \label{sec:algorithm}
 
-\autoref{alg:activity-synthesis} shows the high-level activity synthesis algorithm.
-The entry point is \synthAll, which iterates over all abstract UML activities in the given input UML model, synthesizes a concrete UML activity for them, and replaces the abstract activity by the concrete synthesized one.
-The operation \getOrderedAbstrActivitiesLabel{} gives the list of all abstract activities in the input UML model, in the order in which they are to be synthesized.
+\autoref{alg:activity-synthesis} shows the high-level activity synthesis algorithm for abstract and interface activities.
+The entry point is \synthAll, which iterates over all abstract and interface UML activities in the given input UML model, synthesizes a concrete UML activity for the abstract activities, and replaces the abstract activity by the concrete synthesized one, and synthesizes additional control flow guards for the interface activity (if present).
+The operation \getOrderedActivitiesLabel{} gives the list of all abstract and interface activities in the input UML model, in the order in which they are to be synthesized.
 Such an ordering is needed to enable synthesizing activities that can call other activities, i.e., to support synthesis of hierarchical specifications.
 If some activity depends on some other activity with respect to the hierarchy, we should synthesize the other activity first.
 An abstract activity depends on all abstract and concrete activities in scope, unless expressed otherwise via occurrence constraints.
 In particular, if there is an occurrence constraint expressing that some activity may not be called (i.e., called at most zero times), then the abstract activity will not depend on that activity.
+An interface activity, by definition, cannot be called by any other activity, and hence sits at the top of the activity hierarchy.
+This means that an interface activity, if present, is always synthesized last.
 In case any cycles are detected in these dependencies, then the synthesis algorithm will terminate and an error will be reported.
 
 \begin{algorithm}[t!]
 	\tcp{Synthesizes a concrete activity for every abstract one in the model.}
 	\procedure{\synthAll{\var{umlModel}}}{
-		\var{umlActivities_{abstr}} := \getOrderedAbstrActivities{\var{umlModel}}\;
-		\For{\KwEveryActivity \var{umlActivity_{abstr}} \KwIn \var{umlActivities_{abstr}}}{
-			\var{umlActivity_{concr}} := \synthSingle{\var{umlActivity_{abstr}}}\;
-			\KwReplace \var{umlActivity_{abstr}} \KwBy \var{umlActivity_{concr}} \KwIn \var{umlModel}\;
+		\var{umlActivities_{synth}} := \getOrderedActivities{\var{umlModel}}\;
+		\For{\KwEveryActivity \var{umlActivity_{synth}} \KwIn \var{umlActivities_{synth}}}{
+			\uIf{ \var{umlActivity_{synth}} \KwIs \var{abstract}}{\
+				\var{umlActivity_{concr}} := \synthAbstract{\var{umlActivity_{synth}}}\;
+				\KwReplace \var{umlActivity_{synth}} \KwBy \var{umlActivity_{concr}} \KwIn \var{umlModel}\;
+                }
+			\Else{
+                \var{umlActivity_{guards}} := \synthInterface{\var{umlActivity_{synth}}}\;
+                \KwReplace \var{umlActivity_{synth}} \KwBy \var{umlActivity_{guards}} \KwIn \var{umlModel}\;			
+			}
 		}
 	}
 
@@ -286,7 +301,7 @@ In case any cycles are detected in these dependencies, then the synthesis algori
 	\BlankLine
 
 	\tcp{Synthesizes a concrete activity for the given abstract activity.}
-	\procedure{\synthSingle{\var{umlActivity_{abstr}}}}{
+	\procedure{\synthAbstract{\var{umlActivity_{abstr}}}}{
 		\tcp{Synthesize a CIF supervisor using CIF data-based synthesis.}
 		\var{cifSpec} := \transformUmlToCif{\var{umlActivity_{abstr}}}\;
 		\var{cifSupervisor} := \dataBasedSynthesis{\var{cifSpec}}\;
@@ -305,12 +320,22 @@ In case any cycles are detected in these dependencies, then the synthesis algori
 		\Return \var{umlActivity_{guards}}\;
 	}
 
-	\caption{Synthesis of SynthML activity diagrams}
+	\BlankLine
+	\BlankLine
+
+	\tcp{Synthesizes control flow guards for the given interface activity.}
+	\procedure{\synthInterface{\var{umlActivity_{interface}}}}{
+		\tcp{Compute the control flow guards for the interface activity.}
+		\var{umlActivity_{guards}} := \computeGuards{\var{umlActivity_{interface}}}\;
+		\Return \var{umlActivity_{guards}}\;
+	}
+
+	\caption{Synthesis of SynthML activity diagrams.}
 	\label{alg:activity-synthesis}
 \end{algorithm}
 
-The algorithm for synthesizing a single UML activity, \synthSingle, is a sequence of operations performed on the input UML abstract activity.
-The remainder of this section explains all operations in \synthSingle.
+The algorithms for synthesizing a single UML activity, \synthAbstract and \synthInterface, are a sequence of operations performed on the input UML activity.
+The remainder of this section explains all operations in \synthAbstract and \synthInterface.
 A short explanation is given for every operation, followed by the motivation for having that operation, followed by its preconditions and postconditions.
 
 \begin{example*}
@@ -1084,5 +1109,47 @@ The two \texttt{\_\_end} transitions have been translated into a merge node, and
     \caption{The synthesized activity.}
     \label{fig:synthesized-bitflipper}
 \end{figure}
+
+\subsection{Synthesizing interface activities}
+\label{sec:interface-activities}
+
+The operation \synthInterface{$\var{umlActivity_{interface}}$} computes incoming and outgoing control flow guards for the given interface activity. 
+The guard computation procedure for interface activities follows the same principles as the guard computation procedure described in \autoref{sec:compute-control-flow-guards}, with minor differences explained in the following. 
+
+\paragraph{Motivation.}
+
+Interface activities occupy a special role in the SynthML activity hierarchy. 
+They are meant to represent interactions between different components, and potentially handling of multiple products in the same system.
+The objective of this synthesis step is to restrict the execution of the existing interface activity by computing control flow guards that ensure safe coordination between the lower-level activities that it invokes.
+
+\paragraph{Approach.}
+
+The overall procedure follows the same steps as the guard computation algorithm described in \autoref{sec:compute-control-flow-guards}. 
+The interface activity is first translated to CIF, after which CIF data-based synthesis is used to compute guards for the activity nodes. 
+These synthesized guards are subsequently translated back to incoming and outgoing guards on the UML control flows. 
+The computation of extra guards and their assignment to control flows is identical to the procedure for ordinary concrete activities.
+
+The main differences arise during the UML-to-CIF translation:
+\begin{itemize}
+    \item Interface activities do not contain an activity final node and do not support activity postconditions. 
+    Consequently, these constructs are omitted from the translation. 
+    As a result, there is no explicit marker predicate expressing completion of the interface activity, and every reachable state of the translated CIF specification is considered marked. 
+    This reflects the fact that interface activities model continuously executing coordination logic rather, than activities that terminate once a postcondition has been achieved.
+    \item The translation ensures that initially a token is placed on the initial control flow. 
+    However, since interface activities have no final node, there is no postcondition variable that enforces the token on the final control flow.
+    \item The additional CIF requirements to prevent the execution of action nodes after reaching the activity postcondition are not generated. 
+    \item Occurrence constraints are not supported by interface activities. Therefore, no occurrence constraint automata or related CIF variables are generated during the translation.
+\end{itemize}
+Apart from these differences, the CIF translation, data-based synthesis configuration, BDD-based guard computation, and mapping of computed guards back to UML control flows remain identical to the procedure described in \autoref{sec:compute-control-flow-guards}.
+
+\paragraph{Preconditions.} 
+
+The input activity must be a valid interface activity: it may only contain control nodes and non-shadowed call behavior action nodes that call lower-level activities. 
+Moreover, the activity must not contain a final node, activity postconditions, or occurrence constraints.
+
+\paragraph{Postconditions.}
+
+The result is an interface activity that is structurally identical to the input activity, but augmented with synthesized incoming and outgoing control flow guards. 
+These guards ensure that the execution of the interface activity remains within the controlled behavior computed by CIF data-based synthesis, while preserving the original coordination structure of the activity. 
 
 \end{document}

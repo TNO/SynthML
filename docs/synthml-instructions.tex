@@ -339,6 +339,24 @@ From the `Palette' view of the activity diagram, you can directly find the `Opaq
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsection{Create an Interface Activity}
+\label{subsec:interface-activity}
+
+An interface activity is a concrete activity with an additional stereotype, that can contain solely a subset of control nodes (namely initial, fork/join, decision/merge nodes, but no activity final node) and non-shadowed call behavior actions that call other (abstract or concrete) activities in the UML model. 
+An interface activity represents the top layer of hierarchical activity synthesis, that coordinates other lower-layer activities. 
+As such, an interface activity cannot be called by another activity.
+An interface activity must also not have any postconditions or occurrence constraints.
+
+\begin{enumerate}
+\item Right click on the Class $\to$ New Child $\to$ Owned Behavior $\to$ Activity.
+\item By default, the activity is concrete (allowing it to contain user-defined nodes and control flows).
+\item To mark the activity as an interface: in the `Properties' view, `SynthML' tab, check the `Interface' checkbox.
+\end{enumerate}
+
+The addition of nodes in an interface activity follows the same procedure as the one showed in Section~\ref{subsec:concrete-activity}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{Create an Opaque Behavior}
 \label{subsec:opaque-behavior}
 
