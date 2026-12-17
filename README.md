@@ -9,14 +9,17 @@ Overall, the integration of SBE into UML may help to lower the industry adoption
 SynthML is an extension of [UML Designer](https://www.umldesigner.org/), adding formal annotations (like guards and effects for actions, and control flow guards), a formal execution semantics for activities, simulation capabilities (via the [Cameo Simulation Toolkit](https://www.3ds.com/products/catia/no-magic/cameo-simulation-toolkit)), and activity synthesis capabilities.
 The activity synthesis algorithm uses the symbolic synthesis tool of [CIF](https://eclipse.dev/escet/cif) for synthesizing a supervisory controller, and uses the Petri net synthesis tool [Petrify](https://www.cs.upc.edu/~jordicf/petrify) to translate the controlled system in CIF to a Petri net, as a stepping stone towards translating the controlled system to a UML activity.
 
-For further information on the vision and approach for integrating SBE into UML-based development processes, we refer to the following article:
+For further information on the vision and approach for integrating SBE into UML-based development processes, we refer to the following articles:
 - Wytse Oortwijn, Yuri Blankenstein, Jos Hegge, Dennis Hendriks, Pierre van de Laar, Bram van der Sanden, Laura van Veen, and Nan Yang, "Towards Synthesis-Based Engineering for Cyber-Physical Production Systems", 13th International Conference on Model-Based Software and Systems Engineering (MODELSWARD), pages 158-168, 2025, doi: [10.5220/0013103300003896](https://doi.org/10.5220/0013103300003896).
+- Wytse Oortwijn, Andrea Peruffo, Dennis Hendriks, Jos Hegge, and Dennis Arets, "SynthML: Controller Synthesis of UML Activities", In 2026 18th International Workshop on Discrete Event Systems (WODES), pp. 37-42. IEEE, 2026, doi: [10.1109/WODES69290.2026.11598066](https://doi.org/10.1109/WODES69290.2026.11598066).
 
 ## Documentation
 
 For end users:
 - [Instructions for using SynthML](docs/synthml-instructions.pdf).
-- [An activity synthesis example](plugins/com.github.tno.synthml.activitysynthesis/examples/robot_movement/README.md), consisting of two robots that must together visit a number of locations exactly once.
+- Two activity synthesis examples:
+    - [Two robots](plugins/com.github.tno.synthml.activitysynthesis/examples/robot_movement/README.md) that must together visit a number of locations exactly once.
+    - [A product transfer](plugins/com.github.tno.synthml.activitysynthesis/examples/product_transfer/README.md) between two stations using a robot.
 
 For developers:
 - [Setting up a SynthML development environment](docs/setup-development-environment.md).
