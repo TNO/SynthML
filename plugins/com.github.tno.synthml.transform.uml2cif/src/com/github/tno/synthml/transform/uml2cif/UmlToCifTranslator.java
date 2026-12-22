@@ -1209,9 +1209,11 @@ public class UmlToCifTranslator extends ModelToCifTranslator {
             DiscVariable cifNonMergedPatternVar = null;
 
             for (Event cifStartEvent: cifStartEvents) {
-                // A CIF start event is part of a non-merged pattern if it was generated after the synthesis phase and
-                // it originates from a start-only (i.e., non-merged as well) Petri net transition.
-                boolean isStartOfNonMergedPattern = translationPurpose != UmlToCifTranslationPurpose.SYNTHESIS
+                // A CIF start event is part of a non-merged pattern if it was generated for the guard computation or
+                // language equivalence check phase and it originates from a start-only (i.e., non-merged as well) Petri
+                // net transition.
+                boolean isStartOfNonMergedPattern = (translationPurpose == UmlToCifTranslationPurpose.GUARD_COMPUTATION
+                        || translationPurpose == UmlToCifTranslationPurpose.LANGUAGE_EQUIVALENCE)
                         && synthesisTracker.isRelatedToStartOnlyTransition(cifStartEvent, translationPurpose);
 
                 // If the start event is part of a non-merged pattern, create (or get, if already created) a
